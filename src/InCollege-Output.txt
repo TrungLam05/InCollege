@@ -1,0 +1,9 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+You selected Log In.
+Log In
+Create New Account
+Enter your choice:
+Thank you for using InCollege. Goodbye!
