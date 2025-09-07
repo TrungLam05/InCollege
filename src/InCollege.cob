@@ -55,6 +55,7 @@ WORKING-STORAGE SECTION.
 
 *> Flag variables
 01  FOUND-NAME          PIC X VALUE 'N'.
+01  VALID-USERNAME     PIC X VALUE 'N'.
 PROCEDURE DIVISION.
     PERFORM OPEN-FILES
     PERFORM LOAD-ACCOUNTS
@@ -109,10 +110,9 @@ MAIN-MENU.
             MOVE "You selected Log In." TO WS-LINE
             PERFORM WRITE-LN
         ELSE IF MAIN-CHOICE = "2"
-            MOVE "You selected Create New Account." TO WS-LINE
-            PERFORM WRITE-LN
+            PERFORM CREATE-ACCOUNT
         ELSE
-            MOVE "Invalid choice. Please try again." TO WS-LINE
+            MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
         END-IF
     END-PERFORM.
@@ -146,7 +146,6 @@ SAVE-ACCOUNTS.
         WRITE ACC-REC
     END-PERFORM
     CLOSE ACCOUNTS-FILE.
-END PROGRAM INCOLLEGE.
 
 USER-EXISTS.
     MOVE 'N' TO FOUND-NAME
@@ -157,3 +156,58 @@ USER-EXISTS.
             MOVE 'Y' TO FOUND-NAME
         END-IF
     END-PERFORM.
+
+CREATE-ACCOUNT.
+    IF USER-COUNT >= 5
+        MOVE "All permitted accounts have been created, please come back later" TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF
+
+    PERFORM UNTIL EOF-INPUT = 'Y'
+        MOVE SPACES TO WS-LINE
+        MOVE "Please enter a username: " TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        MOVE WS-INPUT-LINE TO WS-USERNAME
+        MOVE 'N' TO VALID-USERNAME
+        IF WS-USERNAME = SPACES
+            MOVE "Username cannot be empty." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            PERFORM USER-EXISTS
+            IF FOUND-NAME = 'Y'
+                MOVE "Username already exists. Please try again." TO WS-LINE
+                PERFORM WRITE-LN
+            ELSE
+                MOVE 'Y' TO VALID-USERNAME
+            END-IF
+        END-IF
+        IF VALID-USERNAME = 'Y'
+            MOVE SPACES TO WS-LINE
+            MOVE "Please enter a password: " TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+                END-IF
+            MOVE WS-INPUT-LINE TO WS-PASSWORD
+
+            *>Add additional password validation if needed
+            *>PERFORM VALIDATE-PASSWORD
+            ADD 1 TO USER-COUNT
+            MOVE WS-USERNAME TO USERNAME(USER-COUNT)
+            MOVE WS-PASSWORD TO PASSWORD(USER-COUNT)
+            MOVE "Account created successfully" TO WS-LINE
+            PERFORM WRITE-LN
+            EXIT PARAGRAPH
+        END-IF
+    END-PERFORM.
+
+*>VALIDATE-PASSWORD.
+    *>To be implemented: Add password validation logic here
+END PROGRAM INCOLLEGE.
+
