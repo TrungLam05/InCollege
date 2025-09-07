@@ -56,6 +56,16 @@ WORKING-STORAGE SECTION.
 *> Flag variables
 01  FOUND-NAME          PIC X VALUE 'N'.
 01  VALID-USERNAME     PIC X VALUE 'N'.
+
+*> Password validation variables
+01  PASSWORD-LENGTH    PIC 99 VALUE 0.
+01  HAS-UPPERCASE      PIC X VALUE 'N'.
+01  HAS-DIGIT          PIC X VALUE 'N'.
+01  HAS-SPECIAL       PIC X VALUE 'N'.
+01  I                 PIC 99 VALUE 0.
+01  CHAR             PIC X VALUE SPACE.
+01  LAST-NONSPACE-IDX        PIC 99 VALUE 0.
+
 PROCEDURE DIVISION.
     PERFORM OPEN-FILES
     PERFORM LOAD-ACCOUNTS
@@ -195,19 +205,43 @@ CREATE-ACCOUNT.
                 EXIT PERFORM
                 END-IF
             MOVE WS-INPUT-LINE TO WS-PASSWORD
-
-            *>Add additional password validation if needed
-            *>PERFORM VALIDATE-PASSWORD
-            ADD 1 TO USER-COUNT
-            MOVE WS-USERNAME TO USERNAME(USER-COUNT)
-            MOVE WS-PASSWORD TO PASSWORD(USER-COUNT)
-            MOVE "Account created successfully" TO WS-LINE
-            PERFORM WRITE-LN
-            EXIT PARAGRAPH
+            PERFORM VALIDATE-PASSWORD
+            IF HAS-DIGIT = 'Y' AND HAS-UPPERCASE = 'Y' AND HAS-SPECIAL = 'Y' AND PASSWORD-LENGTH >= 8 AND PASSWORD-LENGTH <= 12
+                ADD 1 TO USER-COUNT
+                MOVE WS-USERNAME TO USERNAME(USER-COUNT)
+                MOVE WS-PASSWORD TO PASSWORD(USER-COUNT)
+                MOVE "Account created successfully" TO WS-LINE
+                PERFORM WRITE-LN
+                EXIT PARAGRAPH
+            ELSE
+                MOVE "Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character." TO WS-LINE
+                PERFORM WRITE-LN
+                EXIT PARAGRAPH
+            END-IF
         END-IF
     END-PERFORM.
 
-*>VALIDATE-PASSWORD.
-    *>To be implemented: Add password validation logic here
+VALIDATE-PASSWORD.
+    MOVE 0 TO PASSWORD-LENGTH LAST-NONSPACE-IDX
+    MOVE 'N' TO HAS-UPPERCASE HAS-DIGIT HAS-SPECIAL
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > LENGTH OF WS-PASSWORD
+       MOVE WS-PASSWORD(I:1) TO CHAR
+       IF CHAR NOT = SPACE
+           MOVE I TO LAST-NONSPACE-IDX
+       END-IF
+    END-PERFORM
+    MOVE LAST-NONSPACE-IDX TO PASSWORD-LENGTH
+
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > PASSWORD-LENGTH
+       MOVE WS-PASSWORD(I:1) TO CHAR
+       IF CHAR >= 'A' AND CHAR <= 'Z'
+           MOVE 'Y' TO HAS-UPPERCASE
+       ELSE IF CHAR >= '0' AND CHAR <= '9'
+           MOVE 'Y' TO HAS-DIGIT
+       ELSE
+           MOVE 'Y' TO HAS-SPECIAL
+       END-IF
+    END-PERFORM
+    EXIT PARAGRAPH.
 END PROGRAM INCOLLEGE.
 
