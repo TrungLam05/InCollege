@@ -2,16 +2,15 @@ Welcome to InCollege!
 Log In
 Create New Account
 Enter your choice:
-Please enter a username:
-Please enter a password:
-Account created successfully
+1
+You selected Log In.
+Please enter your username:
+alice
+Please enter your password:
+Aa!234567
+Username not found. Please try again.
 Log In
 Create New Account
 Enter your choice:
-Please enter a username:
-Please enter a password:
-Account created successfully
-Log In
-Create New Account
-Enter your choice:
+Aa!234567
 Thank you for using InCollege. Goodbye!

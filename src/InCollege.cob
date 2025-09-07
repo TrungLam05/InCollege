@@ -91,6 +91,8 @@ READ-NEXT.
        AT END MOVE 'Y' TO EOF-INPUT
        NOT AT END MOVE IN-REC TO WS-INPUT-LINE
     END-READ.
+    MOVE WS-INPUT-LINE TO WS-LINE
+    PERFORM WRITE-LN.
 
 MAIN-MENU.
     PERFORM UNTIL EOF-INPUT = 'Y'
@@ -109,7 +111,10 @@ MAIN-MENU.
         IF MAIN-CHOICE = "1"
             MOVE "You selected Log In." TO WS-LINE
             PERFORM WRITE-LN
+            PERFORM LOGIN-USER
         ELSE IF MAIN-CHOICE = "2"
+            MOVE "You selected Create New Account." TO WS-LINE
+            PERFORM WRITE-LN
             PERFORM CREATE-ACCOUNT
         ELSE
             MOVE "Invalid choice." TO WS-LINE
@@ -207,6 +212,50 @@ CREATE-ACCOUNT.
         END-IF
     END-PERFORM.
 
+LOGIN-USER.
+    MOVE SPACES TO WS-LINE
+    MOVE "Please enter your username: " TO WS-LINE
+    PERFORM WRITE-LN
+    PERFORM READ-NEXT
+    IF EOF-INPUT = 'Y'
+        EXIT PARAGRAPH
+    END-IF
+    MOVE WS-INPUT-LINE TO WS-USERNAME
+    MOVE SPACES TO WS-LINE
+    MOVE "Please enter your password: " TO WS-LINE
+    PERFORM WRITE-LN
+    PERFORM READ-NEXT
+    IF EOF-INPUT = 'Y'
+        EXIT PARAGRAPH
+    END-IF
+    MOVE WS-INPUT-LINE TO WS-PASSWORD
+    PERFORM USER-EXISTS
+    IF FOUND-NAME = 'Y'
+        MOVE 'N' TO FOUND-NAME
+        MOVE 0 TO IDX
+        PERFORM UNTIL IDX = USER-COUNT OR FOUND-NAME = 'Y'
+            ADD 1 TO IDX
+            IF USERNAME(IDX) = WS-USERNAME AND PASSWORD(IDX) = WS-PASSWORD
+                MOVE 'Y' TO FOUND-NAME
+            END-IF
+        END-PERFORM
+        IF FOUND-NAME = 'Y'
+            MOVE "Login successful. Welcome, " TO WS-LINE
+            STRING WS-LINE DELIMITED BY SIZE
+                   WS-USERNAME DELIMITED BY SIZE
+                   "." DELIMITED BY SIZE
+                   INTO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            MOVE "Invalid password. Please try again." TO WS-LINE
+            PERFORM WRITE-LN
+        END-IF
+    ELSE
+        MOVE "Username not found. Please try again." TO WS-LINE
+        PERFORM WRITE-LN
+    END-IF
+    *>To be implemented: Add login logic here
+    EXIT PARAGRAPH.
 *>VALIDATE-PASSWORD.
     *>To be implemented: Add password validation logic here
 END PROGRAM INCOLLEGE.
