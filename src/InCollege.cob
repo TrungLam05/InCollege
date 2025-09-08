@@ -294,8 +294,13 @@ VALIDATE-PASSWORD.
            MOVE 'Y' TO HAS-UPPERCASE
        ELSE IF CHAR >= '0' AND CHAR <= '9'
            MOVE 'Y' TO HAS-DIGIT
-       ELSE
-           MOVE 'Y' TO HAS-SPECIAL
+       ELSE IF CHAR = '+' OR CHAR = '-' OR CHAR = '*' OR CHAR = '/' OR CHAR = '=' OR CHAR = '$'
+         OR CHAR = ',' OR CHAR = ';' OR CHAR = '.' OR CHAR = '"' OR CHAR = '(' OR CHAR = ')'
+         OR CHAR = '>' OR CHAR = '<' OR CHAR = ':' OR CHAR = '!' OR CHAR = '?' OR CHAR = '\'
+         OR CHAR = '#' OR CHAR = '%' OR CHAR = '&' OR CHAR = '@' OR CHAR = '^' OR CHAR = '_'
+         OR CHAR = '`' OR CHAR = '~' OR CHAR = '{' OR CHAR = '}' OR CHAR = '[' OR CHAR = ']'
+         OR CHAR = '|'
+        MOVE 'Y' TO HAS-SPECIAL
        END-IF
     END-PERFORM
     EXIT PARAGRAPH.
