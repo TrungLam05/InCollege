@@ -103,7 +103,11 @@ READ-NEXT.
     END-READ.
     MOVE WS-INPUT-LINE TO WS-LINE
     PERFORM WRITE-LN.
-
+UNDER-CONSTRUCTION.
+    MOVE SPACES TO WS-LINE
+    MOVE "under construction"" TO WS-LINE
+    PERFORM WRITE-LN
+    END-PERFORM.
 MAIN-MENU.
     PERFORM UNTIL EOF-INPUT = 'Y'
         MOVE SPACES TO WS-LINE
@@ -254,12 +258,14 @@ LOGIN-USER.
             END-IF
         END-PERFORM
         IF FOUND-NAME = 'Y'
-            MOVE "Login successful. Welcome, " TO WS-LINE
+            MOVE "You have successfully logged in. Welcome, " TO WS-LINE
             STRING WS-LINE DELIMITED BY SIZE
                    WS-USERNAME DELIMITED BY SIZE
                    "." DELIMITED BY SIZE
                    INTO WS-LINE
             PERFORM WRITE-LN
+            perform MAIN-PAGE
+
         ELSE
             MOVE "Invalid password. Please try again." TO WS-LINE
             PERFORM WRITE-LN
@@ -268,10 +274,9 @@ LOGIN-USER.
         MOVE "Username not found. Please try again." TO WS-LINE
         PERFORM WRITE-LN
     END-IF
-    *>To be implemented: Add login logic here
+
     EXIT PARAGRAPH.
-*>VALIDATE-PASSWORD.
-    *>To be implemented: Add password validation logic here
+
 VALIDATE-PASSWORD.
     MOVE 0 TO PASSWORD-LENGTH LAST-NONSPACE-IDX
     MOVE 'N' TO HAS-UPPERCASE HAS-DIGIT HAS-SPECIAL
@@ -293,6 +298,97 @@ VALIDATE-PASSWORD.
            MOVE 'Y' TO HAS-SPECIAL
        END-IF
     END-PERFORM
+    EXIT PARAGRAPH.
+MAIN-PAGE.
+    PERFORM UNTIL EOF-INPUT = 'Y'
+        MOVE SPACES TO WS-LINE
+        MOVE "You are on the main page" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "Select one of three options" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     1.Job search/internship" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     2.Find someone you know" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     3.Learn a new skil" TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        MOVE WS-INPUT-LINE TO MAIN-CHOICE
+        IF MAIN-CHOICE = "1"
+            MOVE "You selected Job search/internship." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM SEARCH-JOB
+        ELSE IF MAIN-CHOICE = "2"
+            MOVE "You selected Find someone you know." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM FIND-HUMANS
+        ELSE IF MAIN-CHOICE = "3"
+            MOVE "You selected Learn a new skil." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM LEARN-SKILL
+        ELSE
+            MOVE "Invalid choice." TO WS-LINE
+            PERFORM WRITE-LN
+        END-IF
+    END-PERFORM.
+SEARCH-JOB.
+    perform UNDER-CONSTRUCTION
+    END-PERFORM.
+FIND-HUMANS.
+    perform UNDER-CONSTRUCTION
+    END-PERFORM.
+LEARN-SKILL.
+    PERFORM UNTIL EOF-INPUT = 'Y'
+        MOVE SPACES TO WS-LINE
+        MOVE "You are on the Learn a new skill page" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "Select one of six options" TO WS-LINE
+        PERFORM WRITE-LN
+
+        MOVE "     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures." TO WS-LINE
+        PERFORM WRITE-LN
+
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        MOVE WS-INPUT-LINE TO MAIN-CHOICE
+
+        IF MAIN-CHOICE = "1"
+            perform UNDER-CONSTRUCTION
+        ELSE IF MAIN-CHOICE = "2"
+            perform UNDER-CONSTRUCTION
+        ELSE IF MAIN-CHOICE = "3"
+            perform UNDER-CONSTRUCTION
+        IF MAIN-CHOICE = "4"
+            perform UNDER-CONSTRUCTION
+        ELSE IF MAIN-CHOICE = "5"
+            perform UNDER-CONSTRUCTION
+        ELSE IF MAIN-CHOICE = "6"
+            MOVE "You selected Return." TO WS-LINE
+            PERFORM WRITE-LN
+            perform MAIN-PAGE
+        ELSE
+            MOVE "Invalid choice." TO WS-LINE
+            PERFORM WRITE-LN
+        END-IF
+    END-PERFORM.
+
+
+
     EXIT PARAGRAPH.
 END PROGRAM INCOLLEGE.
 
