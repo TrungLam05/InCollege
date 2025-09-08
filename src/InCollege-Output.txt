@@ -8,7 +8,7 @@ Please enter your username:
 workingUser1
 Please enter your password:
 WrongPass!1
-Invalid password. Please try again.
+Username not found. Please try again.
 Log In
 Create New Account
 Enter your choice:
@@ -24,193 +24,120 @@ Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 workingUser1
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 StrongPass!1
-Invalid choice.
+Account created successfully
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 failedUser2
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 A!12
-Invalid choice.
+Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 failedUser3
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 weakpass!1
-Invalid choice.
+Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 failedUser3
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 Weakpass1
-Invalid choice.
+Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 failedUser3
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 Weakpass!
-Invalid choice.
+Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 failedUser3
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 thispasswordistoolong!1
-Invalid choice.
+Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 workingUser2
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 Good!Pas
-Invalid choice.
+Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 workingUser3
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 Good!Pass123
-Invalid choice.
+Account created successfully
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 workingUser1
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Username already exists. Please try again.
+Please enter a username:
+workingUser99
+Please enter a password:
 Another!123
-Invalid choice.
+Account created successfully
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 workingUser4
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 Another!456
-Invalid choice.
+Account created successfully
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
+Please enter a username:
 workingUser5
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
+Please enter a password:
 Another!789
-Invalid choice.
+Account created successfully
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
 All permitted accounts have been created, please come back later
-Log In
-Create New Account
-Enter your choice:
-workingUser6
-Invalid choice.
-Log In
-Create New Account
-Enter your choice:
-Another!011
-Invalid choice.
 Log In
 Create New Account
 Enter your choice:

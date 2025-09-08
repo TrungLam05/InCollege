@@ -1,5 +1,5 @@
-alice5              Aa!234567
-bob_smith           Bb@345678
-Aa!234567           2
 workingUser1        StrongPass!1
-failedUser3         Weakpass1
+workingUser3        Good!Pass123
+workingUser99       Another!123
+workingUser4        Another!456
+workingUser5        Another!789
