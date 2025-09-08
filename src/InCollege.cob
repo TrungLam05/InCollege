@@ -98,11 +98,14 @@ WRITE-LN.
 *> Read the next line from the input file
 READ-NEXT.
     READ INPUT-FILE
-       AT END MOVE 'Y' TO EOF-INPUT
-       NOT AT END MOVE IN-REC TO WS-INPUT-LINE
+        AT END MOVE 'Y' TO EOF-INPUT
+        NOT AT END
+            MOVE IN-REC TO WS-INPUT-LINE
+            MOVE WS-INPUT-LINE TO WS-LINE
+            PERFORM WRITE-LN
     END-READ.
-    MOVE WS-INPUT-LINE TO WS-LINE
-    PERFORM WRITE-LN.
+    exit paragraph.
+
 UNDER-CONSTRUCTION.
     MOVE SPACES TO WS-LINE
     MOVE "under construction" TO WS-LINE
@@ -363,7 +366,7 @@ LEARN-SKILL.
         PERFORM WRITE-LN
         MOVE "     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission" TO WS-LINE
         PERFORM WRITE-LN
-        MOVE "     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures." TO WS-LINE
+        MOVE "     6.Return" TO WS-LINE
         PERFORM WRITE-LN
 
         PERFORM READ-NEXT
