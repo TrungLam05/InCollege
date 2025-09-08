@@ -5,12 +5,286 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-alice
+workingUser1
 Please enter your password:
-Aa!234567
+WrongPass!1
 Username not found. Please try again.
 Log In
 Create New Account
 Enter your choice:
-Aa!234567
+1
+You selected Log In.
+Please enter your username:
+nonUser
+Please enter your password:
+WrongPass!1
+Username not found. Please try again.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+Please enter a username:
+workingUser1
+Please enter a password:
+StrongPass!1
+Account created successfully
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+Please enter a username:
+failedUser2
+Please enter a password:
+A!12
+Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+Please enter a username:
+failedUser3
+Please enter a password:
+weakpass!1
+Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+Please enter a username:
+failedUser3
+Please enter a password:
+Weakpass1
+Account created successfully
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
+failedUser3
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+Weakpass!
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
+failedUser3
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+thispasswordistoolong!1
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
+workingUser2
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+Good!Pas
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
+workingUser3
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+Good!Pass123
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
+workingUser1
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+Another!123
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
+workingUser4
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+Another!456
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
+workingUser5
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+Another!789
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
+workingUser6
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+Another!011
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+workingUser1
+Please enter your password:
+StrongPass!1
+You have successfully logged in. Welcome,
+You are on the main page
+Select one of three options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skil
+1
+You selected Job search/internship.
+under construction
+You are on the main page
+Select one of three options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skil
+2
+You selected Find someone you know.
+under construction
+You are on the main page
+Select one of three options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skil
+3
+You selected Learn a new skil.
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
+1
+under construction
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
+2
+under construction
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
+3
+under construction
+Invalid choice.
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
+4
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
+5
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
+6
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
+6
 Thank you for using InCollege. Goodbye!
