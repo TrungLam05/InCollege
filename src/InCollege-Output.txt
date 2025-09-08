@@ -8,7 +8,7 @@ Please enter your username:
 workingUser1
 Please enter your password:
 WrongPass!1
-Username not found. Please try again.
+Invalid password. Please try again.
 Log In
 Create New Account
 Enter your choice:
@@ -24,41 +24,65 @@ Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-Please enter a username:
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
 workingUser1
-Please enter a password:
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
 StrongPass!1
-Account created successfully
+Invalid choice.
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-Please enter a username:
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
 failedUser2
-Please enter a password:
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
 A!12
-Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
+Invalid choice.
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-Please enter a username:
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
 failedUser3
-Please enter a password:
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
 weakpass!1
-Password invalid. It must be 8-12 chars with at least one capital letter, one digit, and one special character.
+Invalid choice.
 Log In
 Create New Account
 Enter your choice:
 2
 You selected Create New Account.
-Please enter a username:
+All permitted accounts have been created, please come back later
+Log In
+Create New Account
+Enter your choice:
 failedUser3
-Please enter a password:
+Invalid choice.
+Log In
+Create New Account
+Enter your choice:
 Weakpass1
-Account created successfully
+Invalid choice.
 Log In
 Create New Account
 Enter your choice:
@@ -250,7 +274,6 @@ Select one of six options
      6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
 3
 under construction
-Invalid choice.
 You are on the Learn a new skill page
 Select one of six options
      1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
@@ -260,6 +283,7 @@ Select one of six options
      5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
      6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
 4
+under construction
 You are on the Learn a new skill page
 Select one of six options
      1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
@@ -269,6 +293,7 @@ Select one of six options
      5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
      6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
 5
+under construction
 You are on the Learn a new skill page
 Select one of six options
      1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
@@ -278,13 +303,11 @@ Select one of six options
      5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
      6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
 6
-You are on the Learn a new skill page
-Select one of six options
-     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
-     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
-     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
-     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
-     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
-     6.Silent Page Turner – skill to flip textbook pages without making a sound… during Zoom lectures.
+You selected Return.
+You are on the main page
+Select one of three options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skil
 6
 Thank you for using InCollege. Goodbye!

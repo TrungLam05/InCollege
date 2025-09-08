@@ -373,7 +373,7 @@ LEARN-SKILL.
             perform UNDER-CONSTRUCTION
         ELSE IF MAIN-CHOICE = "3"
             perform UNDER-CONSTRUCTION
-        IF MAIN-CHOICE = "4"
+        ELSE IF MAIN-CHOICE = "4"
             perform UNDER-CONSTRUCTION
         ELSE IF MAIN-CHOICE = "5"
             perform UNDER-CONSTRUCTION
