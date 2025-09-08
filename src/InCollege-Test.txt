@@ -1,119 +1,45 @@
-
-############Accoount Creation Test Cases############
-#Case 1: Successful Account Creation
-#Expected Output: Account created successfully
-
+1
+workingUser1
+WrongPass!1
+1
+nonUser
+WrongPass!1
 2
 workingUser1
 StrongPass!1
-
-#Case 2: Password Too Short
-#Expected Output: Password must be at least 8 characters long
-
 2
 failedUser2
 A!12
-
-#Case 3: Missing Uppercase Letter
-#Expected Output: Password must contain at least one uppercase letter
-
 2
 failedUser3
 weakpass!1
-
-#Case 4: Missing Special Character
-#Expected Output: Password must contain at least one special character
-
 2
 failedUser3
 Weakpass1
-
-#Case 5: Missing Digit
-#Expected Output: Password must contain at least one digit
-
 2
 failedUser3
 Weakpass!
-
-#Case 6: Password too Long
-#Expected Output: Password must not exceed 12 characters
-
 2
 failedUser3
 thispasswordistoolong!1
-
-#Case 7: Password 8 Characters Long
-#Expected Output: Account created successfully
-
 2
 workingUser2
 Good!Pas
-
-#Case 8: Password 12 Characters Long
-#Expected Output: Account created successfully
-
 2
 workingUser3
 Good!Pass123
-
-#Case 9: User exists
-#Expected Output: Username already exists
-
 2
 workingUser1
 Another!123
-
-#Case 10: Number of user accounts exceeded
-#Expected Output: Cannot create more than 5 user accounts
-
 2
 workingUser4
 Another!456
-
 2
 workingUser5
 Another!789
-
 2
 workingUser6
 Another!011
-
-############Login Test Cases############
-#Case 1: Successful Login
-#Expected Output:
-You have successfully logged in
-Welcome, [workingUser1]!
-Search for a job
-Find someone you know
-Learn a new skill
-Enter your choice:
-Job search/internship is under construction.
-Search for a job
-Find someone you know
-Learn a new skill
-Enter your choice:
-Find someone you know is under construction.
-Search for a job
-Find someone you know
-Learn a new skill
-Enter your choice:
-Learn a New Skill:
-Skill 1
-Skill 2
-Skill 3
-Skill 4
-Skill 5
-Go Back
-Enter your choice:
-This skill is under construction.
-Learn a New Skill:
-Skill 1
-Skill 2
-Skill 3
-Skill 4
-Skill 5
-Go Back
-
 1
 workingUser1
 StrongPass!1
