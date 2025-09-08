@@ -1,3 +1,69 @@
+
+############Accoount Creation Test Cases############
+#Case 1: Successful Account Creation
+#Expected Output: Account created successfully
+
+2
+workingUser1
+StrongPass!1
+
+#Case 2: Password Too Short
+#Expected Output: Password must be at least 8 characters long
+
+2
+failedUser2
+A!12
+
+#Case 3: Missing Uppercase Letter
+#Expected Output: Password must contain at least one uppercase letter
+
+2
+failedUser3
+weakpass!1
+
+#Case 4: Missing Special Character
+#Expected Output: Password must contain at least one special character
+
+2
+failedUser3
+Weakpass1
+
+#Case 5: Missing Digit
+#Expected Output: Password must contain at least one digit
+
+2
+failedUser3
+Weakpass!
+
+#Case 6: Password too Long
+#Expected Output: Password must not exceed 12 characters
+
+2
+failedUser3
+thispasswordistoolong!1
+
+#Case 7: Password 8 Characters Long
+#Expected Output: Account created successfully
+
+2
+workingUser2
+Good!Pas
+
+#Case 8: Password 12 Characters Long
+#Expected Output: Account created successfully
+
+2
+workingUser3
+Good!Pass123
+
+#Case 9: User exists
+#Expected Output: Username already exists
+
+2
+workingUser1
+Another!123
+
+#Case 10: Number of user accounts exceeded
 #Expected Output: Cannot create more than 5 user accounts
 
 2
