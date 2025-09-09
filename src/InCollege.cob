@@ -316,7 +316,7 @@ MAIN-PAGE.
         PERFORM WRITE-LN
         MOVE "     2.Find someone you know" TO WS-LINE
         PERFORM WRITE-LN
-        MOVE "     3.Learn a new skil" TO WS-LINE
+        MOVE "     3.Learn a new skill" TO WS-LINE
         PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
@@ -332,7 +332,7 @@ MAIN-PAGE.
             PERFORM WRITE-LN
             PERFORM FIND-HUMANS
         ELSE IF MAIN-CHOICE = "3"
-            MOVE "You selected Learn a new skil." TO WS-LINE
+            MOVE "You selected Learn a new skill." TO WS-LINE
             PERFORM WRITE-LN
             PERFORM LEARN-SKILL
         ELSE
