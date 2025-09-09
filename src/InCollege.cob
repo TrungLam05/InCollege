@@ -241,7 +241,7 @@ LOGIN-USER.
     IF EOF-INPUT = 'Y'
         EXIT PARAGRAPH
     END-IF
-    MOVE WS-INPUT-LINE TO WS-USERNAME
+    MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-USERNAME
     MOVE SPACES TO WS-LINE
     MOVE "Please enter your password: " TO WS-LINE
     PERFORM WRITE-LN
@@ -261,10 +261,9 @@ LOGIN-USER.
             END-IF
         END-PERFORM
         IF FOUND-NAME = 'Y'
-            MOVE "You have successfully logged in. Welcome, " TO WS-LINE
-            STRING WS-LINE DELIMITED BY SIZE
-                   WS-USERNAME DELIMITED BY SIZE
-                   "." DELIMITED BY SIZE
+            STRING "You have successfully logged in. Welcome, " DELIMITED BY SIZE
+                   FUNCTION TRIM(WS-USERNAME) DELIMITED BY SIZE
+                   "!" DELIMITED BY SIZE
                    INTO WS-LINE
             PERFORM WRITE-LN
             perform MAIN-PAGE
