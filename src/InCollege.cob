@@ -297,12 +297,10 @@ VALIDATE-PASSWORD.
            MOVE 'Y' TO HAS-UPPERCASE
        ELSE IF CHAR >= '0' AND CHAR <= '9'
            MOVE 'Y' TO HAS-DIGIT
-       ELSE IF CHAR = '+' OR CHAR = '-' OR CHAR = '*' OR CHAR = '/' OR CHAR = '=' OR CHAR = '$'
-         OR CHAR = ',' OR CHAR = ';' OR CHAR = '.' OR CHAR = '"' OR CHAR = '(' OR CHAR = ')'
-         OR CHAR = '>' OR CHAR = '<' OR CHAR = ':' OR CHAR = '!' OR CHAR = '?' OR CHAR = '\'
-         OR CHAR = '#' OR CHAR = '%' OR CHAR = '&' OR CHAR = '@' OR CHAR = '^' OR CHAR = '_'
-         OR CHAR = '`' OR CHAR = '~' OR CHAR = '{' OR CHAR = '}' OR CHAR = '[' OR CHAR = ']'
-         OR CHAR = '|'
+       ELSE IF CHAR NOT = SPACE AND
+               NOT ((CHAR >= 'A' AND CHAR <= 'Z') OR
+                    (CHAR >= 'a' AND CHAR <= 'z') OR
+                    (CHAR >= '0' AND CHAR <= '9'))
         MOVE 'Y' TO HAS-SPECIAL
        END-IF
     END-PERFORM
