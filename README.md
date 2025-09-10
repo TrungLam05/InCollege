@@ -14,7 +14,7 @@ Works the same on **Windows 11** and **macOS** (Apple Silicon and Intel).
 **Run the template**
 1. Clone this repo and open it in VS Code.
 2. When prompted, click **“Reopen in Container”**. (Or run *Dev Containers: Reopen in Container* from the Command Palette.)
-3. Open `src/hello.cob`.
+3. Open `src/InCollege.cob`.
 4. Press **Ctrl+Shift+B** (or **⇧⌘B** on Mac) to **Build**, or run the task **COBOL: Run active file (after build)** from the command palette.
 5. The compiled program will be placed in `bin/` and run in the VS Code terminal.
 
@@ -47,3 +47,4 @@ bin/                   # Build outputs (gitignored)
 
 ## License
 MIT
+
