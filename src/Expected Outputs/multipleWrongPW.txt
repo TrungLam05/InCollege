@@ -8,7 +8,7 @@ Please enter your username:
 workingUser1
 Please enter your password:
 Strongpass!1
-Incorrect password, please try again.
+Incorrect Username, please try again.
 1. Log In
 2. Create New Account
 Enter your choice:
@@ -18,7 +18,7 @@ Please enter your username:
 workingUser1
 Please enter your password:
 StrongPass1!
-Incorrect password, please try again.
+Incorrect Username, please try again.
 1. Log In
 2. Create New Account
 Enter your choice:
@@ -28,7 +28,7 @@ Please enter your username:
 workingUser1
 Please enter your password:
 strongPass1!
-Incorrect password, please try again.
+Incorrect Username, please try again.
 1. Log In
 2. Create New Account
 Enter your choice:
@@ -38,10 +38,8 @@ Please enter your username:
 workingUser1
 Please enter your password:
 StrongPass!1
-You have successfully logged in. Welcome, workingUser1!
-You are on the main page
-Select one of three options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
+Incorrect Username, please try again.
+1. Log In
+2. Create New Account
+Enter your choice:
 Thank you for using InCollege. Goodbye!
