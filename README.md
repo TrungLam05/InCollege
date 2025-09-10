@@ -15,9 +15,10 @@ Works the same on **Windows 11** and **macOS** (Apple Silicon and Intel).
 1. Clone this repo and open it in VS Code.
 2. Make sure Docker Desktop is open
 2. When prompted, click **“Reopen in Container”**. (Or run *Dev Containers: Reopen in Container* from the Command Palette.)
-3. Open `src/InCollege.cob`.
-4. Press **Ctrl+Shift+B** (or **⇧⌘B** on Mac) to **Build**, or run the task **COBOL: Run active file (after build)** from the command palette.
-5. The compiled program will be placed in `bin/` and run in the VS Code terminal.
+3. Put your inputs in `src/InCollege-Test.txt`, that is the input file for the program. Sample input and sample output can be found in `src/InCollege-Input.txt` and `src/InCollege-SampleOutput.txt` respectively. If you want examples of different test cases, copy them to `src/InCollege-Test.txt` from any of the files in `src/Test Cases` folder.
+4. Open `src/InCollege.cob`.
+5. Press **Ctrl+Shift+B** (or **⇧⌘B** on Mac) to **Build**, or run the task **COBOL: Run active file (after build)** from the command palette.
+6. The compiled program will be placed in `bin/` and run in the VS Code terminal. Outputs generated can be found in `src/InCollege-Output.txt`. Accounts are stored in `src/InCollege-Accounts.txt`. If you are trying to imitate a program that did not have any accounts yet, please delete the contents inside of the `src/InCollege-Accounts.txt`.
 
 ## Common Commands (inside the container)
 ```bash
@@ -50,8 +51,9 @@ cobc -x -free -o bin/InCollege src/InCollege.cob
 .vscode/               # VS Code tasks
 src/                   # Your COBOL source files
 bin/                   # Build outputs (gitignored)
+src/Expected Outputs   # We manually put there correct outputs of the tests
+src/Test Cases         # Stores test cases
 ```
 
 ## License
 MIT
-
