@@ -1,11 +1,11 @@
 Welcome to InCollege!
-Log In
-Create New Account
+1. Log In
+2. Create New Account
 Enter your choice:
 2
 You selected Create New Account.
 All permitted accounts have been created, please come back later
-Log In
-Create New Account
+1. Log In
+2. Create New Account
 Enter your choice:
 Thank you for using InCollege. Goodbye!

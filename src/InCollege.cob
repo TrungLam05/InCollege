@@ -114,9 +114,9 @@ UNDER-CONSTRUCTION.
 MAIN-MENU.
     PERFORM UNTIL EOF-INPUT = 'Y'
         MOVE SPACES TO WS-LINE
-        MOVE "Log In" TO WS-LINE
+        MOVE "1. Log In" TO WS-LINE
         PERFORM WRITE-LN
-        MOVE "Create New Account" TO WS-LINE
+        MOVE "2. Create New Account" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "Enter your choice: " TO WS-LINE
         PERFORM WRITE-LN
@@ -269,11 +269,11 @@ LOGIN-USER.
             perform MAIN-PAGE
 
         ELSE
-            MOVE "Invalid password. Please try again." TO WS-LINE
+            MOVE "Incorrect password, please try again." TO WS-LINE
             PERFORM WRITE-LN
         END-IF
     ELSE
-        MOVE "Username not found. Please try again." TO WS-LINE
+        MOVE "Incorrect Username, please try again." TO WS-LINE
         PERFORM WRITE-LN
     END-IF
 

@@ -1,14 +1,30 @@
 Welcome to InCollege!
-Log In
-Create New Account
+1. Log In
+2. Create New Account
 Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-workingUser1
+8CharPW
 Please enter your password:
-StrongPass!1
-You have successfully logged in. Welcome,
+Eight88!
+You have successfully logged in. Welcome, 8CharPW!
+You are on the main page
+Select one of three options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+1
+You selected Job search/internship.
+under construction
+You are on the main page
+Select one of three options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+2
+You selected Find someone you know.
+under construction
 You are on the main page
 Select one of three options
      1.Job search/internship
@@ -24,7 +40,7 @@ Select one of six options
      4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
      5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
      6.Return
-1
+2
 under construction
 You are on the Learn a new skill page
 Select one of six options

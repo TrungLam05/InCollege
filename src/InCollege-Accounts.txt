@@ -1,5 +1,3 @@
-workingUser1        StrongPass!1
-workingUser2        Good!Pass123
-workingUser3        Another!456
-workingUser4        Another!123
-workingUser5        Another!789
+
+8CharPW             Eight88!
+12CharPW            Twelvelttr1!
