@@ -1,0 +1,15 @@
+Welcome to InCollege!
+Log In
+Create New Account
+Enter your choice:
+2
+You selected Create New Account.
+Please enter a username:
+workingUser2
+Please enter a password:
+Good!Pass123
+Account created successfully
+Log In
+Create New Account
+Enter your choice:
+Thank you for using InCollege. Goodbye!
