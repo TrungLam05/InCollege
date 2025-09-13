@@ -562,6 +562,7 @@ MOVE SPACES TO WS-UNIVERSITY
 
 *> Function to capture the graduation year during profile creation/editing
 GRAD-YEAR-TAKING.
+MOVE 0 TO WS-GRAD-YEAR.
     PERFORM UNTIL WS-GRAD-YEAR > 0 OR EOF-INPUT = 'Y'
         MOVE "Enter Graduation Year (YYYY):" TO WS-LINE
         PERFORM WRITE-LN
