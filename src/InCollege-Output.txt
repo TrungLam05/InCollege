@@ -5,49 +5,24 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-8CharPW
+LALALALA
 Please enter your password:
-Eight88!
-You have successfully logged in. Welcome, 8CharPW!
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
 You are on the main page
-Select one of three options
+Select one of five options
      1.Job search/internship
      2.Find someone you know
      3.Learn a new skill
-1
-You selected Job search/internship.
-under construction
-You are on the main page
-Select one of three options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-2
-You selected Find someone you know.
-under construction
-You are on the main page
-Select one of three options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-3
-You selected Learn a new skill.
-You are on the Learn a new skill page
-Select one of six options
-     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
-     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
-     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
-     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
-     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
-     6.Return
-2
-under construction
-You are on the Learn a new skill page
-Select one of six options
-     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
-     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
-     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
-     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
-     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
-     6.Return
+     4.Create/Edit My Profile
+     5.View My Profile
+4
+You selected Create/Edit My Profile.
+--- Create/Edit Profile ---
+Enter First Name:
+Mayla
+Enter Last Name:
+Smith
+Enter University/College Attended:
+Profile creation stopped because required field University was not provided.
 Thank you for using InCollege. Goodbye!
