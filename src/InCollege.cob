@@ -15,6 +15,10 @@ FILE-CONTROL.
         ORGANIZATION IS LINE SEQUENTIAL
         FILE STATUS IS ACC-STAT.
 
+    SELECT PROFILES-FILE ASSIGN TO "src/InCollege-Profiles.txt"
+        ORGANIZATION IS LINE SEQUENTIAL
+        FILE STATUS IS PRO-STAT.
+
 DATA DIVISION.
 FILE SECTION.
 FD  INPUT-FILE.
@@ -52,6 +56,10 @@ WORKING-STORAGE SECTION.
 
 01  WS-USERNAME           PIC X(20) VALUE SPACES.
 01  WS-PASSWORD           PIC X(50) VALUE SPACES.
+
+*> Student Profile variables
+01  WS-FIRST-NAME         PIC X(40) VALUE SPACES.
+01  WS-LAST-NAME          PIC X(40) VALUE SPACES.
 
 *> Flag variables
 01  FOUND-NAME          PIC X VALUE 'N'.
@@ -312,6 +320,10 @@ MAIN-PAGE.
         PERFORM WRITE-LN
         MOVE "     3.Learn a new skill" TO WS-LINE
         PERFORM WRITE-LN
+        MOVE "     4.Create/Edit My Profile" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     5.View My Profile" TO WS-LINE
+        PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
@@ -329,6 +341,14 @@ MAIN-PAGE.
             MOVE "You selected Learn a new skill." TO WS-LINE
             PERFORM WRITE-LN
             PERFORM LEARN-SKILL
+        ELSE IF MAIN-CHOICE = "4"
+            MOVE "You selected Create/Edit My Profile." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM CREATE-PROFILE
+        ELSE IF MAIN-CHOICE = "5"
+            MOVE "You selected View My Profile." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM VIEW-PROFILE
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
@@ -338,6 +358,43 @@ SEARCH-JOB.
     perform UNDER-CONSTRUCTION
     EXIT PARAGRAPH.
 FIND-HUMANS.
+    perform UNDER-CONSTRUCTION
+    EXIT PARAGRAPH.
+
+FIRST-NAME-TAKING.
+    PERFORM UNTIL WS-FIRST-NAME NOT = SPACES OR EOF-INPUT = 'Y'
+        MOVE "Enter First Name: " TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-FIRST-NAME
+        IF WS-FIRST-NAME = SPACES
+            MOVE "First Name is required." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-FIRST-NAME)) > 40
+                MOVE "First Name cannot be longer than 40 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                MOVE SPACES TO WS-FIRST-NAME
+            END-IF
+        END-IF
+    END-PERFORM.
+
+    IF EOF-INPUT = 'Y'
+        EXIT PARAGRAPH
+    END-IF.
+
+CREATE-PROFILE.
+    MOVE SPACES TO WS-FIRST-NAME WS-LAST-NAME
+
+    *> Get First Name
+    perform FIRST-NAME-TAKING
+
+    MOVE "Profile saved successfully!" TO WS-LINE
+    PERFORM WRITE-LN.
+VIEW-PROFILE.
     perform UNDER-CONSTRUCTION
     EXIT PARAGRAPH.
 LEARN-SKILL.
