@@ -29,6 +29,10 @@ FD  ACCOUNTS-FILE.
 01  ACC-REC.
     05 ACC-USERNAME        PIC X(20).
     05 ACC-PASSWORD        PIC X(50).
+FD  PROFILES-FILE.
+01  PRO-REC.
+    05 PRO-USERNAME        PIC X(20).
+    05 PRO-FIRST-NAME      PIC X(40).
 
 WORKING-STORAGE SECTION.
 
@@ -36,6 +40,7 @@ WORKING-STORAGE SECTION.
 01  IN-STAT                 PIC XX VALUE ZEROS.
 01  OUT-STAT                PIC XX VALUE ZEROS.
 01  ACC-STAT                PIC XX VALUE ZEROS.
+01  PRO-STAT                PIC XX VALUE ZEROS.
 *> Input/Output control variables
 01  WS-LINE                 PIC X(256) VALUE SPACES.
 01  WS-INPUT-LINE           PIC X(256) VALUE SPACES.
@@ -44,12 +49,18 @@ WORKING-STORAGE SECTION.
 *> Menu variables
 01  MAIN-CHOICE               PIC X(10) VALUE SPACES.
 
-*> Table for user accounts
+*> Table for user accounts, with limit of 5 accounts
 01  USER-COUNT               PIC 9 VALUE 0.
 01  USER-TABLE.
     05  USER-ENTRY OCCURS 5 TIMES.
         10 USERNAME          PIC X(20).
         10 PASSWORD          PIC X(50).
+
+*> Table for user profiles, with limit of 5 profiles
+01  PROFILE-TABLE.
+    05  PROFILE-ENTRY OCCURS 5 TIMES.
+        10 P-USERNAME        PIC X(20).
+        10 P-FIRST-NAME      PIC X(40).
 
 *> Indexing variables
 01  IDX                    PIC 9 VALUE 0.
@@ -77,6 +88,7 @@ WORKING-STORAGE SECTION.
 PROCEDURE DIVISION.
     PERFORM OPEN-FILES
     PERFORM LOAD-ACCOUNTS
+    PERFORM LOAD-PROFILES
     MOVE "Welcome to InCollege!" TO WS-LINE
     PERFORM WRITE-LN
     PERFORM MAIN-MENU
@@ -89,12 +101,19 @@ PROCEDURE DIVISION.
 OPEN-FILES.
     OPEN INPUT  INPUT-FILE ACCOUNTS-FILE
          OUTPUT OUTPUT-FILE.
-    *>Handle accounts file open errors
+    *>Handle file open errors
     IF ACC-STAT = "35"
          CLOSE ACCOUNTS-FILE
+    *> There is no point to even trying to open the profiles file if accounts file is not there
+    ELSE
+         OPEN INPUT PROFILES-FILE
+    END-IF.
+    IF PRO-STAT = "35"
+         CLOSE PROFILES-FILE
     END-IF.
 CLOSE-FILES.
     PERFORM SAVE-ACCOUNTS
+    PERFORM SAVE-PROFILES
     CLOSE INPUT-FILE OUTPUT-FILE.
 
 *> Print a line to the output file and the console
@@ -165,6 +184,25 @@ LOAD-ACCOUNTS.
         CLOSE ACCOUNTS-FILE
     END-IF.
 
+*> Load user profiles from the profiles file
+LOAD-PROFILES.
+    IF PRO-STAT NOT = "35"
+        PERFORM UNTIL 1=2
+            READ PROFILES-FILE
+                AT END EXIT PERFORM
+                NOT AT END
+                    PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > USER-COUNT
+                        IF USERNAME(IDX) = PRO-USERNAME
+                            MOVE PRO-USERNAME TO P-USERNAME(IDX)
+                            MOVE PRO-FIRST-NAME TO P-FIRST-NAME(IDX)
+                            EXIT PERFORM
+                        END-IF
+                    END-PERFORM
+            END-READ
+        END-PERFORM
+        CLOSE PROFILES-FILE
+    END-IF.
+
 *> Save user accounts to the accounts file
 SAVE-ACCOUNTS.
     OPEN OUTPUT ACCOUNTS-FILE
@@ -176,6 +214,19 @@ SAVE-ACCOUNTS.
         WRITE ACC-REC
     END-PERFORM
     CLOSE ACCOUNTS-FILE.
+
+*> Save user profiles to the profiles file
+SAVE-PROFILES.
+    OPEN OUTPUT PROFILES-FILE
+    PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > USER-COUNT
+    *> Only write profiles for users that made those profiles
+        IF P-USERNAME(IDX) NOT = SPACES
+            MOVE P-USERNAME(IDX) TO PRO-USERNAME
+            MOVE P-FIRST-NAME(IDX) TO PRO-FIRST-NAME
+            WRITE PRO-REC
+        END-IF
+    END-PERFORM
+    CLOSE PROFILES-FILE.
 
 USER-EXISTS.
     MOVE 'N' TO FOUND-NAME
@@ -392,8 +443,17 @@ CREATE-PROFILE.
     *> Get First Name
     perform FIRST-NAME-TAKING
 
+    IF EOF-INPUT = 'Y'
+        EXIT PARAGRAPH
+    END-IF
+
+    *> Save the profile information to the table using the current user's index
+    MOVE WS-USERNAME TO P-USERNAME(IDX)
+    MOVE WS-FIRST-NAME TO P-FIRST-NAME(IDX)
+
     MOVE "Profile saved successfully!" TO WS-LINE
     PERFORM WRITE-LN.
+
 VIEW-PROFILE.
     perform UNDER-CONSTRUCTION
     EXIT PARAGRAPH.
