@@ -24,8 +24,5 @@ Mayla
 Enter Last Name:
 Smith
 Enter University/College Attended:
-MIT
-Enter Graduation Year (YYYY):
-Enter About Me (optional, max 200 chars, enter blank line to skip):
-Profile saved successfully!
+Profile creation stopped because required field University was not provided.
 Thank you for using InCollege. Goodbye!

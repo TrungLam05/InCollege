@@ -460,7 +460,7 @@ FIRST-NAME-TAKING.
             EXIT PERFORM
         END-IF
         IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
-            MOVE "First Name is required." TO WS-LINE
+            MOVE "First Name is required. Please enter it." TO WS-LINE
             PERFORM WRITE-LN
         ELSE
             IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
@@ -472,12 +472,9 @@ FIRST-NAME-TAKING.
         END-IF
     END-PERFORM.
 
-    IF EOF-INPUT = 'Y'
-        EXIT PARAGRAPH
-    END-IF.
-
 *> Function to capture the major during profile creation/editing
 MAJOR-TAKING.
+MOVE SPACES TO WS-MAJOR
     PERFORM UNTIL WS-MAJOR NOT = SPACES OR EOF-INPUT = 'Y'
         MOVE "Enter Major: " TO WS-LINE
         PERFORM WRITE-LN
@@ -486,7 +483,7 @@ MAJOR-TAKING.
             EXIT PERFORM
         END-IF
         IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
-            MOVE "Major is required." TO WS-LINE
+            MOVE "Major is required. Please enter it." TO WS-LINE
             PERFORM WRITE-LN
         ELSE
             IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 60
@@ -497,10 +494,6 @@ MAJOR-TAKING.
             END-IF
         END-IF
     END-PERFORM.
-
-    IF EOF-INPUT = 'Y'
-        EXIT PARAGRAPH
-    END-IF.
 
 *> Function to capture the last name during profile creation/editing
 LAST-NAME-TAKING.
@@ -513,7 +506,7 @@ LAST-NAME-TAKING.
             EXIT PERFORM
         END-IF
         IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
-            MOVE "Last Name is required." TO WS-LINE
+            MOVE "Last Name is required. Please enter it." TO WS-LINE
             PERFORM WRITE-LN
         ELSE
             IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
@@ -524,10 +517,6 @@ LAST-NAME-TAKING.
             END-IF
         END-IF
     END-PERFORM.
-
-    IF EOF-INPUT = 'Y'
-        EXIT PARAGRAPH
-    END-IF.
 
 *> Function to capture the optional bio during profile creation/editing
 ABOUT-ME-TAKING.
@@ -550,6 +539,7 @@ MOVE SPACES TO WS-ABOUT-ME
 
 *> Function to capture the university during profile creation/editing
 UNIVERSITY-TAKING.
+MOVE SPACES TO WS-UNIVERSITY
     PERFORM UNTIL WS-UNIVERSITY NOT = SPACES OR EOF-INPUT = 'Y'
         MOVE "Enter University/College Attended: " TO WS-LINE
         PERFORM WRITE-LN
@@ -558,7 +548,7 @@ UNIVERSITY-TAKING.
             EXIT PERFORM
         END-IF
         IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
-            MOVE "University/College is required." TO WS-LINE
+            MOVE "University/College is required. Please enter it." TO WS-LINE
             PERFORM WRITE-LN
         ELSE
             IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 60
@@ -570,10 +560,6 @@ UNIVERSITY-TAKING.
         END-IF
     END-PERFORM.
 
-    IF EOF-INPUT = 'Y'
-        EXIT PARAGRAPH
-    END-IF.
-
 *> Function to capture the graduation year during profile creation/editing
 GRAD-YEAR-TAKING.
     PERFORM UNTIL WS-GRAD-YEAR > 0 OR EOF-INPUT = 'Y'
@@ -583,26 +569,28 @@ GRAD-YEAR-TAKING.
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
         END-IF
-        IF FUNCTION TEST-NUMVAL(FUNCTION TRIM(WS-INPUT-LINE)) = 0 AND
-           FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) = 4
-            MOVE FUNCTION NUMVAL(FUNCTION TRIM(WS-INPUT-LINE)) TO WS-GRAD-YEAR
-            IF WS-GRAD-YEAR >= 2025 AND WS-GRAD-YEAR <= 2033
-                EXIT PERFORM
-            ELSE
-                MOVE "Graduation Year has to be between 2025 and 2033." TO WS-LINE
-                PERFORM WRITE-LN
-                MOVE 0 TO WS-GRAD-YEAR
-            END-IF
-        ELSE
-            MOVE "Graduation Year has to follow a 4 digit format (e.g., 2025)." TO WS-LINE
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+            MOVE "Graduation Year is required. Please enter it." TO WS-LINE
             PERFORM WRITE-LN
             MOVE 0 TO WS-GRAD-YEAR
+        ELSE
+           IF FUNCTION TEST-NUMVAL(FUNCTION TRIM(WS-INPUT-LINE)) = 0 AND
+              FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) = 4
+               MOVE FUNCTION NUMVAL(FUNCTION TRIM(WS-INPUT-LINE)) TO WS-GRAD-YEAR
+               IF WS-GRAD-YEAR >= 2025 AND WS-GRAD-YEAR <= 2033
+                   EXIT PERFORM
+               ELSE
+                   MOVE "Graduation Year has to be between 2025 and 2033." TO WS-LINE
+                   PERFORM WRITE-LN
+                   MOVE 0 TO WS-GRAD-YEAR
+               END-IF
+           ELSE
+               MOVE "Graduation Year has to follow a 4 digit format (e.g., 2025)." TO WS-LINE
+               PERFORM WRITE-LN
+               MOVE 0 TO WS-GRAD-YEAR
+           END-IF
         END-IF
     END-PERFORM.
-
-    IF EOF-INPUT = 'Y'
-        EXIT PARAGRAPH
-    END-IF.
 
 *> Main function to create or edit a profile
 CREATE-PROFILE.
@@ -612,10 +600,39 @@ CREATE-PROFILE.
 
     *> Get Required profile fields
     perform FIRST-NAME-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field First Name was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
+
     perform LAST-NAME-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field Last Name was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
+
     perform UNIVERSITY-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field University was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
+
     perform GRAD-YEAR-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field Graduation Year was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
+
     perform MAJOR-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field Major was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
 
     *> Get Optional profile fields
     perform ABOUT-ME-TAKING
