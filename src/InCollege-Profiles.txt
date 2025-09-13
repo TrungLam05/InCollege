@@ -1,2 +1,2 @@
-8CharPW             Anzhelika Leonivodva                    Kurnikova                               University of South Florida                                 2026Computer Science
-LALALALA            Mayla                                   Smith                                                                                               0000
+8CharPW             John                                    Doe                                     USF                                                         2025Engineering
+LALALALA            Jane                                    Doe                                     UF                                                          2026Marketing
