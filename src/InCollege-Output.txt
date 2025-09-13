@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-8CharPW
+LALALALA
 Please enter your password:
-Eight88!
-You have successfully logged in. Welcome, 8CharPW!
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
 You are on the main page
 Select one of five options
      1.Job search/internship
@@ -20,15 +20,17 @@ Select one of five options
 You selected Create/Edit My Profile.
 --- Create/Edit Profile ---
 Enter First Name:
-Anzhelika Leonivodva
+Mayla
 Enter Last Name:
-Kurnikova
+Smith
 Enter University/College Attended:
-University of South Florida
+MIT
 Enter Graduation Year (YYYY):
-2026
+2030
 Enter About Me (optional, max 200 chars, enter blank line to skip):
-I am a programmer I hope.
+I am super cool
+Enter Major:
+Biomedical Engineering
 Profile saved successfully!
 You are on the main page
 Select one of five options
@@ -40,10 +42,11 @@ Select one of five options
 5
 You selected View My Profile.
 --- Your Profile ---
-Name: Anzhelika Leonivodva Kurnikova
-University: University of South Florida
-Graduation Year: 2026
-About Me: I am a programmer I hope.
+Name: Mayla Smith
+University: MIT
+Graduation Year: 2030
+About Me: I am super cool
+Major: Biomedical Engineering
 You are on the main page
 Select one of five options
      1.Job search/internship

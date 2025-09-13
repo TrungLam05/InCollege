@@ -41,6 +41,7 @@ FD  PROFILES-FILE.
     05 PRO-LAST-NAME       PIC X(40).
     05 PRO-UNIVERSITY      PIC X(60).
     05 PRO-GRAD-YEAR       PIC 9(4).
+    05 PRO-MAJOR           PIC X(60).
     05 PRO-ABOUT-ME        PIC X(200).
 
 WORKING-STORAGE SECTION.
@@ -73,6 +74,7 @@ WORKING-STORAGE SECTION.
         10 P-LAST-NAME       PIC X(40).
         10 P-UNIVERSITY      PIC X(60).
         10 P-GRAD-YEAR       PIC 9(4).
+        10 P-MAJOR           PIC X(60).
         10 P-ABOUT-ME        PIC X(200).
 
 *> Indexing variables
@@ -86,6 +88,7 @@ WORKING-STORAGE SECTION.
 01  WS-LAST-NAME          PIC X(40) VALUE SPACES.
 01  WS-UNIVERSITY         PIC X(60) VALUE SPACES.
 01  WS-GRAD-YEAR          PIC 9(4) VALUE 0.
+01  WS-MAJOR              PIC X(60) VALUE SPACES.
 01  WS-ABOUT-ME           PIC X(200) VALUE SPACES.
 
 *> Flag variables
@@ -215,6 +218,7 @@ LOAD-PROFILES.
                             MOVE PRO-UNIVERSITY TO P-UNIVERSITY(IDX)
                             MOVE PRO-GRAD-YEAR TO P-GRAD-YEAR(IDX)
                             MOVE PRO-ABOUT-ME TO P-ABOUT-ME(IDX)
+                            MOVE PRO-MAJOR TO P-MAJOR(IDX)
                             EXIT PERFORM
                         END-IF
                     END-PERFORM
@@ -246,6 +250,7 @@ SAVE-PROFILES.
             MOVE P-LAST-NAME(IDX) TO PRO-LAST-NAME
             MOVE P-UNIVERSITY(IDX) TO PRO-UNIVERSITY
             MOVE P-GRAD-YEAR(IDX) TO PRO-GRAD-YEAR
+            MOVE P-MAJOR(IDX) TO PRO-MAJOR
             MOVE P-ABOUT-ME(IDX) TO PRO-ABOUT-ME
             WRITE PRO-REC
         END-IF
@@ -471,6 +476,32 @@ FIRST-NAME-TAKING.
         EXIT PARAGRAPH
     END-IF.
 
+*> Function to capture the major during profile creation/editing
+MAJOR-TAKING.
+    PERFORM UNTIL WS-MAJOR NOT = SPACES OR EOF-INPUT = 'Y'
+        MOVE "Enter Major: " TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-MAJOR
+        IF WS-MAJOR = SPACES
+            MOVE "Major is required." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-MAJOR)) > 60
+                MOVE "Major cannot be longer than 60 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                MOVE SPACES TO WS-MAJOR
+            END-IF
+        END-IF
+    END-PERFORM.
+
+    IF EOF-INPUT = 'Y'
+        EXIT PARAGRAPH
+    END-IF.
+
 *> Function to capture the last name during profile creation/editing
 LAST-NAME-TAKING.
     MOVE SPACES TO WS-LAST-NAME
@@ -584,6 +615,7 @@ CREATE-PROFILE.
     perform LAST-NAME-TAKING
     perform UNIVERSITY-TAKING
     perform GRAD-YEAR-TAKING
+    perform MAJOR-TAKING
 
     *> Get Optional profile fields
     perform ABOUT-ME-TAKING
@@ -594,6 +626,7 @@ CREATE-PROFILE.
     MOVE WS-LAST-NAME TO P-LAST-NAME(IDX)
     MOVE WS-UNIVERSITY TO P-UNIVERSITY(IDX)
     MOVE WS-GRAD-YEAR TO P-GRAD-YEAR(IDX)
+    MOVE WS-MAJOR TO P-MAJOR(IDX)
     MOVE WS-ABOUT-ME TO P-ABOUT-ME(IDX)
 
     MOVE "Profile saved successfully!" TO WS-LINE
@@ -625,12 +658,21 @@ VIEW-PROFILE.
                INTO WS-LINE
         PERFORM WRITE-LN
         MOVE SPACES TO WS-LINE
+        STRING "Major: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-MAJOR(IDX)) DELIMITED BY SIZE
+               INTO WS-LINE
+        MOVE SPACES TO WS-LINE
+        PERFORM WRITE-LN
         IF P-ABOUT-ME(IDX) NOT = SPACES
             STRING "About Me: " DELIMITED BY SIZE
                    FUNCTION TRIM(P-ABOUT-ME(IDX)) DELIMITED BY SIZE
                    INTO WS-LINE
             PERFORM WRITE-LN
+        ELSE
+            MOVE "About Me: N/A" TO WS-LINE
+            PERFORM WRITE-LN
         END-IF
+        MOVE SPACES TO WS-LINE
     END-IF
     EXIT PARAGRAPH.
 
