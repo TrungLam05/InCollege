@@ -35,7 +35,7 @@ FD  PROFILES-FILE.
     05 PRO-FIRST-NAME      PIC X(40).
     05 PRO-LAST-NAME       PIC X(40).
     05 PRO-UNIVERSITY      PIC X(60).
-    05 PRO-ABOUT-ME        PIC X(150).
+    05 PRO-ABOUT-ME        PIC X(200).
 
 WORKING-STORAGE SECTION.
 
@@ -66,7 +66,7 @@ WORKING-STORAGE SECTION.
         10 P-FIRST-NAME      PIC X(40).
         10 P-LAST-NAME       PIC X(40).
         10 P-UNIVERSITY      PIC X(60).
-        10 P-ABOUT-ME        PIC X(150).
+        10 P-ABOUT-ME        PIC X(200).
 
 *> Indexing variables
 01  IDX                    PIC 9 VALUE 0.
@@ -78,7 +78,7 @@ WORKING-STORAGE SECTION.
 01  WS-FIRST-NAME         PIC X(40) VALUE SPACES.
 01  WS-LAST-NAME          PIC X(40) VALUE SPACES.
 01  WS-UNIVERSITY         PIC X(60) VALUE SPACES.
-01  WS-ABOUT-ME           PIC X(150) VALUE SPACES.
+01  WS-ABOUT-ME           PIC X(200) VALUE SPACES.
 
 *> Flag variables
 01  FOUND-NAME          PIC X VALUE 'N'.
@@ -478,7 +478,7 @@ LAST-NAME-TAKING.
 
 ABOUT-ME-TAKING.
 MOVE SPACES TO WS-ABOUT-ME
-    MOVE "Enter About Me (optional, max 150 chars, enter blank line to skip):" TO WS-LINE
+    MOVE "Enter About Me (optional, max 200 chars, enter blank line to skip):" TO WS-LINE
     PERFORM WRITE-LN
     PERFORM READ-NEXT
     IF EOF-INPUT = 'Y'
@@ -486,8 +486,8 @@ MOVE SPACES TO WS-ABOUT-ME
     END-IF
 
     IF WS-INPUT-LINE NOT = SPACES
-        IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 150
-            MOVE "About Me cannot be longer than 150 characters." TO WS-LINE
+        IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
+            MOVE "About Me cannot be longer than 200 characters." TO WS-LINE
             PERFORM WRITE-LN
         ELSE
             MOVE WS-INPUT-LINE TO WS-ABOUT-ME
