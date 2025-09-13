@@ -33,6 +33,7 @@ FD  PROFILES-FILE.
 01  PRO-REC.
     05 PRO-USERNAME        PIC X(20).
     05 PRO-FIRST-NAME      PIC X(40).
+    05 PRO-ABOUT-ME        PIC X(150).
 
 WORKING-STORAGE SECTION.
 
@@ -61,6 +62,7 @@ WORKING-STORAGE SECTION.
     05  PROFILE-ENTRY OCCURS 5 TIMES.
         10 P-USERNAME        PIC X(20).
         10 P-FIRST-NAME      PIC X(40).
+        10 P-ABOUT-ME        PIC X(150).
 
 *> Indexing variables
 01  IDX                    PIC 9 VALUE 0.
@@ -71,6 +73,7 @@ WORKING-STORAGE SECTION.
 *> Student Profile variables
 01  WS-FIRST-NAME         PIC X(40) VALUE SPACES.
 01  WS-LAST-NAME          PIC X(40) VALUE SPACES.
+01  WS-ABOUT-ME           PIC X(150) VALUE SPACES.
 
 *> Flag variables
 01  FOUND-NAME          PIC X VALUE 'N'.
@@ -195,6 +198,7 @@ LOAD-PROFILES.
                         IF USERNAME(IDX) = PRO-USERNAME
                             MOVE PRO-USERNAME TO P-USERNAME(IDX)
                             MOVE PRO-FIRST-NAME TO P-FIRST-NAME(IDX)
+                            MOVE PRO-ABOUT-ME TO P-ABOUT-ME(IDX)
                             EXIT PERFORM
                         END-IF
                     END-PERFORM
@@ -223,6 +227,7 @@ SAVE-PROFILES.
         IF P-USERNAME(IDX) NOT = SPACES
             MOVE P-USERNAME(IDX) TO PRO-USERNAME
             MOVE P-FIRST-NAME(IDX) TO PRO-FIRST-NAME
+            MOVE P-ABOUT-ME(IDX) TO PRO-ABOUT-ME
             WRITE PRO-REC
         END-IF
     END-PERFORM
@@ -437,19 +442,35 @@ FIRST-NAME-TAKING.
         EXIT PARAGRAPH
     END-IF.
 
+ABOUT-ME-TAKING.
+MOVE SPACES TO WS-ABOUT-ME
+    MOVE "Enter About Me (optional, max 150 chars, enter blank line to skip):" TO WS-LINE
+    PERFORM WRITE-LN
+    PERFORM READ-NEXT
+    IF EOF-INPUT = 'Y'
+        EXIT PARAGRAPH
+    END-IF
+
+    IF WS-INPUT-LINE NOT = SPACES
+        IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 150
+            MOVE "About Me cannot be longer than 150 characters." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            MOVE WS-INPUT-LINE TO WS-ABOUT-ME
+        END-IF
+    END-IF.
+
 CREATE-PROFILE.
     MOVE SPACES TO WS-FIRST-NAME WS-LAST-NAME
 
     *> Get First Name
     perform FIRST-NAME-TAKING
-
-    IF EOF-INPUT = 'Y'
-        EXIT PARAGRAPH
-    END-IF
+    perform ABOUT-ME-TAKING
 
     *> Save the profile information to the table using the current user's index
     MOVE WS-USERNAME TO P-USERNAME(IDX)
     MOVE WS-FIRST-NAME TO P-FIRST-NAME(IDX)
+    MOVE WS-ABOUT-ME TO P-ABOUT-ME(IDX)
 
     MOVE "Profile saved successfully!" TO WS-LINE
     PERFORM WRITE-LN.

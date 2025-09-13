@@ -19,13 +19,7 @@ Select one of three options
 4
 You selected Create/Edit My Profile.
 Enter First Name:
-Anzhelika Leonidovna
+Anzhelika Leonivodva
+Enter About Me (optional, max 150 chars, enter blank line to skip):
 Profile saved successfully!
-You are on the main page
-Select one of three options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
 Thank you for using InCollege. Goodbye!
