@@ -35,6 +35,7 @@ FD  PROFILES-FILE.
     05 PRO-FIRST-NAME      PIC X(40).
     05 PRO-LAST-NAME       PIC X(40).
     05 PRO-UNIVERSITY      PIC X(60).
+    05 PRO-GRAD-YEAR       PIC 9(4).
     05 PRO-ABOUT-ME        PIC X(200).
 
 WORKING-STORAGE SECTION.
@@ -66,6 +67,7 @@ WORKING-STORAGE SECTION.
         10 P-FIRST-NAME      PIC X(40).
         10 P-LAST-NAME       PIC X(40).
         10 P-UNIVERSITY      PIC X(60).
+        10 P-GRAD-YEAR       PIC 9(4).
         10 P-ABOUT-ME        PIC X(200).
 
 *> Indexing variables
@@ -78,6 +80,7 @@ WORKING-STORAGE SECTION.
 01  WS-FIRST-NAME         PIC X(40) VALUE SPACES.
 01  WS-LAST-NAME          PIC X(40) VALUE SPACES.
 01  WS-UNIVERSITY         PIC X(60) VALUE SPACES.
+01  WS-GRAD-YEAR          PIC 9(4) VALUE 0.
 01  WS-ABOUT-ME           PIC X(200) VALUE SPACES.
 
 *> Flag variables
@@ -205,6 +208,7 @@ LOAD-PROFILES.
                             MOVE PRO-FIRST-NAME TO P-FIRST-NAME(IDX)
                             MOVE PRO-LAST-NAME TO P-LAST-NAME(IDX)
                             MOVE PRO-UNIVERSITY TO P-UNIVERSITY(IDX)
+                            MOVE PRO-GRAD-YEAR TO P-GRAD-YEAR(IDX)
                             MOVE PRO-ABOUT-ME TO P-ABOUT-ME(IDX)
                             EXIT PERFORM
                         END-IF
@@ -236,6 +240,7 @@ SAVE-PROFILES.
             MOVE P-FIRST-NAME(IDX) TO PRO-FIRST-NAME
             MOVE P-LAST-NAME(IDX) TO PRO-LAST-NAME
             MOVE P-UNIVERSITY(IDX) TO PRO-UNIVERSITY
+            MOVE P-GRAD-YEAR(IDX) TO PRO-GRAD-YEAR
             MOVE P-ABOUT-ME(IDX) TO PRO-ABOUT-ME
             WRITE PRO-REC
         END-IF
@@ -519,6 +524,35 @@ UNIVERSITY-TAKING.
         EXIT PARAGRAPH
     END-IF.
 
+GRAD-YEAR-TAKING.
+    PERFORM UNTIL WS-GRAD-YEAR > 0 OR EOF-INPUT = 'Y'
+        MOVE "Enter Graduation Year (YYYY):" TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        IF FUNCTION TEST-NUMVAL(FUNCTION TRIM(WS-INPUT-LINE)) = 0 AND
+           FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) = 4
+            MOVE FUNCTION NUMVAL(FUNCTION TRIM(WS-INPUT-LINE)) TO WS-GRAD-YEAR
+            IF WS-GRAD-YEAR >= 2025 AND WS-GRAD-YEAR <= 2033
+                EXIT PERFORM
+            ELSE
+                MOVE "Graduation Year has to be between 2025 and 2033." TO WS-LINE
+                PERFORM WRITE-LN
+                MOVE 0 TO WS-GRAD-YEAR
+            END-IF
+        ELSE
+            MOVE "Graduation Year has to follow a 4 digit format (e.g., 2025)." TO WS-LINE
+            PERFORM WRITE-LN
+            MOVE 0 TO WS-GRAD-YEAR
+        END-IF
+    END-PERFORM.
+
+    IF EOF-INPUT = 'Y'
+        EXIT PARAGRAPH
+    END-IF.
+
 CREATE-PROFILE.
     MOVE SPACES TO WS-FIRST-NAME WS-LAST-NAME
 
@@ -526,6 +560,7 @@ CREATE-PROFILE.
     perform FIRST-NAME-TAKING
     perform LAST-NAME-TAKING
     perform UNIVERSITY-TAKING
+    perform GRAD-YEAR-TAKING
 
     *> Get Optional profile fields
     perform ABOUT-ME-TAKING
@@ -535,6 +570,7 @@ CREATE-PROFILE.
     MOVE WS-FIRST-NAME TO P-FIRST-NAME(IDX)
     MOVE WS-LAST-NAME TO P-LAST-NAME(IDX)
     MOVE WS-UNIVERSITY TO P-UNIVERSITY(IDX)
+    MOVE WS-GRAD-YEAR TO P-GRAD-YEAR(IDX)
     MOVE WS-ABOUT-ME TO P-ABOUT-ME(IDX)
 
     MOVE "Profile saved successfully!" TO WS-LINE
