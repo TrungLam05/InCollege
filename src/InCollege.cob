@@ -459,15 +459,15 @@ FIRST-NAME-TAKING.
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
         END-IF
-        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-FIRST-NAME
-        IF WS-FIRST-NAME = SPACES
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
             MOVE "First Name is required." TO WS-LINE
             PERFORM WRITE-LN
         ELSE
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-FIRST-NAME)) > 40
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
                 MOVE "First Name cannot be longer than 40 characters." TO WS-LINE
                 PERFORM WRITE-LN
-                MOVE SPACES TO WS-FIRST-NAME
+            ELSE
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-FIRST-NAME
             END-IF
         END-IF
     END-PERFORM.
@@ -485,15 +485,15 @@ MAJOR-TAKING.
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
         END-IF
-        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-MAJOR
-        IF WS-MAJOR = SPACES
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
             MOVE "Major is required." TO WS-LINE
             PERFORM WRITE-LN
         ELSE
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-MAJOR)) > 60
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 60
                 MOVE "Major cannot be longer than 60 characters." TO WS-LINE
                 PERFORM WRITE-LN
-                MOVE SPACES TO WS-MAJOR
+            ELSE
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-MAJOR
             END-IF
         END-IF
     END-PERFORM.
@@ -512,15 +512,15 @@ LAST-NAME-TAKING.
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
         END-IF
-        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-LAST-NAME
-        IF WS-LAST-NAME = SPACES
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
             MOVE "Last Name is required." TO WS-LINE
             PERFORM WRITE-LN
         ELSE
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-LAST-NAME)) > 40
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
                 MOVE "Last Name cannot be longer than 40 characters." TO WS-LINE
                 PERFORM WRITE-LN
-                MOVE SPACES TO WS-LAST-NAME
+            ELSE
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-LAST-NAME
             END-IF
         END-IF
     END-PERFORM.
@@ -557,15 +557,15 @@ UNIVERSITY-TAKING.
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
         END-IF
-        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-UNIVERSITY
-        IF WS-UNIVERSITY = SPACES
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
             MOVE "University/College is required." TO WS-LINE
             PERFORM WRITE-LN
         ELSE
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-UNIVERSITY)) > 60
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 60
                 MOVE "University/College cannot be longer than 60 characters." TO WS-LINE
                 PERFORM WRITE-LN
-                MOVE SPACES TO WS-UNIVERSITY
+            ELSE
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-UNIVERSITY
             END-IF
         END-IF
     END-PERFORM.

@@ -26,32 +26,6 @@ Smith
 Enter University/College Attended:
 MIT
 Enter Graduation Year (YYYY):
-2030
-Enter Major:
-Biomedical Engineeringdfgdgfdgfdgdfgfdgfdgfdgfdgfdgdfgdfgdgfd
 Enter About Me (optional, max 200 chars, enter blank line to skip):
-I am super cool
 Profile saved successfully!
-You are on the main page
-Select one of five options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-5
-You selected View My Profile.
---- Your Profile ---
-Name: Mayla Smith
-University: MIT
-Graduation Year: 2030
-Major: Biomedical Engineeringdfgdgfdgfdgdfgfdgfdgfdgfdgfdgdfgdfgdgf
-About Me: I am super cool
-You are on the main page
-Select one of five options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
 Thank you for using InCollege. Goodbye!
