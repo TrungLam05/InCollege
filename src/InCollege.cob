@@ -34,6 +34,7 @@ FD  PROFILES-FILE.
     05 PRO-USERNAME        PIC X(20).
     05 PRO-FIRST-NAME      PIC X(40).
     05 PRO-LAST-NAME       PIC X(40).
+    05 PRO-UNIVERSITY      PIC X(60).
     05 PRO-ABOUT-ME        PIC X(150).
 
 WORKING-STORAGE SECTION.
@@ -64,6 +65,7 @@ WORKING-STORAGE SECTION.
         10 P-USERNAME        PIC X(20).
         10 P-FIRST-NAME      PIC X(40).
         10 P-LAST-NAME       PIC X(40).
+        10 P-UNIVERSITY      PIC X(60).
         10 P-ABOUT-ME        PIC X(150).
 
 *> Indexing variables
@@ -75,6 +77,7 @@ WORKING-STORAGE SECTION.
 *> Student Profile variables
 01  WS-FIRST-NAME         PIC X(40) VALUE SPACES.
 01  WS-LAST-NAME          PIC X(40) VALUE SPACES.
+01  WS-UNIVERSITY         PIC X(60) VALUE SPACES.
 01  WS-ABOUT-ME           PIC X(150) VALUE SPACES.
 
 *> Flag variables
@@ -201,6 +204,7 @@ LOAD-PROFILES.
                             MOVE PRO-USERNAME TO P-USERNAME(IDX)
                             MOVE PRO-FIRST-NAME TO P-FIRST-NAME(IDX)
                             MOVE PRO-LAST-NAME TO P-LAST-NAME(IDX)
+                            MOVE PRO-UNIVERSITY TO P-UNIVERSITY(IDX)
                             MOVE PRO-ABOUT-ME TO P-ABOUT-ME(IDX)
                             EXIT PERFORM
                         END-IF
@@ -231,6 +235,7 @@ SAVE-PROFILES.
             MOVE P-USERNAME(IDX) TO PRO-USERNAME
             MOVE P-FIRST-NAME(IDX) TO PRO-FIRST-NAME
             MOVE P-LAST-NAME(IDX) TO PRO-LAST-NAME
+            MOVE P-UNIVERSITY(IDX) TO PRO-UNIVERSITY
             MOVE P-ABOUT-ME(IDX) TO PRO-ABOUT-ME
             WRITE PRO-REC
         END-IF
@@ -489,18 +494,47 @@ MOVE SPACES TO WS-ABOUT-ME
         END-IF
     END-IF.
 
+UNIVERSITY-TAKING.
+    PERFORM UNTIL WS-UNIVERSITY NOT = SPACES OR EOF-INPUT = 'Y'
+        MOVE "Enter University/College Attended: " TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-UNIVERSITY
+        IF WS-UNIVERSITY = SPACES
+            MOVE "University/College is required." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-UNIVERSITY)) > 60
+                MOVE "University/College cannot be longer than 60 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                MOVE SPACES TO WS-UNIVERSITY
+            END-IF
+        END-IF
+    END-PERFORM.
+
+    IF EOF-INPUT = 'Y'
+        EXIT PARAGRAPH
+    END-IF.
+
 CREATE-PROFILE.
     MOVE SPACES TO WS-FIRST-NAME WS-LAST-NAME
 
-    *> Get First Name
+    *> Get Required profile fields
     perform FIRST-NAME-TAKING
-    perform ABOUT-ME-TAKING
     perform LAST-NAME-TAKING
+    perform UNIVERSITY-TAKING
+
+    *> Get Optional profile fields
+    perform ABOUT-ME-TAKING
 
     *> Save the profile information to the table using the current user's index
     MOVE WS-USERNAME TO P-USERNAME(IDX)
     MOVE WS-FIRST-NAME TO P-FIRST-NAME(IDX)
     MOVE WS-LAST-NAME TO P-LAST-NAME(IDX)
+    MOVE WS-UNIVERSITY TO P-UNIVERSITY(IDX)
     MOVE WS-ABOUT-ME TO P-ABOUT-ME(IDX)
 
     MOVE "Profile saved successfully!" TO WS-LINE
