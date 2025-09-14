@@ -38,75 +38,54 @@ Software Intern
 Experience #1 - Company/Organization:
 Google
 Experience #1 - Dates (e.g., 05/25-09/25):
-05/25-09/26
+05/25-09/25
 Experience #1 - Description (optional, max 200 chars, blank to skip):
 Lalalalalalalalala
 Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
-done
+
+Experience #2 - Title:
+Software Intern 2
+Experience #2 - Company/Organization:
+META
+Experience #2 - Dates (e.g., 05/25-09/25):
+05/25-09/26
+Experience #2 - Description (optional, max 200 chars, blank to skip):
+ahahahahahahahahhaah
+Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
+
+Experience #3 - Title:
+Software Intern 3
+Experience #3 - Company/Organization:
+Amazon
+Experience #3 - Dates (e.g., 05/25-09/25):
+05/25-09/27
+Experience #3 - Description (optional, max 200 chars, blank to skip):
+stuff and things
 Add Education (optional, max 3 entries. Enter 'DONE' to finish):
-done
-Profile saved successfully!
-You are on the main page
-Select one of five options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-Bachelor of Science
-Invalid choice.
-You are on the main page
-Select one of five options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
+
+Education #1 - Degree:
+Computer Science
+Education #1 - University/College:
 USF
-Invalid choice.
-You are on the main page
-Select one of five options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-2021-2025
-Invalid choice.
-You are on the main page
-Select one of five options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-done
-Invalid choice.
-You are on the main page
-Select one of five options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-5
-You selected View My Profile.
---- Your Profile ---
-Name: Jane Doe
-University: UF
-Graduation Year: 2026
-Major: Marketing
-About Me: new bio
-Experience #1
-  Job Title: Software Intern
-  Company: Google
-  Dates: 05/25-09/26
-  Description: Lalalalalalalalala
-Experience #2: N/A
-Experience #3: N/A
-Degree #1: N/A
-Degree #2: N/A
-Degree #3: N/A
+Education #1 - Years Attended (e.g., 2023-2025):
+2025-2029
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+
+Education #2 - Degree:
+Business
+Education #2 - University/College:
+UCF
+Education #2 - Years Attended (e.g., 2023-2025):
+2024-2028
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+
+Education #3 - Degree:
+Marketing
+Education #3 - University/College:
+FIU
+Education #3 - Years Attended (e.g., 2023-2025):
+2023-2027
+Profile saved successfully!
 You are on the main page
 Select one of five options
      1.Job search/internship
