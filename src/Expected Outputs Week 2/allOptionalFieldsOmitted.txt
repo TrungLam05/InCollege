@@ -1,0 +1,57 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+8CharPW
+Please enter your password:
+Eight88!
+You have successfully logged in. Welcome, 8CharPW!
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+4
+You selected Create/Edit My Profile.
+--- Create/Edit Profile ---
+Enter First Name:
+Anzhelika Leonivodva
+Enter Last Name:
+Kurnikova
+Enter University/College Attended:
+University of South Florida
+Enter Graduation Year (YYYY):
+2026
+Enter Major:
+Computer Science
+Enter About Me (optional, max 200 chars, enter blank line to skip):
+
+Profile saved successfully!
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+5
+You selected View My Profile.
+--- Your Profile ---
+Name: Anzhelika Leonivodva Kurnikova
+University: University of South Florida
+Graduation Year: 2026
+Major: Computer Science
+About Me: N/A
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+Thank you for using InCollege. Goodbye!

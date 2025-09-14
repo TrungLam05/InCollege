@@ -1,0 +1,82 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+LALALALA
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+4
+You selected Create/Edit My Profile.
+--- Create/Edit Profile ---
+Enter First Name:
+This is a first name that is definitely way too long to be accepted
+First Name cannot be longer than 40 characters.
+Enter First Name:
+Mayla
+Enter Last Name:
+This is a last name that is definitely way too long to be accepted
+Last Name cannot be longer than 40 characters.
+Enter Last Name:
+Smith
+Enter University/College Attended:
+This is a university/college name that is definitely way too long to be accepted
+University/College cannot be longer than 60 characters.
+Enter University/College Attended:
+MIT
+Enter Graduation Year (YYYY):
+This is a graduation year that is definitely too long
+Graduation Year has to follow a 4 digit format (e.g., 2025).
+Enter Graduation Year (YYYY):
+2025
+Enter Major:
+This is a major that is definitely way too long to be accepted. Adding some extra characters to ensure it exceeds the limit
+Major cannot be longer than 60 characters.
+Enter Major:
+Computer Science
+Enter About Me (optional, max 200 chars, enter blank line to skip):
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+About Me cannot be longer than 200 characters.
+Profile saved successfully!
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+
+Invalid choice.
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+5
+You selected View My Profile.
+--- Your Profile ---
+Name: Mayla Smith
+University: MIT
+Graduation Year: 2025
+Major: Computer Science
+About Me: N/A
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+Thank you for using InCollege. Goodbye!
