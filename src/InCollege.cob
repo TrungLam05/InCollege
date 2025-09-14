@@ -727,26 +727,75 @@ EXPERIENCE-TAKING.
 
 *> Function to capture the education details during profile creation/editing
 EDUCATION-TAKING.
-    MOVE SPACES TO WS-EDUCATION
-    PERFORM UNTIL WS-EDUCATION NOT = SPACES OR EOF-INPUT = 'Y'
-        MOVE "Enter Education Details (optional, max 200 chars, enter blank line to skip):" TO WS-LINE
-        PERFORM WRITE-LN
-        PERFORM READ-NEXT
-        IF EOF-INPUT = 'Y'
-            EXIT PERFORM
-        END-IF
-        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
-            MOVE "Education Details are required. Please enter them." TO WS-LINE
+        MOVE 1 TO I
+        PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3 OR EOF-INPUT = 'Y'
+            MOVE SPACES TO DEGREE-TITLE(I) DEGREE-SCHOOL(I) DEGREE-YEARS(I)
+            MOVE "Enter Education Entry #" TO WS-LINE
+            STRING WS-LINE DELIMITED BY SIZE I DELIMITED BY SIZE INTO WS-LINE
             PERFORM WRITE-LN
-        ELSE
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
-                MOVE "Education Details cannot be longer than 200 characters." TO WS-LINE
-                PERFORM WRITE-LN
-            ELSE
-                MOVE WS-INPUT-LINE TO WS-EDUCATION
+            MOVE "Type 'done' to finish or leave blank to skip." TO WS-LINE
+            PERFORM WRITE-LN
+
+            MOVE "Degree/Title (e.g., BSc Computer Science):" TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
             END-IF
-        END-IF
-    END-PERFORM.
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES OR WS-INPUT-LINE = "done"
+                IF WS-INPUT-LINE = "done"
+                    EXIT PERFORM
+                END-IF
+                CONTINUE
+            END-IF
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                MOVE "Degree/Title cannot be longer than 40 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO DEGREE-TITLE(I)
+
+            MOVE "School/University:" TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                MOVE "School/University is required. Please enter it." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                MOVE "School/University cannot be longer than 40 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO DEGREE-SCHOOL(I)
+
+            MOVE "Years (e.g., 2021-2025):" TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                MOVE "Years are required. Please enter them." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                MOVE "Years cannot be longer than 40 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO DEGREE-YEARS(I)
+        END-PERFORM.
 
 *> Main function to create or edit a profile
 CREATE-PROFILE.
