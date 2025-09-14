@@ -48,13 +48,13 @@ FD  PROFILES-FILE.
         10 PRO-JOB          OCCURS 3 TIMES.
             15 PRO-JOB-TITLE        PIC X(40) VALUE SPACES.
             15 PRO-JOB-COMPANY     PIC X(40) VALUE SPACES.
-            15 PRO-JOB-DURATION    PIC 9(8) VALUE 0.
+            15 PRO-JOB-DURATION    PIC X(8) VALUE 0.
             15 PRO-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
     05 PRO-EDUCATION.
         10 PRO-DEGREE        OCCURS 3 TIMES.
             15 PRO-DEGREE-TITLE        PIC X(40) VALUE SPACES.
             15 PRO-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
-            15 PRO-DEGREE-YEARS        PIC 9(9) VALUE 0.
+            15 PRO-DEGREE-YEARS        PIC X(9) VALUE 0.
 
 WORKING-STORAGE SECTION.
 
@@ -89,17 +89,17 @@ WORKING-STORAGE SECTION.
         10 P-MAJOR           PIC X(60).
         10 P-ABOUT-ME        PIC X(200).
 
-        10 P-EXPERIENCE
-            15 P-JOB          OCCURS 3 TIMES.
+        10 P-EXPERIENCE.
+            15 P-JOB OCCURS 3 TIMES.
                 20 P-JOB-TITLE        PIC X(40) VALUE SPACES.
                 20 P-JOB-COMPANY     PIC X(40) VALUE SPACES.
-                20 P-JOB-DURATION    PIC 9(8) VALUE 0.
+                20 P-JOB-DURATION    PIC X(8) VALUE 0.
                 20 P-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
-        10 P-EDUCATION
-            15 P-DEGREE        OCCURS 3 TIMES.
+        10 P-EDUCATION.
+            15 P-DEGREE OCCURS 3 TIMES.
                 20 P-DEGREE-TITLE        PIC X(40) VALUE SPACES.
                 20 P-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
-                20 P-DEGREE-YEARS        PIC 9(9) VALUE 0.
+                20 P-DEGREE-YEARS        PIC X(9) VALUE 0.
 
 *> Indexing variables
 01  IDX                    PIC 9 VALUE 0.
@@ -116,17 +116,17 @@ WORKING-STORAGE SECTION.
     05  WS-MAJOR              PIC X(60) VALUE SPACES.
     05  WS-ABOUT-ME           PIC X(200) VALUE SPACES.
 
-    05  EXPERIENCE.
-        10 JOB          OCCURS 3 TIMES.
-            15 JOB-TITLE        PIC X(40) VALUE SPACES.
-            15 JOB-COMPANY     PIC X(40) VALUE SPACES.
-            15 JOB-DURATION    PIC 9(8) VALUE 0.
-            15 JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
-    05 EDUCATION.
-        10 DEGREE          OCCURS 3 TIMES.
-            15 DEGREE-TITLE        PIC X(40) VALUE SPACES.
-            15 DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
-            15 DEGREE-YEARS        PIC 9(9) VALUE 0.
+    05  WS-EXPERIENCE.
+        10 WS-JOB          OCCURS 3 TIMES.
+            15 WS-JOB-TITLE        PIC X(40) VALUE SPACES.
+            15 WS-JOB-COMPANY     PIC X(40) VALUE SPACES.
+            15 WS-JOB-DURATION    PIC X(8) VALUE 0.
+            15 WS-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
+    05 WS-EDUCATION.
+        10 WS-DEGREE          OCCURS 3 TIMES.
+            15 WS-DEGREE-TITLE        PIC X(40) VALUE SPACES.
+            15 WS-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
+            15 WS-DEGREE-YEARS        PIC X(9) VALUE 0.
 
 
 
@@ -641,7 +641,8 @@ MOVE 0 TO WS-GRAD-YEAR.
 EXPERIENCE-TAKING.
         MOVE 1 TO I
         PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3 OR EOF-INPUT = 'Y'
-            MOVE SPACES TO JOB-TITLE(I) JOB-COMPANY(I) JOB-DURATION(I) JOB-DESCRIPTION(I)
+            MOVE SPACES TO WS-JOB-TITLE(I) WS-JOB-COMPANY(I) WS-JOB-DESCRIPTION(I)
+            MOVE ZERO TO WS-JOB-DURATION(I)
             MOVE "Enter Work Experience #" TO WS-LINE
             STRING WS-LINE DELIMITED BY SIZE I DELIMITED BY SIZE INTO WS-LINE
             PERFORM WRITE-LN
@@ -666,7 +667,7 @@ EXPERIENCE-TAKING.
                 SUBTRACT 1 FROM I
                 CONTINUE
             END-IF
-            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO JOB-TITLE(I)
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-TITLE(I)
 
             MOVE "Company/Organization:" TO WS-LINE
             PERFORM WRITE-LN
@@ -686,7 +687,7 @@ EXPERIENCE-TAKING.
                 SUBTRACT 1 FROM I
                 CONTINUE
             END-IF
-            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO JOB-COMPANY(I)
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-COMPANY(I)
 
             MOVE "Dates (e.g., Summer 2024):" TO WS-LINE
             PERFORM WRITE-LN
@@ -706,7 +707,7 @@ EXPERIENCE-TAKING.
                 SUBTRACT 1 FROM I
                 CONTINUE
             END-IF
-            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO JOB-DURATION(I)
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DURATION(I)
 
             MOVE "Description (optional, max 200 chars):" TO WS-LINE
             PERFORM WRITE-LN
@@ -721,7 +722,7 @@ EXPERIENCE-TAKING.
                 CONTINUE
             END-IF
             IF FUNCTION TRIM(WS-INPUT-LINE) NOT = SPACES
-                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO JOB-DESCRIPTION(I)
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DESCRIPTION(I)
             END-IF
         END-PERFORM.
 
@@ -729,7 +730,8 @@ EXPERIENCE-TAKING.
 EDUCATION-TAKING.
         MOVE 1 TO I
         PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3 OR EOF-INPUT = 'Y'
-            MOVE SPACES TO DEGREE-TITLE(I) DEGREE-SCHOOL(I) DEGREE-YEARS(I)
+            MOVE SPACES TO WS-DEGREE-TITLE(I) WS-DEGREE-SCHOOL(I)
+            MOVE ZERO TO WS-DEGREE-YEARS(I)
             MOVE "Enter Education Entry #" TO WS-LINE
             STRING WS-LINE DELIMITED BY SIZE I DELIMITED BY SIZE INTO WS-LINE
             PERFORM WRITE-LN
@@ -754,7 +756,7 @@ EDUCATION-TAKING.
                 SUBTRACT 1 FROM I
                 CONTINUE
             END-IF
-            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO DEGREE-TITLE(I)
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-DEGREE-TITLE(I)
 
             MOVE "School/University:" TO WS-LINE
             PERFORM WRITE-LN
@@ -774,7 +776,7 @@ EDUCATION-TAKING.
                 SUBTRACT 1 FROM I
                 CONTINUE
             END-IF
-            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO DEGREE-SCHOOL(I)
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-DEGREE-SCHOOL(I)
 
             MOVE "Years (e.g., 2021-2025):" TO WS-LINE
             PERFORM WRITE-LN
@@ -794,7 +796,7 @@ EDUCATION-TAKING.
                 SUBTRACT 1 FROM I
                 CONTINUE
             END-IF
-            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO DEGREE-YEARS(I)
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-DEGREE-YEARS(I)
         END-PERFORM.
 
 *> Main function to create or edit a profile

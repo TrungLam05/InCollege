@@ -24,5 +24,19 @@ Mayla
 Enter Last Name:
 Smith
 Enter University/College Attended:
-Profile creation stopped because required field University was not provided.
+blabla
+Enter Graduation Year (YYYY):
+2025
+Enter Major:
+MAJOR
+Enter About Me (optional, max 200 chars, enter blank line to skip):
+
+Enter Work Experience #
+Type 'done' to finish or leave blank to skip.
+Title (e.g., Software Intern):
+
+Company/Organization:
+DONE
+Dates (e.g., Summer 2024):
+Profile saved successfully!
 Thank you for using InCollege. Goodbye!
