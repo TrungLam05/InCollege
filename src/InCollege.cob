@@ -48,7 +48,7 @@ FD  PROFILES-FILE.
         10 PRO-JOB          OCCURS 3 TIMES.
             15 PRO-JOB-TITLE        PIC X(40) VALUE SPACES.
             15 PRO-JOB-COMPANY     PIC X(40) VALUE SPACES.
-            15 PRO-JOB-DURATION    PIC X(8) VALUE 0.
+            15 PRO-JOB-DURATION    PIC X(11) VALUE 0.
             15 PRO-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
     05 PRO-EDUCATION.
         10 PRO-DEGREE        OCCURS 3 TIMES.
@@ -67,6 +67,7 @@ WORKING-STORAGE SECTION.
 01  WS-LINE                 PIC X(256) VALUE SPACES.
 01  WS-INPUT-LINE           PIC X(256) VALUE SPACES.
 01  EOF-INPUT               PIC X VALUE 'N'.
+01  WS-VALID-INPUT  PIC X(01) VALUE 'N'.
 
 *> Menu variables
 01  MAIN-CHOICE               PIC X(10) VALUE SPACES.
@@ -93,7 +94,7 @@ WORKING-STORAGE SECTION.
             15 P-JOB OCCURS 3 TIMES.
                 20 P-JOB-TITLE        PIC X(40) VALUE SPACES.
                 20 P-JOB-COMPANY     PIC X(40) VALUE SPACES.
-                20 P-JOB-DURATION    PIC X(8) VALUE 0.
+                20 P-JOB-DURATION    PIC X(11) VALUE SPACES.
                 20 P-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
         10 P-EDUCATION.
             15 P-DEGREE OCCURS 3 TIMES.
@@ -120,7 +121,7 @@ WORKING-STORAGE SECTION.
         10 WS-JOB          OCCURS 3 TIMES.
             15 WS-JOB-TITLE        PIC X(40) VALUE SPACES.
             15 WS-JOB-COMPANY     PIC X(40) VALUE SPACES.
-            15 WS-JOB-DURATION    PIC X(8) VALUE 0.
+            15 WS-JOB-DURATION    PIC X(11) VALUE SPACES.
             15 WS-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
     05 WS-EDUCATION.
         10 WS-DEGREE          OCCURS 3 TIMES.
@@ -565,22 +566,29 @@ LAST-NAME-TAKING.
 
 *> Function to capture the optional bio during profile creation/editing
 ABOUT-ME-TAKING.
-MOVE SPACES TO WS-ABOUT-ME
-    MOVE "Enter About Me (optional, max 200 chars, enter blank line to skip):" TO WS-LINE
-    PERFORM WRITE-LN
-    PERFORM READ-NEXT
-    IF EOF-INPUT = 'Y'
-        EXIT PARAGRAPH
-    END-IF
-
-    IF WS-INPUT-LINE NOT = SPACES
-        IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
-            MOVE "About Me cannot be longer than 200 characters." TO WS-LINE
-            PERFORM WRITE-LN
-        ELSE
-            MOVE WS-INPUT-LINE TO WS-ABOUT-ME
+    MOVE SPACES TO WS-ABOUT-ME
+    PERFORM UNTIL WS-VALID-INPUT = 'Y' OR WS-INPUT-LINE = SPACES
+        MOVE "Enter About Me (optional, max 200 chars, enter blank line to skip):" TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
         END-IF
-    END-IF.
+
+        IF WS-INPUT-LINE NOT = SPACES
+           IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
+               MOVE "About Me cannot be longer than 200 characters." TO WS-LINE
+               MOVE 'N' TO WS-VALID-INPUT
+               PERFORM WRITE-LN
+           ELSE
+               MOVE WS-INPUT-LINE TO WS-ABOUT-ME
+               MOVE 'Y' TO WS-VALID-INPUT
+           END-IF
+        ELSE
+           MOVE 'Y' TO WS-VALID-INPUT
+        END-IF
+    END-PERFORM.
+EXIT PARAGRAPH.
 
 *> Function to capture the university during profile creation/editing
 UNIVERSITY-TAKING.
@@ -720,11 +728,17 @@ EXPERIENCE-TAKING.
                 SUBTRACT 1 FROM I
                 CONTINUE
             END-IF
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
-                MOVE "Dates cannot be longer than 40 characters." TO WS-LINE
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) NOT = 11 OR
+               FUNCTION TEST-NUMVAL(WS-INPUT-LINE(1:2)) NOT = 0 OR
+               FUNCTION TEST-NUMVAL(WS-INPUT-LINE(4:2)) NOT = 0 OR
+               FUNCTION TEST-NUMVAL(WS-INPUT-LINE(7:2)) NOT = 0 OR
+               FUNCTION TEST-NUMVAL(WS-INPUT-LINE(10:2)) NOT = 0 OR
+               WS-INPUT-LINE(3:1) NOT = "/" OR
+               WS-INPUT-LINE(6:1) NOT = "-" OR
+               WS-INPUT-LINE(9:1) NOT = "/"
+                MOVE "Invalid date format. Please use MM/YY-MM/YY." TO WS-LINE
                 PERFORM WRITE-LN
                 SUBTRACT 1 FROM I
-                CONTINUE
             END-IF
             MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DURATION(I)
             MOVE SPACES TO WS-LINE
