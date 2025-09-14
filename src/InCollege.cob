@@ -567,6 +567,7 @@ LAST-NAME-TAKING.
 
 *> Function to capture the optional bio during profile creation/editing
 ABOUT-ME-TAKING.
+    MOVE 'N' TO WS-VALID-INPUT
     MOVE SPACES TO WS-ABOUT-ME
     PERFORM UNTIL WS-VALID-INPUT = 'Y' OR WS-INPUT-LINE = SPACES
         MOVE "Enter About Me (optional, max 200 chars, enter blank line to skip):" TO WS-LINE
@@ -666,103 +667,108 @@ EXPERIENCE-TAKING.
                 END-IF
                 CONTINUE
             END-IF
+            PERFORM UNTIL WS-JOB-TITLE(I) NOT = SPACES OR EOF-INPUT = 'Y'
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Title:" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                   MOVE "Title is required. Please enter it." TO WS-LINE
+                   PERFORM WRITE-LN
+               ELSE
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                       MOVE "Title cannot be longer than 40 characters." TO WS-LINE
+                       PERFORM WRITE-LN
+                       ELSE
+                          MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-TITLE(I)
+                       END-IF
+               END-IF
+            END-PERFORM
+            PERFORM UNTIL WS-JOB-COMPANY(I) NOT = SPACES OR EOF-INPUT = 'Y'
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Company/Organization:" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                   MOVE "Company is required. Please enter it." TO WS-LINE
+                   PERFORM WRITE-LN
+               ELSE
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                       MOVE "Company cannot be longer than 40 characters." TO WS-LINE
+                       PERFORM WRITE-LN
+                   ELSE
+                        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-COMPANY(I)
+                   END-IF
+               END-IF
+            END-PERFORM
+            PERFORM UNTIL WS-JOB-DURATION(I) NOT = SPACES OR EOF-INPUT = 'Y'
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Dates (e.g., 05/25-09/25):" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                   MOVE "Dates are required. Please enter them." TO WS-LINE
+                   PERFORM WRITE-LN
+               ELSE
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) NOT = 11 OR
+                      FUNCTION TEST-NUMVAL(WS-INPUT-LINE(1:2)) NOT = 0 OR
+                      FUNCTION TEST-NUMVAL(WS-INPUT-LINE(4:2)) NOT = 0 OR
+                      FUNCTION TEST-NUMVAL(WS-INPUT-LINE(7:2)) NOT = 0 OR
+                      FUNCTION TEST-NUMVAL(WS-INPUT-LINE(10:2)) NOT = 0 OR
+                      WS-INPUT-LINE(3:1) NOT = "/" OR
+                      WS-INPUT-LINE(6:1) NOT = "-" OR
+                      WS-INPUT-LINE(9:1) NOT = "/"
+                       MOVE "Invalid date format. Please use MM/YY-MM/YY." TO WS-LINE
+                       PERFORM WRITE-LN
+                   ELSE
+                       MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DURATION(I)
+                   END-IF
+               END-IF
+            END-PERFORM
             MOVE SPACES TO WS-LINE
-            STRING "Experience #" DELIMITED BY SIZE
-            FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
-            " - Title:" DELIMITED BY SIZE
-            INTO WS-LINE
-            PERFORM WRITE-LN
-            PERFORM READ-NEXT
-            IF EOF-INPUT = 'Y'
-                EXIT PERFORM
-            END-IF
-            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
-                MOVE "Title is required. Please enter it." TO WS-LINE
-                PERFORM WRITE-LN
-                SUBTRACT 1 FROM I
-                CONTINUE
-            END-IF
-
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
-                MOVE "Title cannot be longer than 40 characters." TO WS-LINE
-                PERFORM WRITE-LN
-                SUBTRACT 1 FROM I
-                CONTINUE
-            END-IF
-            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-TITLE(I)
-            MOVE SPACES TO WS-LINE
-            STRING "Experience #" DELIMITED BY SIZE
-            FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
-            " - Company/Organization:" DELIMITED BY SIZE
-            INTO WS-LINE
-            PERFORM WRITE-LN
-            PERFORM READ-NEXT
-            IF EOF-INPUT = 'Y'
-                EXIT PERFORM
-            END-IF
-            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
-                MOVE "Company is required. Please enter it." TO WS-LINE
-                PERFORM WRITE-LN
-                SUBTRACT 1 FROM I
-                CONTINUE
-            END-IF
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
-                MOVE "Company cannot be longer than 40 characters." TO WS-LINE
-                PERFORM WRITE-LN
-                SUBTRACT 1 FROM I
-                CONTINUE
-            END-IF
-            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-COMPANY(I)
-            MOVE SPACES TO WS-LINE
-            STRING "Experience #" DELIMITED BY SIZE
-            FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
-            " - Dates (e.g., 05/25-09/25):" DELIMITED BY SIZE
-            INTO WS-LINE
-            PERFORM WRITE-LN
-            PERFORM READ-NEXT
-            IF EOF-INPUT = 'Y'
-                EXIT PERFORM
-            END-IF
-            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
-                MOVE "Dates are required. Please enter them." TO WS-LINE
-                PERFORM WRITE-LN
-                SUBTRACT 1 FROM I
-                CONTINUE
-            END-IF
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) NOT = 11 OR
-               FUNCTION TEST-NUMVAL(WS-INPUT-LINE(1:2)) NOT = 0 OR
-               FUNCTION TEST-NUMVAL(WS-INPUT-LINE(4:2)) NOT = 0 OR
-               FUNCTION TEST-NUMVAL(WS-INPUT-LINE(7:2)) NOT = 0 OR
-               FUNCTION TEST-NUMVAL(WS-INPUT-LINE(10:2)) NOT = 0 OR
-               WS-INPUT-LINE(3:1) NOT = "/" OR
-               WS-INPUT-LINE(6:1) NOT = "-" OR
-               WS-INPUT-LINE(9:1) NOT = "/"
-                MOVE "Invalid date format. Please use MM/YY-MM/YY." TO WS-LINE
-                PERFORM WRITE-LN
-                SUBTRACT 1 FROM I
-            END-IF
-            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DURATION(I)
-            MOVE SPACES TO WS-LINE
-            STRING "Experience #" DELIMITED BY SIZE
-            FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
-            " - Description (optional, max 200 chars, blank to skip):" DELIMITED BY SIZE
-            INTO WS-LINE
-            PERFORM WRITE-LN
-            PERFORM READ-NEXT
-            IF EOF-INPUT = 'Y'
-                EXIT PERFORM
-            END-IF
-            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
-                MOVE "Description cannot be longer than 200 characters." TO WS-LINE
-                PERFORM WRITE-LN
-                SUBTRACT 1 FROM I
-                CONTINUE
-            END-IF
-            IF FUNCTION TRIM(WS-INPUT-LINE) NOT = SPACES
-                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DESCRIPTION(I)
-            END-IF
-        END-PERFORM.
-
+            MOVE 'N' TO WS-VALID-INPUT
+            PERFORM UNTIL WS-VALID-INPUT = 'Y' OR WS-INPUT-LINE = SPACES
+               STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Description (optional, max 200 chars, blank to skip):" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF WS-INPUT-LINE NOT = SPACES
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
+                       MOVE "Description cannot be longer than 200 characters." TO WS-LINE
+                       MOVE 'N' TO WS-VALID-INPUT
+                       PERFORM WRITE-LN
+                   ELSE
+                       MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DESCRIPTION(I)
+                       MOVE 'Y' TO WS-VALID-INPUT
+                   END-IF
+               ELSE
+                   MOVE 'Y' TO WS-VALID-INPUT
+               END-IF
+            END-PERFORM
+       END-PERFORM.
 *> Function to capture the education details during profile creation/editing
 EDUCATION-TAKING.
         MOVE 1 TO I
