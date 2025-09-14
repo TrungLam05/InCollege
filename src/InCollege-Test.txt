@@ -2,11 +2,9 @@
 LALALALA
 Five!0000
 4
-Mayla
-Smith
-blabla
-2025
-MAJOR
-
-
-DONE
+Jane
+Doe
+UF
+2026
+Marketing
+This week, your team will extend the core functionality by enabling users to create ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff

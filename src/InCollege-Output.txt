@@ -20,23 +20,24 @@ Select one of five options
 You selected Create/Edit My Profile.
 --- Create/Edit Profile ---
 Enter First Name:
-Mayla
+Jane
 Enter Last Name:
-Smith
+Doe
 Enter University/College Attended:
-blabla
+UF
 Enter Graduation Year (YYYY):
-2025
+2026
 Enter Major:
-MAJOR
+Marketing
 Enter About Me (optional, max 200 chars, enter blank line to skip):
-
-Enter Work Experience #
-Type 'done' to finish or leave blank to skip.
-Title (e.g., Software Intern):
-
-Company/Organization:
-DONE
-Dates (e.g., Summer 2024):
+This week, your team will extend the core functionality by enabling users to create ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
+About Me cannot be longer than 200 characters.
 Profile saved successfully!
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
 Thank you for using InCollege. Goodbye!
