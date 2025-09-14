@@ -140,6 +140,7 @@ WORKING-STORAGE SECTION.
 01  HAS-DIGIT          PIC X VALUE 'N'.
 01  HAS-SPECIAL       PIC X VALUE 'N'.
 01  I                 PIC 99 VALUE 0.
+01  I-DISPLAY         PIC Z9.
 01  CHAR             PIC X VALUE SPACE.
 01 HAS-SPACE      PIC X VALUE 'N'.
 
@@ -643,24 +644,36 @@ EXPERIENCE-TAKING.
         PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3 OR EOF-INPUT = 'Y'
             MOVE SPACES TO WS-JOB-TITLE(I) WS-JOB-COMPANY(I) WS-JOB-DESCRIPTION(I)
             MOVE ZERO TO WS-JOB-DURATION(I)
-            MOVE "Enter Work Experience #" TO WS-LINE
-            STRING WS-LINE DELIMITED BY SIZE I DELIMITED BY SIZE INTO WS-LINE
-            PERFORM WRITE-LN
-            MOVE "Type 'done' to finish or leave blank to skip." TO WS-LINE
-            PERFORM WRITE-LN
-
-            MOVE "Title (e.g., Software Intern):" TO WS-LINE
+            MOVE I TO I-DISPLAY
+            MOVE "Add Experience (optional, max 3 entries. Enter 'DONE' to finish):" TO WS-LINE
             PERFORM WRITE-LN
             PERFORM READ-NEXT
             IF EOF-INPUT = 'Y'
                 EXIT PERFORM
             END-IF
-            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES OR WS-INPUT-LINE = "done"
-                IF WS-INPUT-LINE = "done"
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES OR FUNCTION UPPER-CASE(FUNCTION TRIM(WS-INPUT-LINE)) = "DONE"
+                IF FUNCTION UPPER-CASE(FUNCTION TRIM(WS-INPUT-LINE)) = "DONE"
                     EXIT PERFORM
                 END-IF
                 CONTINUE
             END-IF
+            MOVE SPACES TO WS-LINE
+            STRING "Experience #" DELIMITED BY SIZE
+            FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+            " - Title:" DELIMITED BY SIZE
+            INTO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                MOVE "Title is required. Please enter it." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+
             IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
                 MOVE "Title cannot be longer than 40 characters." TO WS-LINE
                 PERFORM WRITE-LN
@@ -668,8 +681,11 @@ EXPERIENCE-TAKING.
                 CONTINUE
             END-IF
             MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-TITLE(I)
-
-            MOVE "Company/Organization:" TO WS-LINE
+            MOVE SPACES TO WS-LINE
+            STRING "Experience #" DELIMITED BY SIZE
+            FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+            " - Company/Organization:" DELIMITED BY SIZE
+            INTO WS-LINE
             PERFORM WRITE-LN
             PERFORM READ-NEXT
             IF EOF-INPUT = 'Y'
@@ -688,8 +704,11 @@ EXPERIENCE-TAKING.
                 CONTINUE
             END-IF
             MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-COMPANY(I)
-
-            MOVE "Dates (e.g., Summer 2024):" TO WS-LINE
+            MOVE SPACES TO WS-LINE
+            STRING "Experience #" DELIMITED BY SIZE
+            FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+            " - Dates (e.g., 05/25-09/25):" DELIMITED BY SIZE
+            INTO WS-LINE
             PERFORM WRITE-LN
             PERFORM READ-NEXT
             IF EOF-INPUT = 'Y'
@@ -708,8 +727,11 @@ EXPERIENCE-TAKING.
                 CONTINUE
             END-IF
             MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DURATION(I)
-
-            MOVE "Description (optional, max 200 chars):" TO WS-LINE
+            MOVE SPACES TO WS-LINE
+            STRING "Experience #" DELIMITED BY SIZE
+            FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+            " - Description (optional, max 200 chars, blank to skip):" DELIMITED BY SIZE
+            INTO WS-LINE
             PERFORM WRITE-LN
             PERFORM READ-NEXT
             IF EOF-INPUT = 'Y'
