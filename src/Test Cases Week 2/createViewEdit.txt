@@ -2,18 +2,40 @@
 LALALALA
 Five!0000
 4
-Mayla
-Smith
-USF
-2028
-CS
-I don't want to be unemployed.
-5
-4
-Maya
-Smithereens
+Jane
+Doe
 UF
 2026
-CE
-I am employed.
+Marketing
+new bio
+
+Software Intern
+Google
+05/25-09/25
+Lalalalalalalalala
+done
+
+Bachelor of Science
+USF
+2021-2025
+done
+5
+4
+Jane
+Doe
+USF
+2026
+Agriculture
+I'm a farmer dun dun dun.
+
+Fishermen
+Google
+05/25-09/25
+Lalalalalalalalala
+done
+
+Bachelor of Frogs
+USF
+2021-2024
+done
 5

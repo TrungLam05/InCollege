@@ -47,16 +47,52 @@ Computer Science
 Enter About Me (optional, max 200 chars, enter blank line to skip):
 This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
 About Me cannot be longer than 200 characters.
-Profile saved successfully!
-You are on the main page
-Select one of five options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
+Enter About Me (optional, max 200 chars, enter blank line to skip):
+Decently sized about Me
+Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
 
-Invalid choice.
+Experience #1 - Title:
+This is a description that is definitely more than allowed characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
+Title cannot be longer than 40 characters.
+Experience #1 - Title:
+Software Engineer
+Experience #1 - Company/Organization:
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+Company cannot be longer than 40 characters.
+Experience #1 - Company/Organization:
+Tech Computer
+Experience #1 - Dates (e.g., 05/25-09/25):
+05/25-05/266
+Invalid date format. Please use MM/YY-MM/YY.
+Experience #1 - Dates (e.g., 05/25-09/25):
+05/25-05/26
+Experience #1 - Description (optional, max 200 chars, blank to skip):
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+Description cannot be longer than 200 characters.
+Experience #1 - Description (optional, max 200 chars, blank to skip):
+derka derka
+Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
+DONE
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+
+Education #1 - Degree:
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+Degree cannot be longer than 40 characters.
+Education #1 - Degree:
+Bachelor of stuff
+Education #1 - University/College:
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+University cannot be longer than 40 characters.
+Education #1 - University/College:
+FAU
+Education #1 - Years Attended (e.g., 2023-2025):
+20000006-8880000
+Years Attended must be in format YYYY-YYYY (digits only).
+Education #1 - Years Attended (e.g., 2023-2025):
+2021-2025
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+DONE
+Profile saved successfully!
 You are on the main page
 Select one of five options
      1.Job search/internship
@@ -71,7 +107,20 @@ Name: Mayla Smith
 University: MIT
 Graduation Year: 2025
 Major: Computer Science
-About Me: N/A
+About Me: Decently sized about Me
+Experience #1
+  Job Title: Software Engineer
+  Company: Tech Computer
+  Dates: 05/25-05/26
+  Description: derka derka
+Experience #2: N/A
+Experience #3: N/A
+Degree #1
+  Degree: Bachelor of stuff
+  University: FAU
+  Years: 2021-2025
+Degree #2: N/A
+Degree #3: N/A
 You are on the main page
 Select one of five options
      1.Job search/internship

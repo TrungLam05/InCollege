@@ -20,17 +20,39 @@ Select one of five options
 You selected Create/Edit My Profile.
 --- Create/Edit Profile ---
 Enter First Name:
-Mayla
+Jane
 Enter Last Name:
-Smith
+Doe
 Enter University/College Attended:
-USF
+UF
 Enter Graduation Year (YYYY):
-2028
+2026
 Enter Major:
-CS
+Marketing
 Enter About Me (optional, max 200 chars, enter blank line to skip):
-I don't want to be unemployed.
+new bio
+Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
+
+Experience #1 - Title:
+Software Intern
+Experience #1 - Company/Organization:
+Google
+Experience #1 - Dates (e.g., 05/25-09/25):
+05/25-09/25
+Experience #1 - Description (optional, max 200 chars, blank to skip):
+Lalalalalalalalala
+Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
+done
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+
+Education #1 - Degree:
+Bachelor of Science
+Education #1 - University/College:
+USF
+Education #1 - Years Attended (e.g., 2023-2025):
+2021-2025
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+done
 Profile saved successfully!
 You are on the main page
 Select one of five options
@@ -42,11 +64,24 @@ Select one of five options
 5
 You selected View My Profile.
 --- Your Profile ---
-Name: Mayla Smith
-University: USF
-Graduation Year: 2028
-Major: CS
-About Me: I don't want to be unemployed.
+Name: Jane Doe
+University: UF
+Graduation Year: 2026
+Major: Marketing
+About Me: new bio
+Experience #1
+  Job Title: Software Intern
+  Company: Google
+  Dates: 05/25-09/25
+  Description: Lalalalalalalalala
+Experience #2: N/A
+Experience #3: N/A
+Degree #1
+  Degree: Bachelor of Science
+  University: USF
+  Years: 2021-2025
+Degree #2: N/A
+Degree #3: N/A
 You are on the main page
 Select one of five options
      1.Job search/internship
@@ -58,17 +93,39 @@ Select one of five options
 You selected Create/Edit My Profile.
 --- Create/Edit Profile ---
 Enter First Name:
-Maya
+Jane
 Enter Last Name:
-Smithereens
+Doe
 Enter University/College Attended:
-UF
+USF
 Enter Graduation Year (YYYY):
 2026
 Enter Major:
-CE
+Agriculture
 Enter About Me (optional, max 200 chars, enter blank line to skip):
-I am employed.
+I'm a farmer dun dun dun.
+Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
+
+Experience #1 - Title:
+Fishermen
+Experience #1 - Company/Organization:
+Google
+Experience #1 - Dates (e.g., 05/25-09/25):
+05/25-09/25
+Experience #1 - Description (optional, max 200 chars, blank to skip):
+Lalalalalalalalala
+Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
+done
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+
+Education #1 - Degree:
+Bachelor of Frogs
+Education #1 - University/College:
+USF
+Education #1 - Years Attended (e.g., 2023-2025):
+2021-2024
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+done
 Profile saved successfully!
 You are on the main page
 Select one of five options
@@ -80,11 +137,24 @@ Select one of five options
 5
 You selected View My Profile.
 --- Your Profile ---
-Name: Maya Smithereens
-University: UF
+Name: Jane Doe
+University: USF
 Graduation Year: 2026
-Major: CE
-About Me: I am employed.
+Major: Agriculture
+About Me: I'm a farmer dun dun dun.
+Experience #1
+  Job Title: Fishermen
+  Company: Google
+  Dates: 05/25-09/25
+  Description: Lalalalalalalalala
+Experience #2: N/A
+Experience #3: N/A
+Degree #1
+  Degree: Bachelor of Frogs
+  University: USF
+  Years: 2021-2024
+Degree #2: N/A
+Degree #3: N/A
 You are on the main page
 Select one of five options
      1.Job search/internship
