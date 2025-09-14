@@ -652,8 +652,7 @@ MOVE 0 TO WS-GRAD-YEAR.
 EXPERIENCE-TAKING.
         MOVE 1 TO I
         PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3 OR EOF-INPUT = 'Y'
-            MOVE SPACES TO WS-JOB-TITLE(I) WS-JOB-COMPANY(I) WS-JOB-DESCRIPTION(I)
-            MOVE ZERO TO WS-JOB-DURATION(I)
+            MOVE SPACES TO WS-JOB-TITLE(I) WS-JOB-COMPANY(I) WS-JOB-DESCRIPTION(I) WS-JOB-DURATION(I)
             MOVE I TO I-DISPLAY
             MOVE "Add Experience (optional, max 3 entries. Enter 'DONE' to finish):" TO WS-LINE
             PERFORM WRITE-LN
@@ -946,6 +945,7 @@ VIEW-PROFILE.
             PERFORM WRITE-LN
         END-IF
 
+        *> Display Experiences entries
         MOVE 1 TO I
         PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
             MOVE I TO I-DISPLAY
@@ -987,6 +987,48 @@ VIEW-PROFILE.
             ELSE
                MOVE SPACES TO WS-LINE
                STRING "Experience #" DELIMITED BY SIZE
+                      FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+                      ": N/A" DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+            END-IF
+        END-PERFORM.
+
+        *> Display Education entries
+        MOVE 1 TO I
+        PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+            MOVE I TO I-DISPLAY
+            IF P-DEGREE-TITLE(IDX, I) NOT = SPACES
+                *> Write Education header
+               MOVE SPACES TO WS-LINE
+               STRING "Degree #" DELIMITED BY SIZE
+                      FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Degree
+               MOVE SPACES TO WS-LINE
+               STRING "  Degree: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-DEGREE-TITLE(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write University
+               MOVE SPACES TO WS-LINE
+               STRING "  University: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-DEGREE-SCHOOL(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Years
+               MOVE SPACES TO WS-LINE
+               STRING "  Years: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-DEGREE-YEARS(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+            ELSE
+               MOVE SPACES TO WS-LINE
+               STRING "Education #" DELIMITED BY SIZE
                       FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
                       ": N/A" DELIMITED BY SIZE
                       INTO WS-LINE
