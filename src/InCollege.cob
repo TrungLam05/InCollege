@@ -413,6 +413,7 @@ LOGIN-USER.
 
     EXIT PARAGRAPH.
 
+
 *> Validates password during registration
 VALIDATE-PASSWORD.
     MOVE 'N' TO HAS-UPPERCASE HAS-DIGIT HAS-SPECIAL HAS-SPACE
@@ -937,35 +938,55 @@ VIEW-PROFILE.
         ELSE
             MOVE "About Me: N/A" TO WS-LINE
             PERFORM WRITE-LN
-
-
-        PERFORM WRITE-LN
-        MOVE SPACES TO WS-LINE
-        IF P-EXPERIENCE(IDX) NOT = SPACES
-            STRING "Experience: " DELIMITED BY SIZE
-                   FUNCTION TRIM(P-EXPERIENCE(IDX)) DELIMITED BY SIZE
-                   INTO WS-LINE
-            PERFORM WRITE-LN
-        ELSE
-            MOVE "Experience: N/A" TO WS-LINE
-            PERFORM WRITE-LN
-
-
-        PERFORM WRITE-LN
-        MOVE SPACES TO WS-LINE
-        IF P-EDUCATION(IDX) NOT = SPACES
-            STRING "Education: " DELIMITED BY SIZE
-                   FUNCTION TRIM(P-EDUCATION(IDX)) DELIMITED BY SIZE
-                   INTO WS-LINE
-            PERFORM WRITE-LN
-        ELSE
-            MOVE "Education: N/A" TO WS-LINE
-            PERFORM WRITE-LN
-
-
         END-IF
-        MOVE SPACES TO WS-LINE
-    END-IF
+
+        MOVE 1 TO I
+        PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+            MOVE I TO I-DISPLAY
+            IF P-JOB-TITLE(IDX, I) NOT = SPACES
+                *> Write Experience header
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+                      FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Job Title
+               MOVE SPACES TO WS-LINE
+               STRING "  Job Title: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-JOB-TITLE(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Company
+               MOVE SPACES TO WS-LINE
+               STRING "  Company: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-JOB-COMPANY(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Dates
+               MOVE SPACES TO WS-LINE
+               STRING "  Dates: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-JOB-DURATION(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Description
+               MOVE SPACES TO WS-LINE
+               STRING "  Description: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-JOB-DESCRIPTION(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+            ELSE
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+                      FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+                      ": N/A" DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+            END-IF
+        END-PERFORM.
     EXIT PARAGRAPH.
 
 *> Main function to display skills options on "Select a skill to learn" page
@@ -976,6 +997,7 @@ LEARN-SKILL.
         PERFORM WRITE-LN
         MOVE "Select one of six options" TO WS-LINE
         PERFORM WRITE-LN
+
 
         MOVE "     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters" TO WS-LINE
         PERFORM WRITE-LN
@@ -1018,4 +1040,3 @@ LEARN-SKILL.
 
     EXIT PARAGRAPH.
 END PROGRAM INCOLLEGE.
-
