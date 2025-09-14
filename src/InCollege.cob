@@ -44,6 +44,18 @@ FD  PROFILES-FILE.
     05 PRO-MAJOR           PIC X(60).
     05 PRO-ABOUT-ME        PIC X(200).
 
+    05 PRO-EXPERIENCE.
+        10 PRO-JOB          OCCURS 3 TIMES.
+            15 PRO-JOB-TITLE        PIC X(40) VALUE SPACES.
+            15 PRO-JOB-COMPANY     PIC X(40) VALUE SPACES.
+            15 PRO-JOB-DURATION    PIC 9(8) VALUE 0.
+            15 PRO-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
+    05 PRO-EDUCATION.
+        10 PRO-DEGREE        OCCURS 3 TIMES.
+            15 PRO-DEGREE-TITLE        PIC X(40) VALUE SPACES.
+            15 PRO-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
+            15 PRO-DEGREE-YEARS        PIC 9(9) VALUE 0.
+
 WORKING-STORAGE SECTION.
 
 *> File status variables
@@ -77,6 +89,18 @@ WORKING-STORAGE SECTION.
         10 P-MAJOR           PIC X(60).
         10 P-ABOUT-ME        PIC X(200).
 
+        10 P-EXPERIENCE
+            15 P-JOB          OCCURS 3 TIMES.
+                20 P-JOB-TITLE        PIC X(40) VALUE SPACES.
+                20 P-JOB-COMPANY     PIC X(40) VALUE SPACES.
+                20 P-JOB-DURATION    PIC 9(8) VALUE 0.
+                20 P-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
+        10 P-EDUCATION
+            15 P-DEGREE        OCCURS 3 TIMES.
+                20 P-DEGREE-TITLE        PIC X(40) VALUE SPACES.
+                20 P-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
+                20 P-DEGREE-YEARS        PIC 9(9) VALUE 0.
+
 *> Indexing variables
 01  IDX                    PIC 9 VALUE 0.
 
@@ -84,12 +108,27 @@ WORKING-STORAGE SECTION.
 01  WS-PASSWORD           PIC X(50) VALUE SPACES.
 
 *> Student Profile variables
-01  WS-FIRST-NAME         PIC X(40) VALUE SPACES.
-01  WS-LAST-NAME          PIC X(40) VALUE SPACES.
-01  WS-UNIVERSITY         PIC X(60) VALUE SPACES.
-01  WS-GRAD-YEAR          PIC 9(4) VALUE 0.
-01  WS-MAJOR              PIC X(60) VALUE SPACES.
-01  WS-ABOUT-ME           PIC X(200) VALUE SPACES.
+01  USER-PROFILE.
+    05  WS-FIRST-NAME         PIC X(40) VALUE SPACES.
+    05  WS-LAST-NAME          PIC X(40) VALUE SPACES.
+    05  WS-UNIVERSITY         PIC X(60) VALUE SPACES.
+    05  WS-GRAD-YEAR          PIC 9(4) VALUE 0.
+    05  WS-MAJOR              PIC X(60) VALUE SPACES.
+    05  WS-ABOUT-ME           PIC X(200) VALUE SPACES.
+
+    05  EXPERIENCE.
+        10 JOB          OCCURS 3 TIMES.
+            15 JOB-TITLE        PIC X(40) VALUE SPACES.
+            15 JOB-COMPANY     PIC X(40) VALUE SPACES.
+            15 JOB-DURATION    PIC 9(8) VALUE 0.
+            15 JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
+    05 EDUCATION.
+        10 DEGREE          OCCURS 3 TIMES.
+            15 DEGREE-TITLE        PIC X(40) VALUE SPACES.
+            15 DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
+            15 DEGREE-YEARS        PIC 9(9) VALUE 0.
+
+
 
 *> Flag variables
 01  FOUND-NAME          PIC X VALUE 'N'.
@@ -219,6 +258,8 @@ LOAD-PROFILES.
                             MOVE PRO-GRAD-YEAR TO P-GRAD-YEAR(IDX)
                             MOVE PRO-ABOUT-ME TO P-ABOUT-ME(IDX)
                             MOVE PRO-MAJOR TO P-MAJOR(IDX)
+                            MOVE PRO-EXPERIENCE TO P-EXPERIENCE(IDX)
+                            MOVE PRO-EDUCATION TO P-EDUCATION(IDX)
                             EXIT PERFORM
                         END-IF
                     END-PERFORM
@@ -252,6 +293,9 @@ SAVE-PROFILES.
             MOVE P-GRAD-YEAR(IDX) TO PRO-GRAD-YEAR
             MOVE P-MAJOR(IDX) TO PRO-MAJOR
             MOVE P-ABOUT-ME(IDX) TO PRO-ABOUT-ME
+            MOVE P-EXPERIENCE(IDX) TO PRO-EXPERIENCE
+            MOVE P-EDUCATION(IDX) TO PRO-EDUCATION
+
             WRITE PRO-REC
         END-IF
     END-PERFORM
@@ -593,6 +637,117 @@ MOVE 0 TO WS-GRAD-YEAR.
         END-IF
     END-PERFORM.
 
+*> Function to capture the experience details during profile creation/editing
+EXPERIENCE-TAKING.
+        MOVE 1 TO I
+        PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3 OR EOF-INPUT = 'Y'
+            MOVE SPACES TO JOB-TITLE(I) JOB-COMPANY(I) JOB-DURATION(I) JOB-DESCRIPTION(I)
+            MOVE "Enter Work Experience #" TO WS-LINE
+            STRING WS-LINE DELIMITED BY SIZE I DELIMITED BY SIZE INTO WS-LINE
+            PERFORM WRITE-LN
+            MOVE "Type 'done' to finish or leave blank to skip." TO WS-LINE
+            PERFORM WRITE-LN
+
+            MOVE "Title (e.g., Software Intern):" TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES OR WS-INPUT-LINE = "done"
+                IF WS-INPUT-LINE = "done"
+                    EXIT PERFORM
+                END-IF
+                CONTINUE
+            END-IF
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                MOVE "Title cannot be longer than 40 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO JOB-TITLE(I)
+
+            MOVE "Company/Organization:" TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                MOVE "Company is required. Please enter it." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                MOVE "Company cannot be longer than 40 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO JOB-COMPANY(I)
+
+            MOVE "Dates (e.g., Summer 2024):" TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                MOVE "Dates are required. Please enter them." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                MOVE "Dates cannot be longer than 40 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            MOVE FUNCTION TRIM(WS-INPUT-LINE) TO JOB-DURATION(I)
+
+            MOVE "Description (optional, max 200 chars):" TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
+                MOVE "Description cannot be longer than 200 characters." TO WS-LINE
+                PERFORM WRITE-LN
+                SUBTRACT 1 FROM I
+                CONTINUE
+            END-IF
+            IF FUNCTION TRIM(WS-INPUT-LINE) NOT = SPACES
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO JOB-DESCRIPTION(I)
+            END-IF
+        END-PERFORM.
+
+*> Function to capture the education details during profile creation/editing
+EDUCATION-TAKING.
+    MOVE SPACES TO WS-EDUCATION
+    PERFORM UNTIL WS-EDUCATION NOT = SPACES OR EOF-INPUT = 'Y'
+        MOVE "Enter Education Details (optional, max 200 chars, enter blank line to skip):" TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+            MOVE "Education Details are required. Please enter them." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
+                MOVE "Education Details cannot be longer than 200 characters." TO WS-LINE
+                PERFORM WRITE-LN
+            ELSE
+                MOVE WS-INPUT-LINE TO WS-EDUCATION
+            END-IF
+        END-IF
+    END-PERFORM.
+
 *> Main function to create or edit a profile
 CREATE-PROFILE.
     *> Write the message to identify that we started making a profile
@@ -638,6 +793,10 @@ CREATE-PROFILE.
     *> Get Optional profile fields
     perform ABOUT-ME-TAKING
 
+    perform EXPERIENCE-TAKING
+
+    perform EDUCATION-TAKING
+
     *> Save the profile information to the table using the current user's index
     MOVE WS-USERNAME TO P-USERNAME(IDX)
     MOVE WS-FIRST-NAME TO P-FIRST-NAME(IDX)
@@ -646,6 +805,8 @@ CREATE-PROFILE.
     MOVE WS-GRAD-YEAR TO P-GRAD-YEAR(IDX)
     MOVE WS-MAJOR TO P-MAJOR(IDX)
     MOVE WS-ABOUT-ME TO P-ABOUT-ME(IDX)
+    MOVE WS-EXPERIENCE TO P-EXPERIENCE(IDX)
+    MOVE WS-EDUCATION TO P-EDUCATION(IDX)
 
     MOVE "Profile saved successfully!" TO WS-LINE
     PERFORM WRITE-LN.
@@ -689,6 +850,32 @@ VIEW-PROFILE.
         ELSE
             MOVE "About Me: N/A" TO WS-LINE
             PERFORM WRITE-LN
+
+
+        PERFORM WRITE-LN
+        MOVE SPACES TO WS-LINE
+        IF P-EXPERIENCE(IDX) NOT = SPACES
+            STRING "Experience: " DELIMITED BY SIZE
+                   FUNCTION TRIM(P-EXPERIENCE(IDX)) DELIMITED BY SIZE
+                   INTO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            MOVE "Experience: N/A" TO WS-LINE
+            PERFORM WRITE-LN
+
+
+        PERFORM WRITE-LN
+        MOVE SPACES TO WS-LINE
+        IF P-EDUCATION(IDX) NOT = SPACES
+            STRING "Education: " DELIMITED BY SIZE
+                   FUNCTION TRIM(P-EDUCATION(IDX)) DELIMITED BY SIZE
+                   INTO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            MOVE "Education: N/A" TO WS-LINE
+            PERFORM WRITE-LN
+
+
         END-IF
         MOVE SPACES TO WS-LINE
     END-IF
