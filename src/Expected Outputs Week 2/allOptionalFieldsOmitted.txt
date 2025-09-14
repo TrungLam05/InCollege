@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-8CharPW
+LALALALA
 Please enter your password:
-Eight88!
-You have successfully logged in. Welcome, 8CharPW!
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
 You are on the main page
 Select one of five options
      1.Job search/internship
@@ -20,17 +20,21 @@ Select one of five options
 You selected Create/Edit My Profile.
 --- Create/Edit Profile ---
 Enter First Name:
-Anzhelika Leonivodva
+Jane
 Enter Last Name:
-Kurnikova
+Doe
 Enter University/College Attended:
-University of South Florida
+UF
 Enter Graduation Year (YYYY):
 2026
 Enter Major:
-Computer Science
+Marketing
 Enter About Me (optional, max 200 chars, enter blank line to skip):
 
+Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
+done
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+done
 Profile saved successfully!
 You are on the main page
 Select one of five options
@@ -42,11 +46,17 @@ Select one of five options
 5
 You selected View My Profile.
 --- Your Profile ---
-Name: Anzhelika Leonivodva Kurnikova
-University: University of South Florida
+Name: Jane Doe
+University: UF
 Graduation Year: 2026
-Major: Computer Science
+Major: Marketing
 About Me: N/A
+Experience #1: N/A
+Experience #2: N/A
+Experience #3: N/A
+Degree #1: N/A
+Degree #2: N/A
+Degree #3: N/A
 You are on the main page
 Select one of five options
      1.Job search/internship
