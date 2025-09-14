@@ -1045,7 +1045,7 @@ VIEW-PROFILE.
                PERFORM WRITE-LN
             ELSE
                MOVE SPACES TO WS-LINE
-               STRING "Education #" DELIMITED BY SIZE
+               STRING "Degree #" DELIMITED BY SIZE
                       FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
                       ": N/A" DELIMITED BY SIZE
                       INTO WS-LINE
