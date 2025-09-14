@@ -845,12 +845,12 @@ EDUCATION-TAKING.
                    MOVE "Years Attended are required. Please enter them." TO WS-LINE
                    PERFORM WRITE-LN
                ELSE
-                   IF NOT (FUNCTION LENGTH(WS-INPUT-LINE) = 9
-                        AND WS-INPUT-LINE(5:1) = "-"
-                        AND WS-INPUT-LINE(1:4) IS NUMERIC
-                        AND WS-INPUT-LINE(6:4) IS NUMERIC)
-                   MOVE "Years Attended must be in format YYYY-YYYY (digits only)." TO WS-LINE
-                   PERFORM WRITE-LN
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) NOT = 9
+                      OR WS-INPUT-LINE(5:1) NOT = "-"
+                      OR FUNCTION TEST-NUMVAL(WS-INPUT-LINE(1:4)) NOT = 0
+                      OR FUNCTION TEST-NUMVAL(WS-INPUT-LINE(6:4)) NOT = 0
+                      MOVE "Years Attended must be in format YYYY-YYYY (digits only)." TO WS-LINE
+                      PERFORM WRITE-LN
                    ELSE
                       MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-DEGREE-YEARS(I)
                    END-IF
