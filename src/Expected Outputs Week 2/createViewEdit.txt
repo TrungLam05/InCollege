@@ -1,0 +1,95 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+LALALALA
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+4
+You selected Create/Edit My Profile.
+--- Create/Edit Profile ---
+Enter First Name:
+Mayla
+Enter Last Name:
+Smith
+Enter University/College Attended:
+USF
+Enter Graduation Year (YYYY):
+2028
+Enter Major:
+CS
+Enter About Me (optional, max 200 chars, enter blank line to skip):
+I don't want to be unemployed.
+Profile saved successfully!
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+5
+You selected View My Profile.
+--- Your Profile ---
+Name: Mayla Smith
+University: USF
+Graduation Year: 2028
+Major: CS
+About Me: I don't want to be unemployed.
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+4
+You selected Create/Edit My Profile.
+--- Create/Edit Profile ---
+Enter First Name:
+Maya
+Enter Last Name:
+Smithereens
+Enter University/College Attended:
+UF
+Enter Graduation Year (YYYY):
+2026
+Enter Major:
+CE
+Enter About Me (optional, max 200 chars, enter blank line to skip):
+I am employed.
+Profile saved successfully!
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+5
+You selected View My Profile.
+--- Your Profile ---
+Name: Maya Smithereens
+University: UF
+Graduation Year: 2026
+Major: CE
+About Me: I am employed.
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+Thank you for using InCollege. Goodbye!
