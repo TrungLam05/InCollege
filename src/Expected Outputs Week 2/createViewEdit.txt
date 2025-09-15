@@ -42,17 +42,49 @@ Experience #1 - Dates (e.g., 05/25-09/25):
 Experience #1 - Description (optional, max 200 chars, blank to skip):
 Lalalalalalalalala
 Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
-done
+
+Experience #2 - Title:
+Software Intern 2
+Experience #2 - Company/Organization:
+META
+Experience #2 - Dates (e.g., 05/25-09/25):
+05/25-09/26
+Experience #2 - Description (optional, max 200 chars, blank to skip):
+ahahahahahahahahhaah
+Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
+
+Experience #3 - Title:
+Software Intern 3
+Experience #3 - Company/Organization:
+Amazon
+Experience #3 - Dates (e.g., 05/25-09/25):
+05/25-09/27
+Experience #3 - Description (optional, max 200 chars, blank to skip):
+stuff and things
 Add Education (optional, max 3 entries. Enter 'DONE' to finish):
 
 Education #1 - Degree:
-Bachelor of Science
+Computer Science
 Education #1 - University/College:
 USF
 Education #1 - Years Attended (e.g., 2023-2025):
-2021-2025
+2025-2029
 Add Education (optional, max 3 entries. Enter 'DONE' to finish):
-done
+
+Education #2 - Degree:
+Business
+Education #2 - University/College:
+UCF
+Education #2 - Years Attended (e.g., 2023-2025):
+2024-2028
+Add Education (optional, max 3 entries. Enter 'DONE' to finish):
+
+Education #3 - Degree:
+Marketing
+Education #3 - University/College:
+FIU
+Education #3 - Years Attended (e.g., 2023-2025):
+2023-2027
 Profile saved successfully!
 You are on the main page
 Select one of five options
@@ -74,14 +106,28 @@ Experience #1
   Company: Google
   Dates: 05/25-09/25
   Description: Lalalalalalalalala
-Experience #2: N/A
-Experience #3: N/A
+Experience #2
+  Job Title: Software Intern 2
+  Company: META
+  Dates: 05/25-09/26
+  Description: ahahahahahahahahhaah
+Experience #3
+  Job Title: Software Intern 3
+  Company: Amazon
+  Dates: 05/25-09/27
+  Description: stuff and things
 Degree #1
-  Degree: Bachelor of Science
+  Degree: Computer Science
   University: USF
-  Years: 2021-2025
-Degree #2: N/A
-Degree #3: N/A
+  Years: 2025-2029
+Degree #2
+  Degree: Business
+  University: UCF
+  Years: 2024-2028
+Degree #3
+  Degree: Marketing
+  University: FIU
+  Years: 2023-2027
 You are on the main page
 Select one of five options
      1.Job search/internship
@@ -93,37 +139,19 @@ Select one of five options
 You selected Create/Edit My Profile.
 --- Create/Edit Profile ---
 Enter First Name:
-Jane
+Janet
 Enter Last Name:
-Doe
+Doetry
 Enter University/College Attended:
-USF
+FAMU
 Enter Graduation Year (YYYY):
-2026
+2025
 Enter Major:
-Agriculture
+Finance
 Enter About Me (optional, max 200 chars, enter blank line to skip):
-I'm a farmer dun dun dun.
-Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
 
-Experience #1 - Title:
-Fishermen
-Experience #1 - Company/Organization:
-Google
-Experience #1 - Dates (e.g., 05/25-09/25):
-05/25-09/25
-Experience #1 - Description (optional, max 200 chars, blank to skip):
-Lalalalalalalalala
 Add Experience (optional, max 3 entries. Enter 'DONE' to finish):
 done
-Add Education (optional, max 3 entries. Enter 'DONE' to finish):
-
-Education #1 - Degree:
-Bachelor of Frogs
-Education #1 - University/College:
-USF
-Education #1 - Years Attended (e.g., 2023-2025):
-2021-2024
 Add Education (optional, max 3 entries. Enter 'DONE' to finish):
 done
 Profile saved successfully!
@@ -137,22 +165,15 @@ Select one of five options
 5
 You selected View My Profile.
 --- Your Profile ---
-Name: Jane Doe
-University: USF
-Graduation Year: 2026
-Major: Agriculture
-About Me: I'm a farmer dun dun dun.
-Experience #1
-  Job Title: Fishermen
-  Company: Google
-  Dates: 05/25-09/25
-  Description: Lalalalalalalalala
+Name: Janet Doetry
+University: FAMU
+Graduation Year: 2025
+Major: Finance
+About Me: N/A
+Experience #1: N/A
 Experience #2: N/A
 Experience #3: N/A
-Degree #1
-  Degree: Bachelor of Frogs
-  University: USF
-  Years: 2021-2024
+Degree #1: N/A
 Degree #2: N/A
 Degree #3: N/A
 You are on the main page
