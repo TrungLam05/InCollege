@@ -64,22 +64,31 @@ After a successful login, users will now see an option: Create/Edit My Profile.
 When selected, the system will prompt the user to enter the following fields:
 
 Required fields:
+
 First Name
+
 Last Name
+
 University/College Attended
+
 Major
+
 Graduation Year (must be a valid 4-digit year, e.g., 2025)
 
 Optional fields:
+
 About Me (short description)
+
 Experience (up to 3 entries, each including: Title, Company/Organization, Dates, and optional Description)
+
 Education (up to 3 entries, each including: Degree, University/College, Years Attended)
 
-3. Profile Viewing
+If a required field is missing or the graduation year is invalid, the system will prompt the user to re-enter the field.
+
+2. Profile Viewing
 After login, users can choose View My Profile from the main menu.
 
 This displays the complete profile information entered or updated by the user.
-If a required field is missing or the graduation year is invalid, the system will prompt the user to re-enter the field.
 
 ## Preparing your input for Sprint 2
 The precise input format is in `src/InCollege-Input.txt` file, copy paste it into `src/InCollege-Test.txt` and after running output will appear in `src/InCollege-Output.txt`.
@@ -128,3 +137,4 @@ Marketing
 FIU
 2023-2027
 ```
+
