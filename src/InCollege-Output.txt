@@ -19,9 +19,6 @@ Select one of five options
 5
 You selected View My Profile.
 No profile has been found associated with this username.
-Degree #1: N/A
-Degree #2: N/A
-Degree #3: N/A
 You are on the main page
 Select one of five options
      1.Job search/internship

@@ -1016,49 +1016,50 @@ VIEW-PROFILE.
                       INTO WS-LINE
                PERFORM WRITE-LN
             END-IF
-        END-PERFORM.
+     END-PERFORM
 
-        *> Display Education entries
-        MOVE 1 TO I
-        PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
-            MOVE I TO I-DISPLAY
-            IF P-DEGREE-TITLE(IDX, I) NOT = SPACES
-                *> Write Education header
-               MOVE SPACES TO WS-LINE
-               STRING "Degree #" DELIMITED BY SIZE
-                      FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
-                      INTO WS-LINE
-               PERFORM WRITE-LN
+     *> Display Education entries
+     MOVE 1 TO I
+     PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+         MOVE I TO I-DISPLAY
+         IF P-DEGREE-TITLE(IDX, I) NOT = SPACES
+          *> Write Education header
+         MOVE SPACES TO WS-LINE
+         STRING "Degree #" DELIMITED BY SIZE
+             FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
 
-               *> Write Degree
-               MOVE SPACES TO WS-LINE
-               STRING "  Degree: " DELIMITED BY SIZE
-                      FUNCTION TRIM(P-DEGREE-TITLE(IDX, I)) DELIMITED BY SIZE
-                      INTO WS-LINE
-               PERFORM WRITE-LN
+         *> Write Degree
+         MOVE SPACES TO WS-LINE
+         STRING "  Degree: " DELIMITED BY SIZE
+             FUNCTION TRIM(P-DEGREE-TITLE(IDX, I)) DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
 
-               *> Write University
-               MOVE SPACES TO WS-LINE
-               STRING "  University: " DELIMITED BY SIZE
-                      FUNCTION TRIM(P-DEGREE-SCHOOL(IDX, I)) DELIMITED BY SIZE
-                      INTO WS-LINE
-               PERFORM WRITE-LN
+         *> Write University
+         MOVE SPACES TO WS-LINE
+         STRING "  University: " DELIMITED BY SIZE
+             FUNCTION TRIM(P-DEGREE-SCHOOL(IDX, I)) DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
 
-               *> Write Years
-               MOVE SPACES TO WS-LINE
-               STRING "  Years: " DELIMITED BY SIZE
-                      FUNCTION TRIM(P-DEGREE-YEARS(IDX, I)) DELIMITED BY SIZE
-                      INTO WS-LINE
-               PERFORM WRITE-LN
-            ELSE
-               MOVE SPACES TO WS-LINE
-               STRING "Degree #" DELIMITED BY SIZE
-                      FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
-                      ": N/A" DELIMITED BY SIZE
-                      INTO WS-LINE
-               PERFORM WRITE-LN
-            END-IF
-        END-PERFORM.
+         *> Write Years
+         MOVE SPACES TO WS-LINE
+         STRING "  Years: " DELIMITED BY SIZE
+             FUNCTION TRIM(P-DEGREE-YEARS(IDX, I)) DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
+         ELSE
+         MOVE SPACES TO WS-LINE
+         STRING "Degree #" DELIMITED BY SIZE
+             FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+             ": N/A" DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
+         END-IF
+     END-PERFORM
+    END-IF
     EXIT PARAGRAPH.
 
 *> Main function to display skills options on "Select a skill to learn" page
