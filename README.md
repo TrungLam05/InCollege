@@ -1,7 +1,6 @@
-# GNU COBOL + Docker + VS Code (Dev Containers)
+# InCollege
 
-A cross-platform template for teaching **GNU COBOL** using **Docker** and **VS Code Dev Containers**.
-Works the same on **Windows 11** and **macOS** (Apple Silicon and Intel).
+A new application for students to find jobs and connect with each other.
 
 ## Quick Start (Students)
 
@@ -31,12 +30,6 @@ cobc -x -free -o bin/InCollege src/InCollege.cob
 1. Output file can be found in 'src/InCollege-Output.txt'
 2. If account is created, new account can be seen in 'src/InCollege-Accounts.txt'
 3. If profile is created, it is in 'src/InCollege-Profiles.txt'
-
-## Features
-- Docker image with **Ubuntu 22.04 + GNU COBOL (gnucobol)**.
-- VS Code tasks to **build and run the active COBOL file**.c
-- Default UTF-8 locale configured.
-- No extra installs on host OS beyond Docker + VS Code.
 
 ## Troubleshooting
 - If VS Code doesn’t prompt to reopen in a container, run **Dev Containers: Reopen in Container** manually.
@@ -137,4 +130,5 @@ Marketing
 FIU
 2023-2027
 ```
+
 
