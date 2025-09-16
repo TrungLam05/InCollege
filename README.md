@@ -88,9 +88,9 @@ The precise input format is in `src/InCollege-Input.txt` file, copy paste it int
 
 This is the InCollege-Input.txt file content below.
 
-As you can see numbers are used to nagivate the initial menu items and after login menu items. Profile data is filled in on the next line for each field. When the user is first prompted about the experiences, user can hit enter or type in anything they want, and they will be prompted about parts of the particular experience. If instead, user writes "DONE", they will skip adding experiences. User can choose to add 0, 1, 2, or 3 experiences entries. The same logic applies to "Education" section.
+As you can see numbers are used to nagivate the initial menu items and after login menu items. Profile data is filled in on the next line for each field. When the user is first prompted about the experiences, user can hit enter or type in anything they want, and they will be prompted about parts of the particular experience. If instead, user writes "DONE", they will skip adding experiences. User can choose to add 0, 1, 2, or 3 experiences entries. The same logic applies to "Education" section. When you add years, follow precise format. For example duration of experience is in "MM/YY-MM/YY" format. Education years attended are in "XXXX-XXXX" format.
 
-To view profile, press 5. Add years follow precise format. For example duration of experience is in "MM/YY-MM/YY" format. Education years attended are in "XXXX-XXXX" format.
+To view profile, press 5.
 ```
 1
 LALALALA
@@ -130,5 +130,6 @@ Marketing
 FIU
 2023-2027
 ```
+
 
 
