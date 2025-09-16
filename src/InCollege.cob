@@ -739,7 +739,15 @@ EXPERIENCE-TAKING.
                        MOVE "Invalid date format. Please use MM/YY-MM/YY." TO WS-LINE
                        PERFORM WRITE-LN
                    ELSE
-                       MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DURATION(I)
+                       *> Проверка что первая дата < второй даты
+                       IF (FUNCTION NUMVAL(WS-INPUT-LINE(4:2)) < FUNCTION NUMVAL(WS-INPUT-LINE(10:2))) OR
+                          (FUNCTION NUMVAL(WS-INPUT-LINE(4:2)) = FUNCTION NUMVAL(WS-INPUT-LINE(10:2)) AND
+                           FUNCTION NUMVAL(WS-INPUT-LINE(1:2)) < FUNCTION NUMVAL(WS-INPUT-LINE(7:2)))
+                           MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DURATION(I)
+                       ELSE
+                           MOVE "End date must be after start date (MM/YY-MM/YY)." TO WS-LINE
+                           PERFORM WRITE-LN
+                       END-IF
                    END-IF
                END-IF
             END-PERFORM
@@ -859,7 +867,12 @@ EDUCATION-TAKING.
                       MOVE "Years Attended must be in format YYYY-YYYY (digits only)." TO WS-LINE
                       PERFORM WRITE-LN
                    ELSE
-                      MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-DEGREE-YEARS(I)
+                       IF (FUNCTION NUMVAL(WS-INPUT-LINE(1:4)) < FUNCTION NUMVAL(WS-INPUT-LINE(6:4)))
+                           MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-DEGREE-YEARS(I)
+                       ELSE
+                           MOVE "End date must be after start date (MM/YY-MM/YY)." TO WS-LINE
+                           PERFORM WRITE-LN
+                       END-IF
                    END-IF
                END-IF
             END-PERFORM
