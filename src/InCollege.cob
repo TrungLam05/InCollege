@@ -5,15 +5,24 @@ PROGRAM-ID. INCOLLEGE.
 ENVIRONMENT DIVISION.
 INPUT-OUTPUT SECTION.
 FILE-CONTROL.
+*> Input file to input data to test the program
     SELECT INPUT-FILE ASSIGN TO "src/InCollege-Test.txt"
         ORGANIZATION IS LINE SEQUENTIAL
         FILE STATUS IS IN-STAT.
+*> Output file to store program output for testing
     SELECT OUTPUT-FILE ASSIGN TO "src/InCollege-Output.txt"
         ORGANIZATION IS LINE SEQUENTIAL
         FILE STATUS IS OUT-STAT.
+
+*> File to store user accounts
     SELECT ACCOUNTS-FILE ASSIGN TO "src/InCollege-Accounts.txt"
         ORGANIZATION IS LINE SEQUENTIAL
         FILE STATUS IS ACC-STAT.
+
+*> File to store user profiles
+    SELECT PROFILES-FILE ASSIGN TO "src/InCollege-Profiles.txt"
+        ORGANIZATION IS LINE SEQUENTIAL
+        FILE STATUS IS PRO-STAT.
 
 DATA DIVISION.
 FILE SECTION.
@@ -25,6 +34,27 @@ FD  ACCOUNTS-FILE.
 01  ACC-REC.
     05 ACC-USERNAME        PIC X(20).
     05 ACC-PASSWORD        PIC X(50).
+FD  PROFILES-FILE.
+01  PRO-REC.
+    05 PRO-USERNAME        PIC X(20).
+    05 PRO-FIRST-NAME      PIC X(40).
+    05 PRO-LAST-NAME       PIC X(40).
+    05 PRO-UNIVERSITY      PIC X(60).
+    05 PRO-GRAD-YEAR       PIC 9(4).
+    05 PRO-MAJOR           PIC X(60).
+    05 PRO-ABOUT-ME        PIC X(200).
+
+    05 PRO-EXPERIENCE.
+        10 PRO-JOB          OCCURS 3 TIMES.
+            15 PRO-JOB-TITLE        PIC X(40) VALUE SPACES.
+            15 PRO-JOB-COMPANY     PIC X(40) VALUE SPACES.
+            15 PRO-JOB-DURATION    PIC X(11) VALUE 0.
+            15 PRO-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
+    05 PRO-EDUCATION.
+        10 PRO-DEGREE        OCCURS 3 TIMES.
+            15 PRO-DEGREE-TITLE        PIC X(40) VALUE SPACES.
+            15 PRO-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
+            15 PRO-DEGREE-YEARS        PIC X(9) VALUE SPACES.
 
 WORKING-STORAGE SECTION.
 
@@ -32,26 +62,72 @@ WORKING-STORAGE SECTION.
 01  IN-STAT                 PIC XX VALUE ZEROS.
 01  OUT-STAT                PIC XX VALUE ZEROS.
 01  ACC-STAT                PIC XX VALUE ZEROS.
+01  PRO-STAT                PIC XX VALUE ZEROS.
 *> Input/Output control variables
 01  WS-LINE                 PIC X(256) VALUE SPACES.
 01  WS-INPUT-LINE           PIC X(256) VALUE SPACES.
 01  EOF-INPUT               PIC X VALUE 'N'.
+01  WS-VALID-INPUT  PIC X(01) VALUE 'N'.
 
 *> Menu variables
 01  MAIN-CHOICE               PIC X(10) VALUE SPACES.
 
-*> Table for user accounts
+*> Table for user accounts, with limit of 5 accounts
 01  USER-COUNT               PIC 9 VALUE 0.
 01  USER-TABLE.
     05  USER-ENTRY OCCURS 5 TIMES.
         10 USERNAME          PIC X(20).
         10 PASSWORD          PIC X(50).
 
+*> Table for user profiles, with limit of 5 profiles
+01  PROFILE-TABLE.
+    05  PROFILE-ENTRY OCCURS 5 TIMES.
+        10 P-USERNAME        PIC X(20).
+        10 P-FIRST-NAME      PIC X(40).
+        10 P-LAST-NAME       PIC X(40).
+        10 P-UNIVERSITY      PIC X(60).
+        10 P-GRAD-YEAR       PIC 9(4).
+        10 P-MAJOR           PIC X(60).
+        10 P-ABOUT-ME        PIC X(200).
+
+        10 P-EXPERIENCE.
+            15 P-JOB OCCURS 3 TIMES.
+                20 P-JOB-TITLE        PIC X(40) VALUE SPACES.
+                20 P-JOB-COMPANY     PIC X(40) VALUE SPACES.
+                20 P-JOB-DURATION    PIC X(11) VALUE SPACES.
+                20 P-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
+        10 P-EDUCATION.
+            15 P-DEGREE OCCURS 3 TIMES.
+                20 P-DEGREE-TITLE        PIC X(40) VALUE SPACES.
+                20 P-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
+                20 P-DEGREE-YEARS        PIC X(9) VALUE SPACES.
+
 *> Indexing variables
 01  IDX                    PIC 9 VALUE 0.
 
 01  WS-USERNAME           PIC X(20) VALUE SPACES.
 01  WS-PASSWORD           PIC X(50) VALUE SPACES.
+
+*> Student Profile variables
+01  USER-PROFILE.
+    05  WS-FIRST-NAME         PIC X(40) VALUE SPACES.
+    05  WS-LAST-NAME          PIC X(40) VALUE SPACES.
+    05  WS-UNIVERSITY         PIC X(60) VALUE SPACES.
+    05  WS-GRAD-YEAR          PIC 9(4) VALUE 0.
+    05  WS-MAJOR              PIC X(60) VALUE SPACES.
+    05  WS-ABOUT-ME           PIC X(200) VALUE SPACES.
+
+    05  WS-EXPERIENCE.
+        10 WS-JOB          OCCURS 3 TIMES.
+            15 WS-JOB-TITLE        PIC X(40) VALUE SPACES.
+            15 WS-JOB-COMPANY     PIC X(40) VALUE SPACES.
+            15 WS-JOB-DURATION    PIC X(11) VALUE SPACES.
+            15 WS-JOB-DESCRIPTION  PIC X(200) VALUE SPACES.
+    05 WS-EDUCATION.
+        10 WS-DEGREE          OCCURS 3 TIMES.
+            15 WS-DEGREE-TITLE        PIC X(40) VALUE SPACES.
+            15 WS-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
+            15 WS-DEGREE-YEARS        PIC X(9) VALUE SPACES.
 
 *> Flag variables
 01  FOUND-NAME          PIC X VALUE 'N'.
@@ -63,12 +139,14 @@ WORKING-STORAGE SECTION.
 01  HAS-DIGIT          PIC X VALUE 'N'.
 01  HAS-SPECIAL       PIC X VALUE 'N'.
 01  I                 PIC 99 VALUE 0.
+01  I-DISPLAY         PIC Z9.
 01  CHAR             PIC X VALUE SPACE.
 01 HAS-SPACE      PIC X VALUE 'N'.
 
 PROCEDURE DIVISION.
     PERFORM OPEN-FILES
     PERFORM LOAD-ACCOUNTS
+    PERFORM LOAD-PROFILES
     MOVE "Welcome to InCollege!" TO WS-LINE
     PERFORM WRITE-LN
     PERFORM MAIN-MENU
@@ -81,12 +159,19 @@ PROCEDURE DIVISION.
 OPEN-FILES.
     OPEN INPUT  INPUT-FILE ACCOUNTS-FILE
          OUTPUT OUTPUT-FILE.
-    *>Handle accounts file open errors
+    *>Handle file open errors
     IF ACC-STAT = "35"
          CLOSE ACCOUNTS-FILE
+    *> There is no point to even trying to open the profiles file if accounts file is not there
+    ELSE
+         OPEN INPUT PROFILES-FILE
+    END-IF.
+    IF PRO-STAT = "35"
+         CLOSE PROFILES-FILE
     END-IF.
 CLOSE-FILES.
     PERFORM SAVE-ACCOUNTS
+    PERFORM SAVE-PROFILES
     CLOSE INPUT-FILE OUTPUT-FILE.
 
 *> Print a line to the output file and the console
@@ -157,6 +242,32 @@ LOAD-ACCOUNTS.
         CLOSE ACCOUNTS-FILE
     END-IF.
 
+*> Load user profiles from the profiles file
+LOAD-PROFILES.
+    IF PRO-STAT NOT = "35"
+        PERFORM UNTIL 1=2
+            READ PROFILES-FILE
+                AT END EXIT PERFORM
+                NOT AT END
+                    PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > USER-COUNT
+                        IF USERNAME(IDX) = PRO-USERNAME
+                            MOVE PRO-USERNAME TO P-USERNAME(IDX)
+                            MOVE PRO-FIRST-NAME TO P-FIRST-NAME(IDX)
+                            MOVE PRO-LAST-NAME TO P-LAST-NAME(IDX)
+                            MOVE PRO-UNIVERSITY TO P-UNIVERSITY(IDX)
+                            MOVE PRO-GRAD-YEAR TO P-GRAD-YEAR(IDX)
+                            MOVE PRO-ABOUT-ME TO P-ABOUT-ME(IDX)
+                            MOVE PRO-MAJOR TO P-MAJOR(IDX)
+                            MOVE PRO-EXPERIENCE TO P-EXPERIENCE(IDX)
+                            MOVE PRO-EDUCATION TO P-EDUCATION(IDX)
+                            EXIT PERFORM
+                        END-IF
+                    END-PERFORM
+            END-READ
+        END-PERFORM
+        CLOSE PROFILES-FILE
+    END-IF.
+
 *> Save user accounts to the accounts file
 SAVE-ACCOUNTS.
     OPEN OUTPUT ACCOUNTS-FILE
@@ -168,6 +279,27 @@ SAVE-ACCOUNTS.
         WRITE ACC-REC
     END-PERFORM
     CLOSE ACCOUNTS-FILE.
+
+*> Save user profiles to the profiles file
+SAVE-PROFILES.
+    OPEN OUTPUT PROFILES-FILE
+    PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > USER-COUNT
+    *> Only write profiles for users that made those profiles
+        IF P-USERNAME(IDX) NOT = SPACES
+            MOVE P-USERNAME(IDX) TO PRO-USERNAME
+            MOVE P-FIRST-NAME(IDX) TO PRO-FIRST-NAME
+            MOVE P-LAST-NAME(IDX) TO PRO-LAST-NAME
+            MOVE P-UNIVERSITY(IDX) TO PRO-UNIVERSITY
+            MOVE P-GRAD-YEAR(IDX) TO PRO-GRAD-YEAR
+            MOVE P-MAJOR(IDX) TO PRO-MAJOR
+            MOVE P-ABOUT-ME(IDX) TO PRO-ABOUT-ME
+            MOVE P-EXPERIENCE(IDX) TO PRO-EXPERIENCE
+            MOVE P-EDUCATION(IDX) TO PRO-EDUCATION
+
+            WRITE PRO-REC
+        END-IF
+    END-PERFORM
+    CLOSE PROFILES-FILE.
 
 USER-EXISTS.
     MOVE 'N' TO FOUND-NAME
@@ -279,6 +411,8 @@ LOGIN-USER.
 
     EXIT PARAGRAPH.
 
+
+*> Validates password during registration
 VALIDATE-PASSWORD.
     MOVE 'N' TO HAS-UPPERCASE HAS-DIGIT HAS-SPECIAL HAS-SPACE
     COMPUTE PASSWORD-LENGTH =
@@ -299,18 +433,24 @@ VALIDATE-PASSWORD.
        END-IF
     END-PERFORM
     EXIT PARAGRAPH.
+
+*> Main page that displays options after logging in
 MAIN-PAGE.
     PERFORM UNTIL EOF-INPUT = 'Y'
         MOVE SPACES TO WS-LINE
         MOVE "You are on the main page" TO WS-LINE
         PERFORM WRITE-LN
-        MOVE "Select one of three options" TO WS-LINE
+        MOVE "Select one of five options" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "     1.Job search/internship" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "     2.Find someone you know" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "     3.Learn a new skill" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     4.Create/Edit My Profile" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     5.View My Profile" TO WS-LINE
         PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
@@ -329,17 +469,613 @@ MAIN-PAGE.
             MOVE "You selected Learn a new skill." TO WS-LINE
             PERFORM WRITE-LN
             PERFORM LEARN-SKILL
+        ELSE IF MAIN-CHOICE = "4"
+            MOVE "You selected Create/Edit My Profile." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM CREATE-PROFILE
+        ELSE IF MAIN-CHOICE = "5"
+            MOVE "You selected View My Profile." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM VIEW-PROFILE
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
         END-IF
     END-PERFORM.
+
+*> Deals with user selecting "Job search/internship"
 SEARCH-JOB.
     perform UNDER-CONSTRUCTION
     EXIT PARAGRAPH.
+
+*> Deals with user selecting "Find someone you know"
 FIND-HUMANS.
     perform UNDER-CONSTRUCTION
     EXIT PARAGRAPH.
+
+*> Profile creation functions
+*> Function to capture the first name during profile creation/editing
+FIRST-NAME-TAKING.
+    MOVE SPACES TO WS-FIRST-NAME
+    PERFORM UNTIL WS-FIRST-NAME NOT = SPACES OR EOF-INPUT = 'Y'
+        MOVE "Enter First Name: " TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+            MOVE "First Name is required. Please enter it." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                MOVE "First Name cannot be longer than 40 characters." TO WS-LINE
+                PERFORM WRITE-LN
+            ELSE
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-FIRST-NAME
+            END-IF
+        END-IF
+    END-PERFORM.
+
+*> Function to capture the major during profile creation/editing
+MAJOR-TAKING.
+MOVE SPACES TO WS-MAJOR
+    PERFORM UNTIL WS-MAJOR NOT = SPACES OR EOF-INPUT = 'Y'
+        MOVE "Enter Major: " TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+            MOVE "Major is required. Please enter it." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 60
+                MOVE "Major cannot be longer than 60 characters." TO WS-LINE
+                PERFORM WRITE-LN
+            ELSE
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-MAJOR
+            END-IF
+        END-IF
+    END-PERFORM.
+
+*> Function to capture the last name during profile creation/editing
+LAST-NAME-TAKING.
+    MOVE SPACES TO WS-LAST-NAME
+    PERFORM UNTIL WS-LAST-NAME NOT = SPACES OR EOF-INPUT = 'Y'
+        MOVE "Enter Last Name: " TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+            MOVE "Last Name is required. Please enter it." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                MOVE "Last Name cannot be longer than 40 characters." TO WS-LINE
+                PERFORM WRITE-LN
+            ELSE
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-LAST-NAME
+            END-IF
+        END-IF
+    END-PERFORM.
+
+*> Function to capture the optional bio during profile creation/editing
+ABOUT-ME-TAKING.
+    MOVE 'N' TO WS-VALID-INPUT
+    MOVE SPACES TO WS-ABOUT-ME
+    PERFORM UNTIL WS-VALID-INPUT = 'Y' OR WS-INPUT-LINE = SPACES
+        MOVE "Enter About Me (optional, max 200 chars, enter blank line to skip):" TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+
+        IF WS-INPUT-LINE NOT = SPACES
+           IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
+               MOVE "About Me cannot be longer than 200 characters." TO WS-LINE
+               MOVE 'N' TO WS-VALID-INPUT
+               PERFORM WRITE-LN
+           ELSE
+               MOVE WS-INPUT-LINE TO WS-ABOUT-ME
+               MOVE 'Y' TO WS-VALID-INPUT
+           END-IF
+        ELSE
+           MOVE 'Y' TO WS-VALID-INPUT
+        END-IF
+    END-PERFORM.
+EXIT PARAGRAPH.
+
+*> Function to capture the university during profile creation/editing
+UNIVERSITY-TAKING.
+MOVE SPACES TO WS-UNIVERSITY
+    PERFORM UNTIL WS-UNIVERSITY NOT = SPACES OR EOF-INPUT = 'Y'
+        MOVE "Enter University/College Attended: " TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+            MOVE "University/College is required. Please enter it." TO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 60
+                MOVE "University/College cannot be longer than 60 characters." TO WS-LINE
+                PERFORM WRITE-LN
+            ELSE
+                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-UNIVERSITY
+            END-IF
+        END-IF
+    END-PERFORM.
+
+*> Function to capture the graduation year during profile creation/editing
+GRAD-YEAR-TAKING.
+MOVE 0 TO WS-GRAD-YEAR.
+    PERFORM UNTIL WS-GRAD-YEAR > 0 OR EOF-INPUT = 'Y'
+        MOVE "Enter Graduation Year (YYYY):" TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+            MOVE "Graduation Year is required. Please enter it." TO WS-LINE
+            PERFORM WRITE-LN
+            MOVE 0 TO WS-GRAD-YEAR
+        ELSE
+           IF FUNCTION TEST-NUMVAL(FUNCTION TRIM(WS-INPUT-LINE)) = 0 AND
+              FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) = 4
+               MOVE FUNCTION NUMVAL(FUNCTION TRIM(WS-INPUT-LINE)) TO WS-GRAD-YEAR
+               IF WS-GRAD-YEAR >= 2025 AND WS-GRAD-YEAR <= 2033
+                   EXIT PERFORM
+               ELSE
+                   MOVE "Graduation Year has to be between 2025 and 2033." TO WS-LINE
+                   PERFORM WRITE-LN
+                   MOVE 0 TO WS-GRAD-YEAR
+               END-IF
+           ELSE
+               MOVE "Graduation Year has to follow a 4 digit format (e.g., 2025)." TO WS-LINE
+               PERFORM WRITE-LN
+               MOVE 0 TO WS-GRAD-YEAR
+           END-IF
+        END-IF
+    END-PERFORM.
+
+*> Function to capture the experience details during profile creation/editing
+EXPERIENCE-TAKING.
+        MOVE 1 TO I
+        MOVE SPACES TO WS-JOB-TITLE(1) WS-JOB-COMPANY(1) WS-JOB-DESCRIPTION(1) WS-JOB-DURATION(1)
+        MOVE SPACES TO WS-JOB-TITLE(2) WS-JOB-COMPANY(2) WS-JOB-DESCRIPTION(2) WS-JOB-DURATION(2)
+        MOVE SPACES TO WS-JOB-TITLE(3) WS-JOB-COMPANY(3) WS-JOB-DESCRIPTION(3) WS-JOB-DURATION(3)
+        PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3 OR EOF-INPUT = 'Y'
+            *> MOVE SPACES TO WS-JOB-TITLE(I) WS-JOB-COMPANY(I) WS-JOB-DESCRIPTION(I) WS-JOB-DURATION(I)
+            MOVE I TO I-DISPLAY
+            MOVE "Add Experience (optional, max 3 entries. Enter 'DONE' to finish):" TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES OR FUNCTION UPPER-CASE(FUNCTION TRIM(WS-INPUT-LINE)) = "DONE"
+                IF FUNCTION UPPER-CASE(FUNCTION TRIM(WS-INPUT-LINE)) = "DONE"
+                    EXIT PERFORM
+                END-IF
+                CONTINUE
+            END-IF
+            PERFORM UNTIL WS-JOB-TITLE(I) NOT = SPACES OR EOF-INPUT = 'Y'
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Title:" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                   MOVE "Title is required. Please enter it." TO WS-LINE
+                   PERFORM WRITE-LN
+               ELSE
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                       MOVE "Title cannot be longer than 40 characters." TO WS-LINE
+                       PERFORM WRITE-LN
+                       ELSE
+                          MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-TITLE(I)
+                       END-IF
+               END-IF
+            END-PERFORM
+            PERFORM UNTIL WS-JOB-COMPANY(I) NOT = SPACES OR EOF-INPUT = 'Y'
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Company/Organization:" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                   MOVE "Company is required. Please enter it." TO WS-LINE
+                   PERFORM WRITE-LN
+               ELSE
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                       MOVE "Company cannot be longer than 40 characters." TO WS-LINE
+                       PERFORM WRITE-LN
+                   ELSE
+                        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-COMPANY(I)
+                   END-IF
+               END-IF
+            END-PERFORM
+            PERFORM UNTIL WS-JOB-DURATION(I) NOT = SPACES OR EOF-INPUT = 'Y'
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Dates (e.g., 05/25-09/25):" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                   MOVE "Dates are required. Please enter them." TO WS-LINE
+                   PERFORM WRITE-LN
+               ELSE
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) NOT = 11 OR
+                      FUNCTION TEST-NUMVAL(WS-INPUT-LINE(1:2)) NOT = 0 OR
+                      FUNCTION TEST-NUMVAL(WS-INPUT-LINE(4:2)) NOT = 0 OR
+                      FUNCTION TEST-NUMVAL(WS-INPUT-LINE(7:2)) NOT = 0 OR
+                      FUNCTION TEST-NUMVAL(WS-INPUT-LINE(10:2)) NOT = 0 OR
+                      WS-INPUT-LINE(3:1) NOT = "/" OR
+                      WS-INPUT-LINE(6:1) NOT = "-" OR
+                      WS-INPUT-LINE(9:1) NOT = "/"
+                       MOVE "Invalid date format. Please use MM/YY-MM/YY." TO WS-LINE
+                       PERFORM WRITE-LN
+                   ELSE
+                       *> Проверка что первая дата < второй даты
+                       IF (FUNCTION NUMVAL(WS-INPUT-LINE(4:2)) < FUNCTION NUMVAL(WS-INPUT-LINE(10:2))) OR
+                          (FUNCTION NUMVAL(WS-INPUT-LINE(4:2)) = FUNCTION NUMVAL(WS-INPUT-LINE(10:2)) AND
+                           FUNCTION NUMVAL(WS-INPUT-LINE(1:2)) < FUNCTION NUMVAL(WS-INPUT-LINE(7:2)))
+                           MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DURATION(I)
+                       ELSE
+                           MOVE "End date must be after start date (MM/YY-MM/YY)." TO WS-LINE
+                           PERFORM WRITE-LN
+                       END-IF
+                   END-IF
+               END-IF
+            END-PERFORM
+            MOVE SPACES TO WS-LINE
+            MOVE 'N' TO WS-VALID-INPUT
+            PERFORM UNTIL WS-VALID-INPUT = 'Y' OR WS-INPUT-LINE = SPACES
+               STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Description (optional, max 200 chars, blank to skip):" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF WS-INPUT-LINE NOT = SPACES
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
+                       MOVE "Description cannot be longer than 200 characters." TO WS-LINE
+                       MOVE 'N' TO WS-VALID-INPUT
+                       PERFORM WRITE-LN
+                   ELSE
+                       MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-JOB-DESCRIPTION(I)
+                       MOVE 'Y' TO WS-VALID-INPUT
+                   END-IF
+               ELSE
+                   MOVE 'Y' TO WS-VALID-INPUT
+               END-IF
+            END-PERFORM
+       END-PERFORM.
+*> Function to capture the education details during profile creation/editing
+EDUCATION-TAKING.
+        MOVE 1 TO I
+        MOVE SPACES TO WS-DEGREE-TITLE(1) WS-DEGREE-SCHOOL(1) WS-DEGREE-YEARS(1)
+        MOVE SPACES TO WS-DEGREE-TITLE(2) WS-DEGREE-SCHOOL(2) WS-DEGREE-YEARS(2)
+        MOVE SPACES TO WS-DEGREE-TITLE(3) WS-DEGREE-SCHOOL(3) WS-DEGREE-YEARS(3)
+
+        PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3 OR EOF-INPUT = 'Y'
+            *> MOVE SPACES TO WS-DEGREE-TITLE(I) WS-DEGREE-SCHOOL(I) WS-DEGREE-YEARS(I)
+            MOVE I TO I-DISPLAY
+            MOVE "Add Education (optional, max 3 entries. Enter 'DONE' to finish):" TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM READ-NEXT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+            IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES OR FUNCTION UPPER-CASE(FUNCTION TRIM(WS-INPUT-LINE)) = "DONE"
+                IF FUNCTION UPPER-CASE(FUNCTION TRIM(WS-INPUT-LINE)) = "DONE"
+                    EXIT PERFORM
+                END-IF
+                CONTINUE
+            END-IF
+            PERFORM UNTIL WS-DEGREE-TITLE(I) NOT = SPACES OR EOF-INPUT = 'Y'
+               MOVE SPACES TO WS-LINE
+               STRING "Education #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Degree:" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                   MOVE "Degree is required. Please enter it." TO WS-LINE
+                   PERFORM WRITE-LN
+               ELSE
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                       MOVE "Degree cannot be longer than 40 characters." TO WS-LINE
+                       PERFORM WRITE-LN
+                       ELSE
+                          MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-DEGREE-TITLE(I)
+                       END-IF
+               END-IF
+            END-PERFORM
+            PERFORM UNTIL WS-DEGREE-SCHOOL(I) NOT = SPACES OR EOF-INPUT = 'Y'
+               MOVE SPACES TO WS-LINE
+               STRING "Education #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - University/College:" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                   MOVE "University is required. Please enter it." TO WS-LINE
+                   PERFORM WRITE-LN
+               ELSE
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 40
+                       MOVE "University cannot be longer than 40 characters." TO WS-LINE
+                       PERFORM WRITE-LN
+                       ELSE
+                          MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-DEGREE-SCHOOL(I)
+                       END-IF
+               END-IF
+            END-PERFORM
+            PERFORM UNTIL WS-DEGREE-YEARS(I) NOT = SPACES OR EOF-INPUT = 'Y'
+               MOVE SPACES TO WS-LINE
+               STRING "Education #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               " - Years Attended (e.g., 2023-2025):" DELIMITED BY SIZE
+               INTO WS-LINE
+               PERFORM WRITE-LN
+               PERFORM READ-NEXT
+               IF EOF-INPUT = 'Y'
+                   EXIT PERFORM
+               END-IF
+               IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                   MOVE "Years Attended are required. Please enter them." TO WS-LINE
+                   PERFORM WRITE-LN
+               ELSE
+                   IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) NOT = 9
+                      OR WS-INPUT-LINE(5:1) NOT = "-"
+                      OR FUNCTION TEST-NUMVAL(WS-INPUT-LINE(1:4)) NOT = 0
+                      OR FUNCTION TEST-NUMVAL(WS-INPUT-LINE(6:4)) NOT = 0
+                      MOVE "Years Attended must be in format YYYY-YYYY (digits only)." TO WS-LINE
+                      PERFORM WRITE-LN
+                   ELSE
+                       IF (FUNCTION NUMVAL(WS-INPUT-LINE(1:4)) < FUNCTION NUMVAL(WS-INPUT-LINE(6:4)))
+                           MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-DEGREE-YEARS(I)
+                       ELSE
+                           MOVE "End date must be after start date (MM/YY-MM/YY)." TO WS-LINE
+                           PERFORM WRITE-LN
+                       END-IF
+                   END-IF
+               END-IF
+            END-PERFORM
+        END-PERFORM.
+
+*> Main function to create or edit a profile
+CREATE-PROFILE.
+    *> Write the message to identify that we started making a profile
+    MOVE "--- Create/Edit Profile ---" TO WS-LINE
+    PERFORM WRITE-LN
+
+    *> Get Required profile fields
+    perform FIRST-NAME-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field First Name was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
+
+    perform LAST-NAME-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field Last Name was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
+
+    perform UNIVERSITY-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field University was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
+
+    perform GRAD-YEAR-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field Graduation Year was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
+
+    perform MAJOR-TAKING
+    IF EOF-INPUT = 'Y'
+        MOVE "Profile creation stopped because required field Major was not provided." TO WS-LINE
+        PERFORM WRITE-LN
+        EXIT PARAGRAPH
+    END-IF.
+
+    *> Get Optional profile fields
+    perform ABOUT-ME-TAKING
+
+    perform EXPERIENCE-TAKING
+
+    perform EDUCATION-TAKING
+
+    *> Save the profile information to the table using the current user's index
+    MOVE WS-USERNAME TO P-USERNAME(IDX)
+    MOVE WS-FIRST-NAME TO P-FIRST-NAME(IDX)
+    MOVE WS-LAST-NAME TO P-LAST-NAME(IDX)
+    MOVE WS-UNIVERSITY TO P-UNIVERSITY(IDX)
+    MOVE WS-GRAD-YEAR TO P-GRAD-YEAR(IDX)
+    MOVE WS-MAJOR TO P-MAJOR(IDX)
+    MOVE WS-ABOUT-ME TO P-ABOUT-ME(IDX)
+    MOVE WS-EXPERIENCE TO P-EXPERIENCE(IDX)
+    MOVE WS-EDUCATION TO P-EDUCATION(IDX)
+
+    MOVE "Profile saved successfully!" TO WS-LINE
+    PERFORM WRITE-LN.
+
+*> Main function to view your own profile
+VIEW-PROFILE.
+    IF P-USERNAME(IDX) = SPACES
+        MOVE "No profile has been found associated with this username." TO WS-LINE
+        PERFORM WRITE-LN
+    ELSE
+        MOVE "--- Your Profile ---" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE SPACES TO WS-LINE
+        STRING "Name: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-FIRST-NAME(IDX)) DELIMITED BY SIZE
+               " " DELIMITED BY SIZE
+               FUNCTION TRIM(P-LAST-NAME(IDX)) DELIMITED BY SIZE
+               INTO WS-LINE
+        PERFORM WRITE-LN
+        MOVE SPACES TO WS-LINE
+        STRING "University: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-UNIVERSITY(IDX)) DELIMITED BY SIZE
+               INTO WS-LINE
+        PERFORM WRITE-LN
+        MOVE SPACES TO WS-LINE
+        STRING "Graduation Year: " DELIMITED BY SIZE
+               P-GRAD-YEAR(IDX) DELIMITED BY SIZE
+               INTO WS-LINE
+        PERFORM WRITE-LN
+        MOVE SPACES TO WS-LINE
+        STRING "Major: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-MAJOR(IDX)) DELIMITED BY SIZE
+               INTO WS-LINE
+        PERFORM WRITE-LN
+        MOVE SPACES TO WS-LINE
+        IF P-ABOUT-ME(IDX) NOT = SPACES
+            STRING "About Me: " DELIMITED BY SIZE
+                   FUNCTION TRIM(P-ABOUT-ME(IDX)) DELIMITED BY SIZE
+                   INTO WS-LINE
+            PERFORM WRITE-LN
+        ELSE
+            MOVE "About Me: N/A" TO WS-LINE
+            PERFORM WRITE-LN
+        END-IF
+
+        *> Display Experiences entries
+        MOVE 1 TO I
+        PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+            MOVE I TO I-DISPLAY
+            IF P-JOB-TITLE(IDX, I) NOT = SPACES
+                *> Write Experience header
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+                      FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Job Title
+               MOVE SPACES TO WS-LINE
+               STRING "  Job Title: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-JOB-TITLE(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Company
+               MOVE SPACES TO WS-LINE
+               STRING "  Company: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-JOB-COMPANY(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Dates
+               MOVE SPACES TO WS-LINE
+               STRING "  Dates: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-JOB-DURATION(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+
+               *> Write Description
+               MOVE SPACES TO WS-LINE
+               STRING "  Description: " DELIMITED BY SIZE
+                      FUNCTION TRIM(P-JOB-DESCRIPTION(IDX, I)) DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+            ELSE
+               MOVE SPACES TO WS-LINE
+               STRING "Experience #" DELIMITED BY SIZE
+                      FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+                      ": N/A" DELIMITED BY SIZE
+                      INTO WS-LINE
+               PERFORM WRITE-LN
+            END-IF
+     END-PERFORM
+
+     *> Display Education entries
+     MOVE 1 TO I
+     PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+         MOVE I TO I-DISPLAY
+         IF P-DEGREE-TITLE(IDX, I) NOT = SPACES
+          *> Write Education header
+         MOVE SPACES TO WS-LINE
+         STRING "Degree #" DELIMITED BY SIZE
+             FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
+
+         *> Write Degree
+         MOVE SPACES TO WS-LINE
+         STRING "  Degree: " DELIMITED BY SIZE
+             FUNCTION TRIM(P-DEGREE-TITLE(IDX, I)) DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
+
+         *> Write University
+         MOVE SPACES TO WS-LINE
+         STRING "  University: " DELIMITED BY SIZE
+             FUNCTION TRIM(P-DEGREE-SCHOOL(IDX, I)) DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
+
+         *> Write Years
+         MOVE SPACES TO WS-LINE
+         STRING "  Years: " DELIMITED BY SIZE
+             FUNCTION TRIM(P-DEGREE-YEARS(IDX, I)) DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
+         ELSE
+         MOVE SPACES TO WS-LINE
+         STRING "Degree #" DELIMITED BY SIZE
+             FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+             ": N/A" DELIMITED BY SIZE
+             INTO WS-LINE
+         PERFORM WRITE-LN
+         END-IF
+     END-PERFORM
+    END-IF
+    EXIT PARAGRAPH.
+
+*> Main function to display skills options on "Select a skill to learn" page
 LEARN-SKILL.
     PERFORM UNTIL EOF-INPUT = 'Y'
         MOVE SPACES TO WS-LINE
@@ -347,6 +1083,7 @@ LEARN-SKILL.
         PERFORM WRITE-LN
         MOVE "Select one of six options" TO WS-LINE
         PERFORM WRITE-LN
+
 
         MOVE "     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters" TO WS-LINE
         PERFORM WRITE-LN
@@ -387,8 +1124,5 @@ LEARN-SKILL.
         END-IF
     END-PERFORM.
 
-
-
     EXIT PARAGRAPH.
 END PROGRAM INCOLLEGE.
-

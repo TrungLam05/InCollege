@@ -12,7 +12,9 @@
       "problemMatcher": [
         {
           "owner": "cobc",
-          "fileLocation": ["absolute"],
+          "fileLocation": [
+            "absolute"
+          ],
           "pattern": {
             "regexp": "^(.*):(\\d+): (warning|error): (.*)$",
             "file": 1,
@@ -39,7 +41,8 @@
         "reveal": "always",
         "panel": "shared",
         "focus": true
-      }
+      },
+      "problemMatcher": []
     },
     {
       "label": "COBOL: Build and Run active file",

@@ -1,0 +1,35 @@
+1
+LALALALA
+Five!0000
+4
+This is a first name that is definitely way too long to be accepted
+Mayla
+This is a last name that is definitely way too long to be accepted
+Smith
+This is a university/college name that is definitely way too long to be accepted
+MIT
+This is a graduation year that is definitely too long
+2025
+This is a major that is definitely way too long to be accepted. Adding some extra characters to ensure it exceeds the limit
+Computer Science
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+Decently sized about Me
+
+This is a description that is definitely more than allowed characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+Software Engineer
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+Tech Computer
+05/25-05/266
+05/25-05/26
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+derka derka
+DONE
+
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+Bachelor of stuff
+This is a description that is definitely more than 200 characters. Adding extra text to ensure it exceeds the limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad mini
+FAU
+20000006-8880000
+2021-2025
+DONE
+5
