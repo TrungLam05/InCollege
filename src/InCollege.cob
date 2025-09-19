@@ -540,6 +540,9 @@ MOVE SPACES TO WS-MAJOR
         END-IF
     END-PERFORM.
 
+    *>This is a random comment
+    
+
 *> Function to capture the last name during profile creation/editing
 LAST-NAME-TAKING.
     MOVE SPACES TO WS-LAST-NAME
