@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-testAccount
+LALALALA
 Please enter your password:
 Five!0000
-You have successfully logged in. Welcome, testAccount!
+You have successfully logged in. Welcome, LALALALA!
 You are on the main page
 Select one of five options
      1.Job search/internship
@@ -18,7 +18,18 @@ Select one of five options
      5.View My Profile
 5
 You selected View My Profile.
-No profile has been found associated with this username.
+--- Your Profile ---
+Name: Mayla Smith
+University: MIT
+Graduation Year: 2025
+Major: Computer Science
+About Me: N/A
+Experience #1: N/A
+Experience #2: N/A
+Experience #3: N/A
+Degree #1: N/A
+Degree #2: N/A
+Degree #3: N/A
 You are on the main page
 Select one of five options
      1.Job search/internship
