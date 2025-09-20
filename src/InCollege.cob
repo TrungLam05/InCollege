@@ -514,6 +514,7 @@ FIND-HUMANS.
        MOVE "Search name cannot be empty." TO WS-LINE
        PERFORM WRITE-LN
        EXIT PARAGRAPH
+    END-IF
 
     *> Search through all profiles for matching full name
     PERFORM SEARCH-USER-BY-NAME
