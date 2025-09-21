@@ -590,7 +590,7 @@ DISPLAY-FOUND-PROFILE.
            INTO WS-LINE
        PERFORM WRITE-LN
      ELSE
-       MOVE "About Me: N?A" TO WS-LINE
+       MOVE "About Me: N/A" TO WS-LINE
        PERFORM WRITE-LN
      END-IF
 

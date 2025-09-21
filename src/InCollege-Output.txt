@@ -20,19 +20,8 @@ Select one of five options
 You selected Find someone you know.
 --- Find Someone You Know ---
 Enter the full name of the person you are looking for:
-Mayla Smith
---- Profile Found ---
-Name: Mayla Smith
-University: MIT
-Graduation Year: 2025
-Major: Computer Science
-About Me: N?A
-Experience #1: N/A
-Experience #2: N/A
-Experience #3: N/A
-Degree #1
-Degree #2
-Degree #3
+Mayla Smithtt
+No one by that name could be found.
 You are on the main page
 Select one of five options
      1.Job search/internship
