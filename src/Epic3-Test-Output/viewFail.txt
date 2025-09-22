@@ -16,19 +16,17 @@ Select one of five options
      3.Learn a new skill
      4.Create/Edit My Profile
      5.View My Profile
-4
-You selected Create/Edit My Profile.
---- Create/Edit Profile ---
-Enter First Name:
-John
-Enter Last Name:
-Doe
-Enter University/College Attended:
-USF
-Enter Graduation Year (YYYY):
-2025
-Enter Major:
-Computer Science
-Enter About Me (optional, max 200 chars, enter blank line to skip):
-Profile saved successfully!
+2
+You selected Find someone you know.
+--- Find Someone You Know ---
+Enter the full name of the person you are looking for:
+Mayla Smithtt
+No one by that name could be found.
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
 Thank you for using InCollege. Goodbye!
