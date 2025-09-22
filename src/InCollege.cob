@@ -654,7 +654,7 @@ DISPLAY-FOUND-PROFILE.
            PERFORM WRITE-LN
 
            MOVE SPACES TO WS-LINE
-           STRING "  Univesrity: " DELIMITED BY SIZE
+           STRING "  University: " DELIMITED BY SIZE
                FUNCTION TRIM(P-DEGREE-SCHOOL(WS-FOUND-IDX, I)) DELIMITED BY SIZE
                INTO WS-LINE
            PERFORM WRITE-LN
@@ -668,6 +668,7 @@ DISPLAY-FOUND-PROFILE.
            MOVE SPACES TO WS-LINE
            STRING "Degree #" DELIMITED BY SIZE
                FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               ": N/A" DELIMITED BY SIZE
                INTO WS-LINE
            PERFORM WRITE-LN
        END-IF
