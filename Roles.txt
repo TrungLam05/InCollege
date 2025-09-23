@@ -1,4 +1,4 @@
-Epic #1
+Epic #3
 Scrum Master: Lamb, Twyman tklamb3@usf.edu
 Coder #1: Langworthy, Riley ljr15@usf.edu
 Coder #2: Kurnikova, Anzhelika akurnikova@usf.edu
