@@ -1,6 +1,15 @@
+<<<<<<< HEAD
 Epic #2
 Scrum Master: Langworthy, Riley ljr15@usf.edu
 Coder #1: Kurnikova, Anzhelika akurnikova@usf.edu
 Coder #2: Kuzmich, Andrei akuzmich@usf.edu
 Tester #1: Lam, Thanh Trung ttlam14@usf.edu
 Tester #2: Lamb, Twyman tklamb3@usf.edu
+=======
+Epic #3
+Scrum Master: Lamb, Twyman tklamb3@usf.edu
+Coder #1: Langworthy, Riley ljr15@usf.edu
+Coder #2: Kurnikova, Anzhelika akurnikova@usf.edu
+Tester #1: Kuzmich, Andrei akuzmich@usf.edu
+Tester #2: Lam, Thanh Trung ttlam14@usf.edu
+>>>>>>> dev

@@ -104,7 +104,7 @@ WORKING-STORAGE SECTION.
 
 *> Indexing variables
 01  IDX                    PIC 9 VALUE 0.
-
+01 SEARCH-IDX PIC 9 VALUE 0.
 01  WS-USERNAME           PIC X(20) VALUE SPACES.
 01  WS-PASSWORD           PIC X(50) VALUE SPACES.
 
@@ -142,6 +142,11 @@ WORKING-STORAGE SECTION.
 01  I-DISPLAY         PIC Z9.
 01  CHAR             PIC X VALUE SPACE.
 01 HAS-SPACE      PIC X VALUE 'N'.
+
+01 WS-SEARCH-NAME     PIC X(81) VALUE SPACES.
+01 WS-FOUND-USER      PIC X VALUE 'N'.
+01 WS-FOUND-IDX       PIC 9 VALUE 0.
+01 WS-FULL-NAME       PIC X(81) VALUE SPACES.
 
 PROCEDURE DIVISION.
     PERFORM OPEN-FILES
@@ -490,8 +495,215 @@ SEARCH-JOB.
 
 *> Deals with user selecting "Find someone you know"
 FIND-HUMANS.
-    perform UNDER-CONSTRUCTION
+    MOVE SPACES TO WS-LINE
+    MOVE "--- Find Someone You Know ---" TO WS-LINE
+    PERFORM WRITE-LN
+
+    MOVE SPACES TO WS-LINE
+    MOVE "Enter the full name of the person you are looking for: " TO WS-LINE
+    PERFORM WRITE-LN
+
+    PERFORM READ-NEXT
+    IF EOF-INPUT = 'Y'
+       EXIT PARAGRAPH
+    END-IF
+
+    MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-SEARCH-NAME
+
+    IF WS-SEARCH-NAME = SPACES
+       MOVE "Search name cannot be empty." TO WS-LINE
+       PERFORM WRITE-LN
+       EXIT PARAGRAPH
+    END-IF
+
+    *> Search through all profiles for matching full name
+    PERFORM SEARCH-USER-BY-NAME
+
+    IF WS-FOUND-USER = 'Y'
+       PERFORM DISPLAY-FOUND-PROFILE
+    ELSE
+       MOVE SPACES TO WS-LINE
+       STRING "No one by that name could be found." INTO WS-LINE
+       PERFORM WRITE-LN
+    END-IF
+
     EXIT PARAGRAPH.
+
+*> Function to search for a user by their full name
+SEARCH-USER-BY-NAME.
+    MOVE 'N' TO WS-FOUND-USER
+    MOVE 0 TO WS-FOUND-IDX
+
+    *> Parse the search input to extract first and last names
+    PERFORM PARSE-SEARCH-INPUT
+
+    PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > USER-COUNT OR WS-FOUND-USER = 'Y'
+        *> Only search profiles that exist
+        IF P-USERNAME(IDX) NOT = SPACES
+            *> Compare first name and last name separately (case-insensitive)
+            IF FUNCTION UPPER-CASE(FUNCTION TRIM(P-FIRST-NAME(IDX))) =
+               FUNCTION UPPER-CASE(FUNCTION TRIM(WS-FIRST-NAME)) AND
+               FUNCTION UPPER-CASE(FUNCTION TRIM(P-LAST-NAME(IDX))) =
+               FUNCTION UPPER-CASE(FUNCTION TRIM(WS-LAST-NAME))
+                MOVE 'Y' TO WS-FOUND-USER
+                MOVE IDX TO WS-FOUND-IDX
+            END-IF
+        END-IF
+    END-PERFORM
+
+    EXIT PARAGRAPH.
+
+*> New paragraph to parse search input into first and last names
+PARSE-SEARCH-INPUT.
+    MOVE SPACES TO WS-FIRST-NAME WS-LAST-NAME
+    MOVE 'N' TO HAS-SPACE
+    MOVE 1 TO PASSWORD-LENGTH *> Reuse as position counter
+
+    *> Find the first space to separate first and last names
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > FUNCTION LENGTH(FUNCTION TRIM(WS-SEARCH-NAME)) OR HAS-SPACE = 'Y'
+        MOVE WS-SEARCH-NAME(I:1) TO CHAR
+        IF CHAR = SPACE OR CHAR = LOW-VALUE
+            MOVE 'Y' TO HAS-SPACE
+            MOVE I TO PASSWORD-LENGTH
+        END-IF
+    END-PERFORM
+
+    *> Extract first name (everything before the first space)
+    IF HAS-SPACE = 'Y'
+        MOVE WS-SEARCH-NAME(1:PASSWORD-LENGTH - 1) TO WS-FIRST-NAME
+        *> Extract last name (everything after the first space, trimmed)
+        MOVE FUNCTION TRIM(WS-SEARCH-NAME(PASSWORD-LENGTH + 1:)) TO WS-LAST-NAME
+    ELSE
+        *> If no space found, treat entire input as first name
+        MOVE FUNCTION TRIM(WS-SEARCH-NAME) TO WS-FIRST-NAME
+    END-IF
+
+    EXIT PARAGRAPH.
+
+*> Function to display the found users profile
+DISPLAY-FOUND-PROFILE.
+     MOVE SPACES TO WS-LINE
+     MOVE "--- Profile Found ---" TO WS-LINE
+     PERFORM WRITE-LN
+
+     MOVE SPACES TO WS-LINE
+     STRING "Name: " DELIMITED BY SIZE
+       FUNCTION TRIM(P-FIRST-NAME(WS-FOUND-IDX)) DELIMITED BY SIZE
+       " " DELIMITED BY SIZE
+       FUNCTION TRIM(P-LAST-NAME(WS-FOUND-IDX)) DELIMITED BY SIZE
+       INTO WS-LINE
+     PERFORM WRITE-LN
+
+     MOVE SPACES TO WS-LINE
+     STRING "University: " DELIMITED BY SIZE
+       FUNCTION TRIM(P-UNIVERSITY(WS-FOUND-IDX)) DELIMITED BY SIZE
+       INTO WS-LINE
+     PERFORM WRITE-LN
+
+     MOVE SPACES TO WS-LINE
+     STRING "Graduation Year: " DELIMITED BY SIZE
+       P-GRAD-YEAR(WS-FOUND-IDX) DELIMITED BY SIZE
+       INTO WS-LINE
+     PERFORM WRITE-LN
+
+     MOVE SPACES TO WS-LINE
+     STRING "Major: " DELIMITED BY SIZE
+       FUNCTION TRIM(P-MAJOR(WS-FOUND-IDX)) DELIMITED BY SIZE
+       INTO WS-LINE
+     PERFORM WRITE-LN
+
+     MOVE SPACES TO WS-LINE
+     IF P-ABOUT-ME(WS-FOUND-IDX) NOT = spaces
+       STRING "About Me: " DELIMITED BY SIZE
+           FUNCTION TRIM(P-ABOUT-ME(WS-FOUND-IDX)) DELIMITED BY SIZE
+           INTO WS-LINE
+       PERFORM WRITE-LN
+     ELSE
+       MOVE "About Me: N/A" TO WS-LINE
+       PERFORM WRITE-LN
+     END-IF
+
+     MOVE 1 TO I
+     PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+       MOVE I TO I-DISPLAY
+       IF P-JOB-TITLE(WS-FOUND-IDX, I) NOT = SPACES
+           MOVE SPACES TO WS-LINE
+           STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+
+           MOVE SPACES TO WS-LINE
+           STRING "  Job Title: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-JOB-TITLE(WS-FOUND-IDX, I)) DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+
+           MOVE SPACES TO WS-LINE
+           STRING " Company: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-JOB-COMPANY(WS-FOUND-IDX, I)) DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+
+           MOVE SPACES TO WS-LINE
+           STRING "  Dates: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-JOB-DURATION(WS-FOUND-IDX, I)) DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+
+           MOVE SPACES TO WS-LINE
+           STRING "  Description: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-JOB-DESCRIPTION(WS-FOUND-IDX, I)) DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+       ELSE
+           MOVE SPACES TO WS-LINE
+           STRING "Experience #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               ": N/A" DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+       END-IF
+     END-PERFORM
+
+     MOVE 1 TO I
+     PERFORM VARYING I FROM 1 BY 1 UNTIL I > 3
+       MOVE I TO I-DISPLAY
+       IF P-DEGREE-TITLE(WS-FOUND-IDX, I) NOT = SPACES
+           MOVE SPACES TO WS-LINE
+           STRING "Degree #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+
+           MOVE SPACES TO WS-LINE
+           STRING "  Degree: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-DEGREE-TITLE(WS-FOUND-IDX, I)) DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+
+           MOVE SPACES TO WS-LINE
+           STRING "  University: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-DEGREE-SCHOOL(WS-FOUND-IDX, I)) DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+
+           MOVE SPACES TO WS-LINE
+           STRING "  Years: " DELIMITED BY SIZE
+               FUNCTION TRIM(P-DEGREE-YEARS(WS-FOUND-IDX, I)) DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+       ELSE
+           MOVE SPACES TO WS-LINE
+           STRING "Degree #" DELIMITED BY SIZE
+               FUNCTION TRIM(I-DISPLAY) DELIMITED BY SIZE
+               ": N/A" DELIMITED BY SIZE
+               INTO WS-LINE
+           PERFORM WRITE-LN
+       END-IF
+     END-PERFORM
+
+     EXIT PARAGRAPH.
 
 *> Profile creation functions
 *> Function to capture the first name during profile creation/editing
@@ -539,6 +751,7 @@ MOVE SPACES TO WS-MAJOR
             END-IF
         END-IF
     END-PERFORM.
+
 
 *> Function to capture the last name during profile creation/editing
 LAST-NAME-TAKING.
