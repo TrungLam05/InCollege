@@ -534,20 +534,49 @@ SEARCH-USER-BY-NAME.
     MOVE 'N' TO WS-FOUND-USER
     MOVE 0 TO WS-FOUND-IDX
 
-    PERFORM VARYING SEARCH-IDX FROM 1 BY 1 UNTIL SEARCH-IDX > USER-COUNT OR WS-FOUND-USER = 'Y'
-       IF P-USERNAME(SEARCH-IDX) NOT = SPACES
-           MOVE SPACES TO WS-FULL-NAME
-           STRING FUNCTION TRIM(P-FIRST-NAME(SEARCH-IDX)) DELIMITED BY SIZE
-               " " DELIMITED BY SIZE
-               FUNCTION TRIM(P-LAST-NAME(SEARCH-IDX)) DELIMITED BY SIZE
-               INTO WS-FULL-NAME
+    *> Parse the search input to extract first and last names
+    PERFORM PARSE-SEARCH-INPUT
 
-           IF FUNCTION UPPER-CASE(FUNCTION TRIM(WS-FULL-NAME)) = FUNCTION UPPER-CASE(FUNCTION TRIM(WS-SEARCH-NAME))
-               MOVE 'Y' TO WS-FOUND-USER
-               MOVE SEARCH-IDX TO WS-FOUND-IDX
-           END-IF
-       END-IF
+    PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > USER-COUNT OR WS-FOUND-USER = 'Y'
+        *> Only search profiles that exist
+        IF P-USERNAME(IDX) NOT = SPACES
+            *> Compare first name and last name separately (case-insensitive)
+            IF FUNCTION UPPER-CASE(FUNCTION TRIM(P-FIRST-NAME(IDX))) =
+               FUNCTION UPPER-CASE(FUNCTION TRIM(WS-FIRST-NAME)) AND
+               FUNCTION UPPER-CASE(FUNCTION TRIM(P-LAST-NAME(IDX))) =
+               FUNCTION UPPER-CASE(FUNCTION TRIM(WS-LAST-NAME))
+                MOVE 'Y' TO WS-FOUND-USER
+                MOVE IDX TO WS-FOUND-IDX
+            END-IF
+        END-IF
     END-PERFORM
+
+    EXIT PARAGRAPH.
+
+*> New paragraph to parse search input into first and last names
+PARSE-SEARCH-INPUT.
+    MOVE SPACES TO WS-FIRST-NAME WS-LAST-NAME
+    MOVE 'N' TO HAS-SPACE
+    MOVE 1 TO PASSWORD-LENGTH *> Reuse as position counter
+
+    *> Find the first space to separate first and last names
+    PERFORM VARYING I FROM 1 BY 1 UNTIL I > FUNCTION LENGTH(FUNCTION TRIM(WS-SEARCH-NAME)) OR HAS-SPACE = 'Y'
+        MOVE WS-SEARCH-NAME(I:1) TO CHAR
+        IF CHAR = SPACE OR CHAR = LOW-VALUE
+            MOVE 'Y' TO HAS-SPACE
+            MOVE I TO PASSWORD-LENGTH
+        END-IF
+    END-PERFORM
+
+    *> Extract first name (everything before the first space)
+    IF HAS-SPACE = 'Y'
+        MOVE WS-SEARCH-NAME(1:PASSWORD-LENGTH - 1) TO WS-FIRST-NAME
+        *> Extract last name (everything after the first space, trimmed)
+        MOVE FUNCTION TRIM(WS-SEARCH-NAME(PASSWORD-LENGTH + 1:)) TO WS-LAST-NAME
+    ELSE
+        *> If no space found, treat entire input as first name
+        MOVE FUNCTION TRIM(WS-SEARCH-NAME) TO WS-FIRST-NAME
+    END-IF
 
     EXIT PARAGRAPH.
 
