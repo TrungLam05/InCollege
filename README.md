@@ -48,87 +48,132 @@ src/Expected Outputs   # We manually put there correct outputs of the tests
 src/Test Cases         # Stores test cases
 ```
 
-## Sprint 2 New Functionality
+## Sprint 3 New Functionality
 
-1. Profile Information Capture
+1. Basic user Search Functionality
 
-After a successful login, users will now see an option: Create/Edit My Profile.
+After a successful login, users will now be able to use the "Find someone you know" feature to search other users by their full name.
 
 When selected, the system will prompt the user to enter the following fields:
 
 Required fields:
 
-First Name
+First Name Last Name
 
-Last Name
+If a user with the exact first and last name exists, their full profile will be displayed. If no such user exists, an appropriate message will be shown.
 
-University/College Attended
+2. Enhanced Self-Profile Viewing
 
-Major
+The "View My Profile" option that was implemented last week now reliably displays all information users have entered into their profile.
 
-Graduation Year (must be a valid 4-digit year, e.g., 2025)
+## Preparing your input for Sprint 3
 
-Optional fields:
-
-About Me (short description)
-
-Experience (up to 3 entries, each including: Title, Company/Organization, Dates, and optional Description)
-
-Education (up to 3 entries, each including: Degree, University/College, Years Attended)
-
-If a required field is missing or the graduation year is invalid, the system will prompt the user to re-enter the field.
-
-2. Profile Viewing
-After login, users can choose View My Profile from the main menu.
-
-This displays the complete profile information entered or updated by the user.
-
-## Preparing your input for Sprint 2
 The precise input format is in `src/InCollege-Input.txt` file, copy paste it into `src/InCollege-Test.txt` and after running output will appear in `src/InCollege-Output.txt`.
 
 This is the InCollege-Input.txt file content below.
 
-As you can see numbers are used to nagivate the initial menu items and after login menu items. Profile data is filled in on the next line for each field. When the user is first prompted about the experiences, user can hit enter or type in anything they want, and they will be prompted about parts of the particular experience. If instead, user writes "DONE", they will skip adding experiences. User can choose to add 0, 1, 2, or 3 experiences entries. The same logic applies to "Education" section. When you add years, follow precise format. For example duration of experience is in "MM/YY-MM/YY" format. Education years attended are in "XXXX-XXXX" format.
+As you can see numbers are used to nagivate the initial menu items and after login menu items. Once a user has logged in they can choose the second option to search for other users by their full name. The fifth option is to view their own profile. Once a user has entered the first and last name of the user they are searching for, if a user with that exact name exists, their full profile will be displayed.
 
-To view profile, press 5.
+To view profile, press 5. To find someone you know, press 2.
 ```
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
 1
-LALALALA
-Five!0000
-4
-Jane
-Doe
-UF
-2026
-Marketing
-new bio
-
-Software Intern
-Google
-05/25-09/25
-Lalalalalalalalala
-
-Software Intern 2
-META
-05/25-09/26
-ahahahahahahahahhaah
-
-Software Intern 3
-Amazon
-05/25-09/27
-stuff and things
-
-Computer Science
-USF
-2025-2029
-
-Business
-UCF
-2024-2028
-
-Marketing
-FIU
-2023-2027
+You selected Log In.
+Please enter your username:
+testAccount2
+Please enter your password:
+Password2!
+You have successfully logged in. Welcome, testAccount2!
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+5
+You selected View My Profile.
+--- Your Profile ---
+Name: Tona Preacher
+University: USC
+Graduation Year: 2027
+Major: Communication
+About Me: I like cats
+Experience #1
+  Job Title: Media Intern
+  Company: NY Times
+  Dates: 08/25-09/25
+  Description: wrote cat stuff
+Experience #2
+  Job Title: Media Intern 2
+  Company: Medium
+  Dates: 05/24-09/24
+  Description: wrote more cat stuff
+Experience #3
+  Job Title: News Intern
+  Company: CNN
+  Dates: 05/23-09/23
+  Description: reported cat news
+Degree #1
+  Degree: Marketing
+  University: UNT
+  Years: 2016-2020
+Degree #2
+  Degree: Media Studies
+  University: UTA
+  Years: 2020-2022
+Degree #3
+  Degree: Communication
+  University: USC
+  Years: 2022-2027
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+2
+You selected Find someone you know.
+--- Find Someone You Know ---
+Enter the full name of the person you are looking for:
+Mayla Smith
+--- Profile Found ---
+Name: Mayla Smith
+University: MIT
+Graduation Year: 2025
+Major: Computer Science
+About Me: N/A
+Experience #1: N/A
+Experience #2: N/A
+Experience #3: N/A
+Degree #1: N/A
+Degree #2: N/A
+Degree #3: N/A
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+2
+You selected Find someone you know.
+--- Find Someone You Know ---
+Enter the full name of the person you are looking for:
+John Smith
+No one by that name could be found.
+You are on the main page
+Select one of five options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+Thank you for using InCollege. Goodbye!
 ```
 
 
