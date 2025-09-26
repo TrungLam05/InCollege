@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-testAccount2
+LALALALA
 Please enter your password:
-Password2!
-You have successfully logged in. Welcome, testAccount2!
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -21,56 +21,46 @@ Select one of these options
 You selected Find someone you know.
 --- Find Someone You Know ---
 Enter the full name of the person you are looking for:
-Mayla Smith
+Tona Preacher
 --- Profile Found ---
-Name: Mayla Smith
-University: MIT
-Graduation Year: 2025
-Major: Computer Science
-About Me: N/A
-Experience #1: N/A
-Experience #2: N/A
-Experience #3: N/A
-Degree #1: N/A
-Degree #2: N/A
-Degree #3: N/A
+Name: Tona Preacher
+University: USC
+Graduation Year: 2027
+Major: Communication
+About Me: I like cats
+Experience #1
+  Job Title: Media Intern
+ Company: NY Times
+  Dates: 08/25-09/25
+  Description: wrote cat stuff
+Experience #2
+  Job Title: Media Intern 2
+ Company: Medium
+  Dates: 05/24-09/24
+  Description: wrote more cat stuff
+Experience #3
+  Job Title: News Intern
+ Company: CNN
+  Dates: 05/23-09/23
+  Description: reported cat news
+Degree #1
+  Degree: Marketing
+  University: UNT
+  Years: 2016-2020
+Degree #2
+  Degree: Media Studies
+  University: UTA
+  Years: 2020-2022
+Degree #3
+  Degree: Communication
+  University: USC
+  Years: 2022-2027
 -------------------------
 1. Send Connection Request
 2. Return to Main Menu
 Enter your choice:
 1
-You've already sent a connection request to this user.
-You are on the main page
-Select one of these options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-     6.View My Pending Connection Requests
-2
-You selected Find someone you know.
---- Find Someone You Know ---
-Enter the full name of the person you are looking for:
-Mayla Smith
---- Profile Found ---
-Name: Mayla Smith
-University: MIT
-Graduation Year: 2025
-Major: Computer Science
-About Me: N/A
-Experience #1: N/A
-Experience #2: N/A
-Experience #3: N/A
-Degree #1: N/A
-Degree #2: N/A
-Degree #3: N/A
--------------------------
-1. Send Connection Request
-2. Return to Main Menu
-Enter your choice:
-1
-You've already sent a connection request to this user.
+You are already connected with this user.
 You are on the main page
 Select one of these options
      1.Job search/internship
