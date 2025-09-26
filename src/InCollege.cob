@@ -28,7 +28,7 @@ DATA DIVISION.
 FILE SECTION.
 FD  INPUT-FILE.
 01  IN-REC                  PIC X(256).
-FD  OUTPUT-FILE.
+FD  OUTPUT-FILE EXTERNAL.
 01  OUT-REC                 PIC X(256).
 FD  ACCOUNTS-FILE.
 01  ACC-REC.
@@ -405,6 +405,18 @@ LOGIN-USER.
                    "!" DELIMITED BY SIZE
                    INTO WS-LINE
             PERFORM WRITE-LN
+           *> Added to load user profile info after login for use in Send/View Requests
+            MOVE WS-USERNAME TO PRO-USERNAME
+            MOVE SPACES TO PRO-FIRST-NAME PRO-LAST-NAME
+            PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > USER-COUNT
+               IF FUNCTION TRIM(P-USERNAME(IDX)) =
+                  FUNCTION TRIM(PRO-USERNAME)
+                   MOVE P-FIRST-NAME(IDX) TO PRO-FIRST-NAME
+                   MOVE P-LAST-NAME(IDX) TO PRO-LAST-NAME
+                   EXIT PERFORM
+               END-IF
+            END-PERFORM
+
             perform MAIN-PAGE
 
         ELSE

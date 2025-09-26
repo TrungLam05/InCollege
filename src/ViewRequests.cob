@@ -19,7 +19,7 @@ FD CONNECTIONS-FILE.
    05 RECIPIENT-NAME     PIC X(80).
    05 REQ-STATUS         PIC X(10).
 
-FD OUTPUT-FILE.
+FD OUTPUT-FILE EXTERNAL.
 01 OUT-REC               PIC X(256).
 
 WORKING-STORAGE SECTION.
@@ -48,10 +48,6 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME.
                 INTO WS-CURRENT-NAME
        END-STRING
 
-       MOVE"--- Pending Connection Requests ---" TO WS-LINE
-       PERFORM WRITE-LN
-
-       *> Check for connections requests for the current user
        OPEN INPUT CONNECTIONS-FILE
        IF CONN-STAT NOT = "00"
           MOVE "Error opening connections file." TO WS-LINE
@@ -59,18 +55,20 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME.
           GOBACK
        END-IF
 
+       MOVE"--- Pending Connection Requests ---" TO WS-LINE
+       PERFORM WRITE-LN
+       *> Read through connections file to find pending requests
        PERFORM UNTIL EOF = "Y"
            READ CONNECTIONS-FILE
                AT END
                    MOVE "Y" TO EOF
                NOT AT END
-                       *> Only show pending requests where current user is the recipient
                    IF FUNCTION TRIM(REQ-STATUS) = "PENDING"
                       AND (
                           FUNCTION TRIM(RECIPIENT-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
                           OR FUNCTION TRIM(SENDER-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
                       )
-                           *> Check that the current user is actually the recipient
+                       *> Check that the current user is actually the recipient
                        IF FUNCTION TRIM(RECIPIENT-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
                            MOVE "Y" TO FOUND-REQUEST
                            STRING "You have a pending connection request from "
@@ -84,15 +82,14 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME.
            END-READ
        END-PERFORM
 
+       CLOSE CONNECTIONS-FILE
 
-         CLOSE CONNECTIONS-FILE
+       IF FOUND-REQUEST = "N"
+          MOVE "You have no pending connection requests at this time." TO WS-LINE
+          PERFORM WRITE-LN
+       END-IF
 
-         IF FOUND-REQUEST = "N"
-            MOVE "You have no pending connection requests at this time." TO WS-LINE
-            PERFORM WRITE-LN
-         END-IF
-
-         GOBACK.
+       GOBACK.
 
 WRITE-LN.
     DISPLAY WS-LINE

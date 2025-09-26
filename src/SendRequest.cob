@@ -19,7 +19,7 @@ FD CONNECTIONS-FILE.
    05  RECIPIENT-NAME  PIC X(80).
    05  REQ-STATUS      PIC X(10).
 
-FD OUTPUT-FILE.
+FD OUTPUT-FILE EXTERNAL.
 01 OUT-REC               PIC X(256).
 
 WORKING-STORAGE SECTION.
@@ -58,20 +58,20 @@ PROCEDURE DIVISION USING L-SENDER-FNAME L-SENDER-LNAME L-TARGET-FNAME L-TARGET-L
               INTO WS-TARGET-NAME
        END-STRING
 
-       *> Check for duplicate requests
+
        OPEN INPUT CONNECTIONS-FILE
        IF CONN-STAT NOT = "00"
           MOVE "Error opening connections file." TO WS-LINE
           PERFORM WRITE-LN
           GOBACK
        END-IF
-
+       *> Check for duplicate requests
        PERFORM UNTIL EOF = "Y"
               READ CONNECTIONS-FILE
                 AT END
                      MOVE "Y" TO EOF
                 NOT AT END
-                     *> Check if request already exists
+                     *> Check if you have sent a request already
                      IF (SENDER-NAME = WS-SENDER-NAME AND RECIPIENT-NAME = WS-TARGET-NAME AND REQ-STATUS = "PENDING")
                           MOVE "Y" TO DUPLICATE-REQUEST
                           MOVE "You've already sent a connection request to this user." TO WS-LINE
@@ -85,7 +85,7 @@ PROCEDURE DIVISION USING L-SENDER-FNAME L-SENDER-LNAME L-TARGET-FNAME L-TARGET-L
                           PERFORM WRITE-LN
                      END-IF
 
-                     *> Check if already connected
+                     *> Check if already connected. Accepted not implemented yet.
                      IF ((SENDER-NAME = WS-SENDER-NAME AND RECIPIENT-NAME = WS-TARGET-NAME) OR
                         (SENDER-NAME = WS-TARGET-NAME AND RECIPIENT-NAME = WS-SENDER-NAME)) AND REQ-STATUS = "ACCEPTED"
                           MOVE "Y" TO DUPLICATE-REQUEST
