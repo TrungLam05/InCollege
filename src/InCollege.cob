@@ -24,11 +24,6 @@ FILE-CONTROL.
         ORGANIZATION IS LINE SEQUENTIAL
         FILE STATUS IS PRO-STAT.
 
-*> File to store connections between users
-       SELECT CONNECTIONS-FILE ASSIGN TO "src/InCollege-Connections.txt"
-           ORGANIZATION IS LINE SEQUENTIAL
-           FILE STATUS IS CONN-STAT.
-
 DATA DIVISION.
 FILE SECTION.
 FD  INPUT-FILE.
@@ -61,12 +56,6 @@ FD  PROFILES-FILE.
             15 PRO-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
             15 PRO-DEGREE-YEARS        PIC X(9) VALUE SPACES.
 
-FD CONNECTIONS-FILE.
-01 CONN-REC.
-    05 SENDER-NAME      PIC X(80).
-    05 RECIPIENT-NAME    PIC X(80).
-    05 REQ-STATUS          PIC X(10).
-
 WORKING-STORAGE SECTION.
 
 *> File status variables
@@ -74,7 +63,6 @@ WORKING-STORAGE SECTION.
 01  OUT-STAT                PIC XX VALUE ZEROS.
 01  ACC-STAT                PIC XX VALUE ZEROS.
 01  PRO-STAT                PIC XX VALUE ZEROS.
-01  CONN-STAT               PIC XX VALUE ZEROS.
 
 *> Input/Output control variables
 01  WS-LINE                 PIC X(256) VALUE SPACES.
@@ -84,6 +72,7 @@ WORKING-STORAGE SECTION.
 
 *> Menu variables
 01  MAIN-CHOICE               PIC X(10) VALUE SPACES.
+01  WS-FINDCHOICE           PIC X(10) VALUE SPACES.
 
 *> Table for user accounts, with limit of 5 accounts
 01  USER-COUNT               PIC 9 VALUE 0.
@@ -145,8 +134,6 @@ WORKING-STORAGE SECTION.
 *> Flag variables
 01  FOUND-NAME          PIC X VALUE 'N'.
 01  VALID-USERNAME     PIC X VALUE 'N'.
-01  FOUND-REQUEST       PIC X VALUE 'N'.  *> Used when viewing requests
-01  DUPLICATE-REQUEST   PIC X VALUE 'N'.  *> Used when sending requests
 
 *> Password validation variables
 01  PASSWORD-LENGTH    PIC 99 VALUE 0.
@@ -162,12 +149,6 @@ WORKING-STORAGE SECTION.
 01 WS-FOUND-USER      PIC X VALUE 'N'.
 01 WS-FOUND-IDX       PIC 9 VALUE 0.
 01 WS-FULL-NAME       PIC X(81) VALUE SPACES.
-
-*> Variables for connections between users
-01 WS-SENDER-NAME    PIC X(80) VALUE SPACES.
-01 WS-TARGET-NAME    PIC X(80) VALUE SPACES.
-01 WS-CURRENT-NAME  PIC X(80) VALUE SPACES.
-
 
 PROCEDURE DIVISION.
     PERFORM OPEN-FILES
@@ -466,7 +447,7 @@ MAIN-PAGE.
         MOVE SPACES TO WS-LINE
         MOVE "You are on the main page" TO WS-LINE
         PERFORM WRITE-LN
-        MOVE "Select one of five options" TO WS-LINE
+        MOVE "Select one of these options" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "     1.Job search/internship" TO WS-LINE
         PERFORM WRITE-LN
@@ -477,6 +458,8 @@ MAIN-PAGE.
         MOVE "     4.Create/Edit My Profile" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "     5.View My Profile" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     6.View My Pending Connection Requests" TO WS-LINE
         PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
@@ -503,6 +486,10 @@ MAIN-PAGE.
             MOVE "You selected View My Profile." TO WS-LINE
             PERFORM WRITE-LN
             PERFORM VIEW-PROFILE
+        ELSE IF MAIN-CHOICE = "6"
+            MOVE "You selected View My Pending Connection Requests." TO WS-LINE
+            PERFORM WRITE-LN
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
@@ -542,6 +529,34 @@ FIND-HUMANS.
 
     IF WS-FOUND-USER = 'Y'
        PERFORM DISPLAY-FOUND-PROFILE
+
+       MOVE 0 TO WS-FINDCHOICE
+
+       MOVE SPACES TO WS-LINE
+       MOVE "-------------------------" TO WS-LINE
+       PERFORM WRITE-LN
+       MOVE "1. Send Connection Request" TO WS-LINE
+       PERFORM WRITE-LN
+       MOVE "2. Return to Main Menu" TO WS-LINE
+       PERFORM WRITE-LN
+       MOVE "Enter your choice: " TO WS-LINE
+       PERFORM WRITE-LN
+
+       PERFORM READ-NEXT
+       IF EOF-INPUT = 'Y'
+          EXIT PARAGRAPH
+       END-IF
+
+       MOVE WS-INPUT-LINE TO WS-FINDCHOICE
+
+       IF WS-FINDCHOICE = "1"
+           CALL "SendRequest" USING PRO-FIRST-NAME PRO-LAST-NAME WS-FIRST-NAME WS-LAST-NAME
+       ELSE IF WS-FINDCHOICE = "2"
+           EXIT PARAGRAPH
+       ELSE
+           MOVE "Invalid choice. Returning to Main Menu." TO WS-LINE
+           PERFORM WRITE-LN
+       END-IF
     ELSE
        MOVE SPACES TO WS-LINE
        STRING "No one by that name could be found." INTO WS-LINE
