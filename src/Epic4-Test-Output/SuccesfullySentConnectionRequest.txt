@@ -1,0 +1,51 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+LALALALA
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View My Pending Connection Requests
+2
+You selected Find someone you know.
+--- Find Someone You Know ---
+Enter the full name of the person you are looking for:
+John Doe
+--- Profile Found ---
+Name: John Doe
+University: USF
+Graduation Year: 2025
+Major: Computer Science
+About Me: N/A
+Experience #1: N/A
+Experience #2: N/A
+Experience #3: N/A
+Degree #1: N/A
+Degree #2: N/A
+Degree #3: N/A
+-------------------------
+1. Send Connection Request
+2. Return to Main Menu
+Enter your choice:
+1
+Connection request sent to John Doe
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View My Pending Connection Requests
+Thank you for using InCollege. Goodbye!
