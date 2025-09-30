@@ -33,10 +33,11 @@ WORKING-STORAGE SECTION.
 LINKAGE SECTION.
 01 L-CURRENT-FNAME   PIC X(40).
 01 L-CURRENT-LNAME   PIC X(40).
+01 L-REQUEST-TYPE    PIC X(10).
 
 
 
-PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME.
+PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
 
        MOVE "N" TO FOUND-REQUEST
        MOVE "N" TO EOF
@@ -55,37 +56,56 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME.
           GOBACK
        END-IF
 
-       MOVE"--- Pending Connection Requests ---" TO WS-LINE
+       *> Display header bases on which request type we are in
+       IF FUNCTION TRIM(L-REQUEST-TYPE) = "INCOMING"
+           MOVE "--- Incoming Connection Requests ---" TO WS-LINE
+       ELSE
+           MOVE "--- Sent Connection Requests ---" TO WS-LINE
+       END-IF
        PERFORM WRITE-LN
+
        *> Read through connections file to find pending requests
        PERFORM UNTIL EOF = "Y"
-           READ CONNECTIONS-FILE
-               AT END
-                   MOVE "Y" TO EOF
-               NOT AT END
-                   IF FUNCTION TRIM(REQ-STATUS) = "PENDING"
-                      AND (
-                          FUNCTION TRIM(RECIPIENT-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
-                          OR FUNCTION TRIM(SENDER-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
-                      )
-                       *> Check that the current user is actually the recipient
-                       IF FUNCTION TRIM(RECIPIENT-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
-                           MOVE "Y" TO FOUND-REQUEST
-                           STRING "You have a pending connection request from "
-                                  FUNCTION TRIM(SENDER-NAME)
-                                  DELIMITED BY SIZE
-                                  INTO WS-LINE
-                           END-STRING
-                           PERFORM WRITE-LN
-                       END-IF
-                   END-IF
-           END-READ
+              READ CONNECTIONS-FILE
+                AT END
+                     MOVE "Y" TO EOF
+                NOT AT END
+                     IF FUNCTION TRIM(REQ-STATUS) = "PENDING"
+                        *> Handle incoming requests (user is recipient)
+                        IF FUNCTION TRIM(L-REQUEST-TYPE) = "INCOMING"
+                           IF FUNCTION TRIM(RECIPIENT-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
+                              MOVE "Y" TO FOUND-REQUEST
+                              STRING "You have a pending connection request from "
+                                     FUNCTION TRIM(SENDER-NAME)
+                                     DELIMITED BY SIZE
+                                     INTO WS-LINE
+                              END-STRING
+                              PERFORM WRITE-LN
+                           END-IF
+                        *> Handle sent requests (user is sender)
+                        ELSE IF FUNCTION TRIM(L-REQUEST-TYPE) = "SENT"
+                           IF FUNCTION TRIM(SENDER-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
+                              MOVE "Y" TO FOUND-REQUEST
+                              STRING "You sent a connection request to "
+                                     FUNCTION TRIM(RECIPIENT-NAME)
+                                     DELIMITED BY SIZE
+                                     INTO WS-LINE
+                              END-STRING
+                              PERFORM WRITE-LN
+                           END-IF
+                        END-IF
+                     END-IF
+              END-READ
        END-PERFORM
 
        CLOSE CONNECTIONS-FILE
 
        IF FOUND-REQUEST = "N"
-          MOVE "You have no pending connection requests at this time." TO WS-LINE
+          IF FUNCTION TRIM(L-REQUEST-TYPE) = "INCOMING"
+              MOVE "You have no pending incoming connection requests at this time." TO WS-LINE
+          ELSE
+              MOVE "You have no pending sent connection requests at this time." TO WS-LINE
+          END-IF
           PERFORM WRITE-LN
        END-IF
 

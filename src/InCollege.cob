@@ -73,6 +73,7 @@ WORKING-STORAGE SECTION.
 *> Menu variables
 01  MAIN-CHOICE               PIC X(10) VALUE SPACES.
 01  WS-FINDCHOICE           PIC X(10) VALUE SPACES.
+01  WS-REQUEST-TYPE         PIC X(10) VALUE SPACES.
 
 *> Table for user accounts, with limit of 5 accounts
 01  USER-COUNT               PIC 9 VALUE 0.
@@ -471,7 +472,9 @@ MAIN-PAGE.
         PERFORM WRITE-LN
         MOVE "     5.View My Profile" TO WS-LINE
         PERFORM WRITE-LN
-        MOVE "     6.View My Pending Connection Requests" TO WS-LINE
+        MOVE "     6.View Incoming Connection Requests" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     7.View Sent Connection Requests" TO WS-LINE
         PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
@@ -499,9 +502,14 @@ MAIN-PAGE.
             PERFORM WRITE-LN
             PERFORM VIEW-PROFILE
         ELSE IF MAIN-CHOICE = "6"
-            MOVE "You selected View My Pending Connection Requests." TO WS-LINE
+            MOVE "You selected View Incoming Connection Requests" TO WS-LINE
             PERFORM WRITE-LN
-            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME
+            MOVE "INCOMING" TO WS-REQUEST-TYPE
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
+        ELSE IF MAIN-CHOICE = "7"
+            MOVE "You selected View Sent Connection Requests" TO WS-LINE
+            MOVE "SENT" TO WS-REQUEST-TYPE
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
