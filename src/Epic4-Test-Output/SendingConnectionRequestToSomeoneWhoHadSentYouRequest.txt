@@ -16,7 +16,8 @@ Select one of these options
      3.Learn a new skill
      4.Create/Edit My Profile
      5.View My Profile
-     6.View My Pending Connection Requests
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
 2
 You selected Find someone you know.
 --- Find Someone You Know ---
@@ -68,5 +69,6 @@ Select one of these options
      3.Learn a new skill
      4.Create/Edit My Profile
      5.View My Profile
-     6.View My Pending Connection Requests
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
 Thank you for using InCollege. Goodbye!

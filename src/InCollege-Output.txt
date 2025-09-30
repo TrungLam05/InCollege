@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-LALALALA
+testAccount
 Please enter your password:
 Five!0000
-You have successfully logged in. Welcome, LALALALA!
+You have successfully logged in. Welcome, testAccount!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -16,51 +16,43 @@ Select one of these options
      3.Learn a new skill
      4.Create/Edit My Profile
      5.View My Profile
-     6.View My Pending Connection Requests
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+7
+--- Sent Connection Requests ---
+You sent a connection request to Mayla Smith
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
 2
 You selected Find someone you know.
 --- Find Someone You Know ---
 Enter the full name of the person you are looking for:
-Tona Preacher
+John Doe
 --- Profile Found ---
-Name: Tona Preacher
-University: USC
-Graduation Year: 2027
-Major: Communication
-About Me: I like cats
-Experience #1
-  Job Title: Media Intern
- Company: NY Times
-  Dates: 08/25-09/25
-  Description: wrote cat stuff
-Experience #2
-  Job Title: Media Intern 2
- Company: Medium
-  Dates: 05/24-09/24
-  Description: wrote more cat stuff
-Experience #3
-  Job Title: News Intern
- Company: CNN
-  Dates: 05/23-09/23
-  Description: reported cat news
-Degree #1
-  Degree: Marketing
-  University: UNT
-  Years: 2016-2020
-Degree #2
-  Degree: Media Studies
-  University: UTA
-  Years: 2020-2022
-Degree #3
-  Degree: Communication
-  University: USC
-  Years: 2022-2027
+Name: John Doe
+University: USF
+Graduation Year: 2025
+Major: Computer Science
+About Me: N/A
+Experience #1: N/A
+Experience #2: N/A
+Experience #3: N/A
+Degree #1: N/A
+Degree #2: N/A
+Degree #3: N/A
 -------------------------
 1. Send Connection Request
 2. Return to Main Menu
 Enter your choice:
 1
-You are already connected with this user.
+Connection request sent to John Doe
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -68,5 +60,19 @@ Select one of these options
      3.Learn a new skill
      4.Create/Edit My Profile
      5.View My Profile
-     6.View My Pending Connection Requests
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+7
+--- Sent Connection Requests ---
+You sent a connection request to Mayla Smith
+You sent a connection request to John Doeith
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
 Thank you for using InCollege. Goodbye!

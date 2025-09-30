@@ -16,10 +16,11 @@ Select one of these options
      3.Learn a new skill
      4.Create/Edit My Profile
      5.View My Profile
-     6.View My Pending Connection Requests
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
 6
-You selected View My Pending Connection Requests.
---- Pending Connection Requests ---
+You selected View Incoming Connection Requests
+--- Incoming Connection Requests ---
 You have a pending connection request from Maya Smith
 You are on the main page
 Select one of these options
@@ -28,5 +29,6 @@ Select one of these options
      3.Learn a new skill
      4.Create/Edit My Profile
      5.View My Profile
-     6.View My Pending Connection Requests
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
 Thank you for using InCollege. Goodbye!
