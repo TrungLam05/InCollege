@@ -58,6 +58,13 @@ PROCEDURE DIVISION USING L-SENDER-FNAME L-SENDER-LNAME L-TARGET-FNAME L-TARGET-L
               INTO WS-TARGET-NAME
        END-STRING
 
+       *> Check if user is trying to send request to themself
+       IF FUNCTION UPPER-CASE(FUNCTION TRIM(WS-SENDER-NAME)) = FUNCTION UPPER-CASE(FUNCTION TRIM(WS-TARGET-NAME))
+           MOVE "You cannot send a connection request to yourself." TO WS-LINE
+           PERFORM WRITE-LN
+           GOBACK
+       END-IF
+
 
        OPEN INPUT CONNECTIONS-FILE
        IF CONN-STAT NOT = "00"
