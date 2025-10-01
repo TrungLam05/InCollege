@@ -29,13 +29,6 @@ cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewReque
 ```
 6. The compiled program will be placed in `bin/` and run in the VS Code terminal. Outputs generated can be found in `src/InCollege-Output.txt`. Accounts are stored in `src/InCollege-Accounts.txt` and profile are stored in `src/InCollege-Profiles.txt`. If you are trying to imitate a program that did not have any accounts yet, please delete the contents inside of the `src/InCollege-Accounts.txt` and `src/InCollege-Profiles.txt`. Pending and accepted connection requests are stored in `src/InCollege-Connections.txt`.
 
-## Common Commands (inside the container)
-```bash
-# Compile and run a COBOL program manually
-cobc -x -free -o bin/InCollege src/InCollege.cob
-./bin/InCollege InCollege-Test.txt
-```
-
 ## After Running ##
 1. Output file can be found in 'src/InCollege-Output.txt'
 2. If account is created, new account can be seen in 'src/InCollege-Accounts.txt'
