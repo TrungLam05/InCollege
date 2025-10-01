@@ -1,0 +1,74 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+LALALALA
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+2
+You selected Find someone you know.
+--- Find Someone You Know ---
+Enter the full name of the person you are looking for:
+Maya Smith
+--- Profile Found ---
+Name: Maya Smith
+University: UCLA
+Graduation Year: 2028
+Major: Chem
+About Me: new bio
+Experience #1
+  Job Title: Intern
+ Company: Google
+  Dates: 05/25-09/25
+  Description: Lalalalalalalalala
+Experience #2
+  Job Title: Intern 2
+ Company: META
+  Dates: 05/25-09/26
+  Description: ahahahahahahahahhaah
+Experience #3
+  Job Title: Intern 3
+ Company: Amazon
+  Dates: 05/25-09/27
+  Description: stuff and things
+Degree #1
+  Degree: Computer Science
+  University: USF
+  Years: 2025-2029
+Degree #2
+  Degree: Business
+  University: UCF
+  Years: 2024-2028
+Degree #3
+  Degree: Marketing
+  University: FIU
+  Years: 2023-2027
+-------------------------
+1. Send Connection Request
+2. Return to Main Menu
+Enter your choice:
+1
+This user has already sent you a connection request. Please check your pending requests.
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+Thank you for using InCollege. Goodbye!

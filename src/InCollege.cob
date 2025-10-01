@@ -28,7 +28,7 @@ DATA DIVISION.
 FILE SECTION.
 FD  INPUT-FILE.
 01  IN-REC                  PIC X(256).
-FD  OUTPUT-FILE.
+FD  OUTPUT-FILE EXTERNAL.
 01  OUT-REC                 PIC X(256).
 FD  ACCOUNTS-FILE.
 01  ACC-REC.
@@ -63,6 +63,7 @@ WORKING-STORAGE SECTION.
 01  OUT-STAT                PIC XX VALUE ZEROS.
 01  ACC-STAT                PIC XX VALUE ZEROS.
 01  PRO-STAT                PIC XX VALUE ZEROS.
+
 *> Input/Output control variables
 01  WS-LINE                 PIC X(256) VALUE SPACES.
 01  WS-INPUT-LINE           PIC X(256) VALUE SPACES.
@@ -71,6 +72,8 @@ WORKING-STORAGE SECTION.
 
 *> Menu variables
 01  MAIN-CHOICE               PIC X(10) VALUE SPACES.
+01  WS-FINDCHOICE           PIC X(10) VALUE SPACES.
+01  WS-REQUEST-TYPE         PIC X(10) VALUE SPACES.
 
 *> Table for user accounts, with limit of 5 accounts
 01  USER-COUNT               PIC 9 VALUE 0.
@@ -403,6 +406,18 @@ LOGIN-USER.
                    "!" DELIMITED BY SIZE
                    INTO WS-LINE
             PERFORM WRITE-LN
+           *> Added to load user profile info after login for use in Send/View Requests
+            MOVE WS-USERNAME TO PRO-USERNAME
+            MOVE SPACES TO PRO-FIRST-NAME PRO-LAST-NAME
+            PERFORM VARYING IDX FROM 1 BY 1 UNTIL IDX > USER-COUNT
+               IF FUNCTION TRIM(P-USERNAME(IDX)) =
+                  FUNCTION TRIM(PRO-USERNAME)
+                   MOVE P-FIRST-NAME(IDX) TO PRO-FIRST-NAME
+                   MOVE P-LAST-NAME(IDX) TO PRO-LAST-NAME
+                   EXIT PERFORM
+               END-IF
+            END-PERFORM
+
             perform MAIN-PAGE
 
         ELSE
@@ -445,7 +460,7 @@ MAIN-PAGE.
         MOVE SPACES TO WS-LINE
         MOVE "You are on the main page" TO WS-LINE
         PERFORM WRITE-LN
-        MOVE "Select one of five options" TO WS-LINE
+        MOVE "Select one of these options" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "     1.Job search/internship" TO WS-LINE
         PERFORM WRITE-LN
@@ -456,6 +471,10 @@ MAIN-PAGE.
         MOVE "     4.Create/Edit My Profile" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "     5.View My Profile" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     6.View Incoming Connection Requests" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     7.View Sent Connection Requests" TO WS-LINE
         PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
@@ -482,6 +501,15 @@ MAIN-PAGE.
             MOVE "You selected View My Profile." TO WS-LINE
             PERFORM WRITE-LN
             PERFORM VIEW-PROFILE
+        ELSE IF MAIN-CHOICE = "6"
+            MOVE "You selected View Incoming Connection Requests" TO WS-LINE
+            PERFORM WRITE-LN
+            MOVE "INCOMING" TO WS-REQUEST-TYPE
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
+        ELSE IF MAIN-CHOICE = "7"
+            MOVE "You selected View Sent Connection Requests" TO WS-LINE
+            MOVE "SENT" TO WS-REQUEST-TYPE
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
@@ -521,6 +549,34 @@ FIND-HUMANS.
 
     IF WS-FOUND-USER = 'Y'
        PERFORM DISPLAY-FOUND-PROFILE
+
+       MOVE 0 TO WS-FINDCHOICE
+
+       MOVE SPACES TO WS-LINE
+       MOVE "-------------------------" TO WS-LINE
+       PERFORM WRITE-LN
+       MOVE "1. Send Connection Request" TO WS-LINE
+       PERFORM WRITE-LN
+       MOVE "2. Return to Main Menu" TO WS-LINE
+       PERFORM WRITE-LN
+       MOVE "Enter your choice: " TO WS-LINE
+       PERFORM WRITE-LN
+
+       PERFORM READ-NEXT
+       IF EOF-INPUT = 'Y'
+          EXIT PARAGRAPH
+       END-IF
+
+       MOVE WS-INPUT-LINE TO WS-FINDCHOICE
+
+       IF WS-FINDCHOICE = "1"
+           CALL "SendRequest" USING PRO-FIRST-NAME PRO-LAST-NAME WS-FIRST-NAME WS-LAST-NAME
+       ELSE IF WS-FINDCHOICE = "2"
+           EXIT PARAGRAPH
+       ELSE
+           MOVE "Invalid choice. Returning to Main Menu." TO WS-LINE
+           PERFORM WRITE-LN
+       END-IF
     ELSE
        MOVE SPACES TO WS-LINE
        STRING "No one by that name could be found." INTO WS-LINE
