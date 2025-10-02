@@ -10,6 +10,12 @@ FILE-CONTROL.
        SELECT OUTPUT-FILE ASSIGN TO "src/InCollege-Output.txt"
            ORGANIZATION IS LINE SEQUENTIAL
            FILE STATUS IS OUT-STAT.
+       SELECT INPUT-FILE ASSIGN TO "src/InCollege-Input.txt"
+           ORGANIZATION IS LINE SEQUENTIAL
+           FILE STATUS IS IN-STAT.
+       SELECT TEMP-CONNECTIONS-FILE ASSIGN TO "src/InCollege-Connections-Temp.txt"
+           ORGANIZATION IS LINE SEQUENTIAL
+           FILE STATUS IS TEMP-STAT.
 
 DATA DIVISION.
 FILE SECTION.
@@ -18,9 +24,16 @@ FD CONNECTIONS-FILE.
    05 SENDER-NAME        PIC X(80).
    05 RECIPIENT-NAME     PIC X(80).
    05 REQ-STATUS         PIC X(10).
-
+FD TEMP-CONNECTIONS-FILE.
+01 TEMP-REC.
+   05 TEMP-SENDER-NAME     PIC X(80).
+   05 TEMP-RECIPIENT-NAME  PIC X(80).
+   05 TEMP-REQ-STATUS      PIC X(10).
 FD OUTPUT-FILE EXTERNAL.
 01 OUT-REC               PIC X(256).
+
+FD INPUT-FILE EXTERNAL.
+01 IN-REC                PIC X(256).
 
 WORKING-STORAGE SECTION.
 01 EOF             PIC X VALUE "N".
@@ -29,6 +42,11 @@ WORKING-STORAGE SECTION.
 01 WS-CURRENT-NAME     PIC X(80).
 01 CONN-STAT      PIC XX VALUE SPACES.
 01 OUT-STAT       PIC XX VALUE SPACES.
+01 EOF-INPUT      PIC X VALUE "N".
+01 WS-INPUT-LINE  PIC X(256).
+01 IN-STAT        PIC XX VALUE SPACES.
+01 TEMP-STAT      PIC XX VALUE SPACES.
+01 USER-CHOICE    PIC X(1) VALUE SPACE.
 
 LINKAGE SECTION.
 01 L-CURRENT-FNAME   PIC X(40).
@@ -56,6 +74,8 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
           GOBACK
        END-IF
 
+       OPEN OUTPUT TEMP-CONNECTIONS-FILE
+
        *> Display header bases on which request type we are in
        IF FUNCTION TRIM(L-REQUEST-TYPE) = "INCOMING"
            MOVE "--- Incoming Connection Requests ---" TO WS-LINE
@@ -81,7 +101,91 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
                                      INTO WS-LINE
                               END-STRING
                               PERFORM WRITE-LN
+
+                              MOVE "1. Accept" TO WS-LINE
+                              PERFORM WRITE-LN
+                              MOVE "2. Reject" TO WS-LINE
+                              PERFORM WRITE-LN
+                              MOVE "Enter your choice: " TO WS-LINE
+                              PERFORM WRITE-LN
+
+                              PERFORM READ-NEXT
+
+                              IF EOF-INPUT = "Y"
+                                   MOVE "No more input available. Exiting." TO WS-LINE
+                                   PERFORM WRITE-LN
+                              ELSE
+                                   MOVE FUNCTION TRIM(WS-INPUT-LINE) TO USER-CHOICE
+
+                                   IF USER-CHOICE = "1"
+                                       STRING "Connection request from " FUNCTION TRIM(SENDER-NAME) " accepted." DELIMITED BY SIZE
+                                              INTO WS-LINE
+                                       END-STRING
+                                       PERFORM WRITE-LN
+                                       MOVE "---------------------------------------------------" TO WS-LINE
+                                       PERFORM WRITE-LN
+                                       MOVE "ACCEPTED" TO TEMP-REQ-STATUS
+                                       MOVE SENDER-NAME TO TEMP-SENDER-NAME
+                                       MOVE RECIPIENT-NAME TO TEMP-RECIPIENT-NAME
+                                       WRITE TEMP-REC
+
+                                   ELSE IF USER-CHOICE = "2"
+                                        STRING "Connection request from " FUNCTION TRIM(SENDER-NAME) " rejected." DELIMITED BY SIZE
+                                                 INTO WS-LINE
+                                        END-STRING
+                                        PERFORM WRITE-LN
+                                        MOVE "---------------------------------------------------" TO WS-LINE
+                                        PERFORM WRITE-LN
+                                        *> Dont write to temp file, simulates deleting the connection request
+                                        CONTINUE
+                                   ELSE
+                                        MOVE "Invalid choice. Please enter 1 or 2." TO WS-LINE
+                                        PERFORM WRITE-LN
+
+                                        PERFORM UNTIL USER-CHOICE = "1" OR USER-CHOICE = "2"
+                                           PERFORM READ-NEXT
+                                           IF EOF-INPUT  = "Y"
+                                               MOVE "No more input available. Exiting." TO WS-LINE
+                                               PERFORM WRITE-LN
+                                               EXIT PERFORM
+                                           ELSE
+                                               MOVE FUNCTION TRIM(WS-INPUT-LINE) TO USER-CHOICE
+                                               IF USER-CHOICE NOT = "1" AND USER-CHOICE NOT = "2"
+                                                  MOVE "Invalid choice. Please enter 1 or 2." TO WS-LINE
+                                                  PERFORM WRITE-LN
+                                               END-IF
+                                           END-IF
+                                        END-PERFORM
+
+                                        IF USER-CHOICE = "1"
+                                           STRING "Connection request from " FUNCTION TRIM(SENDER-NAME) " accepted." DELIMITED BY SIZE
+                                                  INTO WS-LINE
+                                           END-STRING
+                                           PERFORM WRITE-LN
+                                           MOVE "---------------------------------------------------" TO WS-LINE
+                                           PERFORM WRITE-LN
+                                           MOVE "ACCEPTED" TO TEMP-REQ-STATUS
+                                           MOVE SENDER-NAME TO TEMP-SENDER-NAME
+                                           MOVE RECIPIENT-NAME TO TEMP-RECIPIENT-NAME
+                                           WRITE TEMP-REC
+                                        ELSE IF USER-CHOICE = "2"
+                                           STRING "Connection request from " FUNCTION TRIM(SENDER-NAME) " rejected." DELIMITED BY SIZE
+                                                  INTO WS-LINE
+                                           END-STRING
+                                           PERFORM WRITE-LN
+                                           MOVE "---------------------------------------------------" TO WS-LINE
+                                           PERFORM WRITE-LN
+                                           CONTINUE
+                                        END-IF
+                                   END-IF
+                           ELSE
+                               *> Just copy the record over in order to keep it in the file
+                               MOVE SENDER-NAME TO TEMP-SENDER-NAME
+                               MOVE RECIPIENT-NAME TO TEMP-RECIPIENT-NAME
+                               MOVE REQ-STATUS TO TEMP-REQ-STATUS
+                               WRITE TEMP-REC
                            END-IF
+
                         *> Handle sent requests (user is sender)
                         ELSE IF FUNCTION TRIM(L-REQUEST-TYPE) = "SENT"
                            IF FUNCTION TRIM(SENDER-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
@@ -93,12 +197,33 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
                               END-STRING
                               PERFORM WRITE-LN
                            END-IF
+                           *> Just copy the record over in order to keep it in the file (same as previous else)
+                           MOVE SENDER-NAME TO TEMP-SENDER-NAME
+                           MOVE RECIPIENT-NAME TO TEMP-RECIPIENT-NAME
+                           MOVE REQ-STATUS TO TEMP-REQ-STATUS
+                           WRITE TEMP-REC
+
+                        *> If not the current user, just copy the record over
+                        ELSE
+                           MOVE SENDER-NAME TO TEMP-SENDER-NAME
+                           MOVE RECIPIENT-NAME TO TEMP-RECIPIENT-NAME
+                           MOVE REQ-STATUS TO TEMP-REQ-STATUS
+                           WRITE TEMP-REC
                         END-IF
-                     END-IF
+                    *> Keep non-pending requests in the file for future reference
+                    ELSE
+                       MOVE SENDER-NAME TO TEMP-SENDER-NAME
+                       MOVE RECIPIENT-NAME TO TEMP-RECIPIENT-NAME
+                       MOVE REQ-STATUS TO TEMP-REQ-STATUS
+                       WRITE TEMP-REC
+                    END-IF
               END-READ
        END-PERFORM
 
        CLOSE CONNECTIONS-FILE
+       CLOSE TEMP-CONNECTIONS-FILE
+       *> Replace original connections file with updated temp file
+       CALL "SYSTEM" USING BY CONTENT "mv src/InCollege-Connections-Temp.txt src/InCollege-Connections.txt".
 
        IF FOUND-REQUEST = "N"
           IF FUNCTION TRIM(L-REQUEST-TYPE) = "INCOMING"
@@ -115,3 +240,13 @@ WRITE-LN.
     DISPLAY WS-LINE
     MOVE WS-LINE TO OUT-REC
     WRITE OUT-REC.
+
+READ-NEXT.
+    READ INPUT-FILE
+        AT END MOVE 'Y' TO EOF-INPUT
+        NOT AT END
+            MOVE IN-REC TO WS-INPUT-LINE
+            MOVE WS-INPUT-LINE TO WS-LINE
+            PERFORM WRITE-LN
+    END-READ
+    EXIT PARAGRAPH.
