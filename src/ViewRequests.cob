@@ -145,6 +145,7 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
                                         PERFORM UNTIL USER-CHOICE = "1" OR USER-CHOICE = "2"
                                            PERFORM READ-NEXT
                                            IF EOF-INPUT  = "Y"
+                                               *> Debugging statement
                                                MOVE "No more input available. Exiting." TO WS-LINE
                                                PERFORM WRITE-LN
                                                EXIT PERFORM

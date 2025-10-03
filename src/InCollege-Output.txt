@@ -32,8 +32,19 @@ You have a pending connection request from Maya Smith
 1. Accept
 2. Reject
 Enter your choice:
+3
+Invalid choice. Please enter 1 or 2.
+4
+Invalid choice. Please enter 1 or 2.
 2
 Connection request from Maya Smith rejected.
+---------------------------------------------------
+You have a pending connection request from John Doe
+1. Accept
+2. Reject
+Enter your choice:
+1
+Connection request from John Doe accepted.
 ---------------------------------------------------
 You are on the main page.
 Select one of these options:
