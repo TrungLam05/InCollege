@@ -478,6 +478,8 @@ MAIN-PAGE.
         PERFORM WRITE-LN
         MOVE "     7.View Sent Connection Requests" TO WS-LINE
         PERFORM WRITE-LN
+        MOVE "     8.View My Network" TO WS-LINE
+        PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
@@ -515,6 +517,15 @@ MAIN-PAGE.
         ELSE IF MAIN-CHOICE = "7"
             MOVE "You selected View Sent Connection Requests." TO WS-LINE
             MOVE "SENT" TO WS-REQUEST-TYPE
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
+            MOVE SPACES TO MAIN-CHOICE
+            IF EOF-INPUT = "Y"
+               EXIT PARAGRAPH
+            END-IF
+        ELSE IF MAIN-CHOICE = "8"
+            MOVE "You selected View My Network." TO WS-LINE
+            PERFORM WRITE-LN
+            MOVE "NETWORK" TO WS-REQUEST-TYPE
             CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
             MOVE SPACES TO MAIN-CHOICE
             IF EOF-INPUT = "Y"

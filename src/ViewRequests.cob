@@ -38,6 +38,7 @@ FD INPUT-FILE EXTERNAL.
 WORKING-STORAGE SECTION.
 01 EOF             PIC X VALUE "N".
 01 FOUND-REQUEST   PIC X VALUE "N".
+01 FOUND-NETWORK   PIC X VALUE "N".
 01 WS-LINE         PIC X(256).
 01 WS-CURRENT-NAME     PIC X(80).
 01 CONN-STAT      PIC XX VALUE SPACES.
@@ -56,9 +57,9 @@ LINKAGE SECTION.
 
 
 PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
-
        MOVE "N" TO FOUND-REQUEST
        MOVE "N" TO EOF
+       MOVE "N" TO FOUND-NETWORK
 
        *> String together current user's full name
        STRING FUNCTION TRIM(L-CURRENT-FNAME) DELIMITED BY SIZE
@@ -79,8 +80,10 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
        *> Display header bases on which request type we are in
        IF FUNCTION TRIM(L-REQUEST-TYPE) = "INCOMING"
            MOVE "--- Incoming Connection Requests ---" TO WS-LINE
-       ELSE
+       ELSE IF FUNCTION TRIM(L-REQUEST-TYPE) = "SENT"
            MOVE "--- Sent Connection Requests ---" TO WS-LINE
+       ELSE
+           MOVE "--- Network Connections ---" TO WS-LINE
        END-IF
        PERFORM WRITE-LN
 
@@ -101,7 +104,6 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
                                      INTO WS-LINE
                               END-STRING
                               PERFORM WRITE-LN
-
                               MOVE "1. Accept" TO WS-LINE
                               PERFORM WRITE-LN
                               MOVE "2. Reject" TO WS-LINE
@@ -211,6 +213,28 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
                            MOVE REQ-STATUS TO TEMP-REQ-STATUS
                            WRITE TEMP-REC
                         END-IF
+                    ELSE IF FUNCTION TRIM(REQ-STATUS) = "ACCEPTED"
+                       IF FUNCTION TRIM(L-REQUEST-TYPE) = "NETWORK"
+                          IF FUNCTION TRIM(SENDER-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
+                             MOVE "Y" TO FOUND-NETWORK
+                             MOVE SPACES TO WS-LINE
+                             STRING "You are now connected with " FUNCTION TRIM(RECIPIENT-NAME) DELIMITED BY SIZE
+                                    INTO WS-LINE
+                             END-STRING
+                             PERFORM WRITE-LN
+                          ELSE IF FUNCTION TRIM(RECIPIENT-NAME) = FUNCTION TRIM(WS-CURRENT-NAME)
+                             MOVE "Y" TO FOUND-NETWORK
+                             MOVE SPACES TO WS-LINE
+                             STRING "You are now connected with " FUNCTION TRIM(SENDER-NAME) DELIMITED BY SIZE
+                                    INTO WS-LINE
+                             END-STRING
+                             PERFORM WRITE-LN
+                          END-IF
+                       END-IF
+                       MOVE SENDER-NAME TO TEMP-SENDER-NAME
+                       MOVE RECIPIENT-NAME TO TEMP-RECIPIENT-NAME
+                       MOVE REQ-STATUS TO TEMP-REQ-STATUS
+                       WRITE TEMP-REC
                     *> Keep non-pending requests in the file for future reference
                     ELSE
                        MOVE SENDER-NAME TO TEMP-SENDER-NAME
@@ -229,10 +253,15 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
        IF FOUND-REQUEST = "N"
           IF FUNCTION TRIM(L-REQUEST-TYPE) = "INCOMING"
               MOVE "You have no pending incoming connection requests at this time." TO WS-LINE
-          ELSE
+              PERFORM WRITE-LN
+          ELSE IF FUNCTION TRIM(L-REQUEST-TYPE) = "SENT"
               MOVE "You have no pending sent connection requests at this time." TO WS-LINE
+              PERFORM WRITE-LN
           END-IF
-          PERFORM WRITE-LN
+       END-IF
+       IF FUNCTION TRIM(L-REQUEST-TYPE) = "NETWORK" AND FOUND-NETWORK = "N"
+           MOVE "You have no connections in your network at this time." TO WS-LINE
+           PERFORM WRITE-LN
        END-IF
 
        GOBACK.
