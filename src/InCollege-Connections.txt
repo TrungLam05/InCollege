@@ -1,2 +1,2 @@
-John Doe                                                                        Maya Smith                                                                      PENDING
-John Doe                                                                        Mayla Smith                                                                     PENDING
+Maya Smith                                                                      John Doe                                                                        PENDING
+Mayla Smith                                                                     John Doe                                                                        PENDING
