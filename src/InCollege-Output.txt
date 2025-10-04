@@ -21,31 +21,7 @@ Select one of these options:
 6
 You selected View Incoming Connection Requests.
 --- Incoming Connection Requests ---
-You have a pending connection request from Tona Preacher
-1. Accept
-2. Reject
-Enter your choice:
-1
-Connection request from Tona Preacher accepted.
----------------------------------------------------
-You have a pending connection request from Maya Smith
-1. Accept
-2. Reject
-Enter your choice:
-3
-Invalid choice. Please enter 1 or 2.
-4
-Invalid choice. Please enter 1 or 2.
-2
-Connection request from Maya Smith rejected.
----------------------------------------------------
-You have a pending connection request from John Doe
-1. Accept
-2. Reject
-Enter your choice:
-1
-Connection request from John Doe accepted.
----------------------------------------------------
+You have no pending incoming connection requests at this time.
 You are on the main page.
 Select one of these options:
      1.Job search/internship
@@ -55,4 +31,56 @@ Select one of these options:
      5.View My Profile
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
+1
+You selected Job search/internship.
+under construction
+You are on the main page.
+Select one of these options:
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+3
+You selected Learn a new skill.
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Return
+4
+under construction
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Return
+2
+under construction
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Return
+1
+under construction
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Return
 Thank you for using InCollege. Goodbye!
