@@ -5,3 +5,4 @@ Tona Preacher                                                                   
 John Doe                                                                        Tona Preacher                                                                   PENDING
 John Doe                                                                        Laya Preacher                                                                   PENDING
 Maya Smith                                                                      Laya Preacher                                                                   PENDING
+Tona Preacher                                                                   Laya Preacher                                                                   ACCEPTED
