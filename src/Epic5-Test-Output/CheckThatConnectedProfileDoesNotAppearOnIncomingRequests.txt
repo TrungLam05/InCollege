@@ -1,0 +1,34 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+LALALALA
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
+You are on the main page.
+Select one of these options:
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+6
+You selected View Incoming Connection Requests.
+--- Incoming Connection Requests ---
+You have no pending incoming connection requests at this time.
+You are on the main page.
+Select one of these options:
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+Thank you for using InCollege. Goodbye!
