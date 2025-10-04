@@ -1,0 +1,47 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+testAccount
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, testAccount!
+You are on the main page.
+Select one of these options:
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+6
+You selected View Incoming Connection Requests.
+--- Incoming Connection Requests ---
+You have a pending connection request from Mayla Smith
+1. Accept
+2. Reject
+Enter your choice:
+1
+Connection request from Mayla Smith accepted.
+---------------------------------------------------
+You have a pending connection request from Tona Preacher
+1. Accept
+2. Reject
+Enter your choice:
+1
+Connection request from Tona Preacher accepted.
+---------------------------------------------------
+You are on the main page.
+Select one of these options:
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+Thank you for using InCollege. Goodbye!
