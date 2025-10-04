@@ -3,3 +3,5 @@ Mayla Smith                                                                     
 Mayla Smith                                                                     Maya Smith                                                                      PENDING
 Tona Preacher                                                                   Maya Smith                                                                      PENDING
 John Doe                                                                        Tona Preacher                                                                   PENDING
+John Doe                                                                        Laya Preacher                                                                   PENDING
+Maya Smith                                                                      Laya Preacher                                                                   PENDING
