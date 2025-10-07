@@ -191,9 +191,7 @@ WRITE-LN.
 *> Read the next line from the input file
 READ-NEXT.
     READ INPUT-FILE
-        AT END
-           MOVE 'Y' TO EOF-INPUT
-           MOVE SPACES TO WS-INPUT-LINE
+        AT END MOVE 'Y' TO EOF-INPUT
         NOT AT END
             MOVE IN-REC TO WS-INPUT-LINE
             MOVE WS-INPUT-LINE TO WS-LINE
@@ -460,9 +458,9 @@ VALIDATE-PASSWORD.
 MAIN-PAGE.
     PERFORM UNTIL EOF-INPUT = 'Y'
         MOVE SPACES TO WS-LINE
-        MOVE "You are on the main page." TO WS-LINE
+        MOVE "You are on the main page" TO WS-LINE
         PERFORM WRITE-LN
-        MOVE "Select one of these options:" TO WS-LINE
+        MOVE "Select one of these options" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "     1.Job search/internship" TO WS-LINE
         PERFORM WRITE-LN
@@ -506,31 +504,18 @@ MAIN-PAGE.
             PERFORM WRITE-LN
             PERFORM VIEW-PROFILE
         ELSE IF MAIN-CHOICE = "6"
-            MOVE "You selected View Incoming Connection Requests." TO WS-LINE
+            MOVE "You selected View Incoming Connection Requests" TO WS-LINE
             PERFORM WRITE-LN
             MOVE "INCOMING" TO WS-REQUEST-TYPE
             CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
-            MOVE SPACES TO MAIN-CHOICE
-            IF EOF-INPUT = "Y"
-               EXIT PARAGRAPH
-            END-IF
         ELSE IF MAIN-CHOICE = "7"
-            MOVE "You selected View Sent Connection Requests." TO WS-LINE
+            MOVE "You selected View Sent Connection Requests" TO WS-LINE
             MOVE "SENT" TO WS-REQUEST-TYPE
             CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
-            MOVE SPACES TO MAIN-CHOICE
-            IF EOF-INPUT = "Y"
-               EXIT PARAGRAPH
-            END-IF
         ELSE IF MAIN-CHOICE = "8"
             MOVE "You selected View My Network." TO WS-LINE
             PERFORM WRITE-LN
-            MOVE "NETWORK" TO WS-REQUEST-TYPE
-            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
-            MOVE SPACES TO MAIN-CHOICE
-            IF EOF-INPUT = "Y"
-               EXIT PARAGRAPH
-            END-IF
+            CALL "ViewNetwork" USING PRO-FIRST-NAME PRO-LAST-NAME
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
@@ -592,9 +577,6 @@ FIND-HUMANS.
 
        IF WS-FINDCHOICE = "1"
            CALL "SendRequest" USING PRO-FIRST-NAME PRO-LAST-NAME WS-FIRST-NAME WS-LAST-NAME
-           IF EOF-INPUT = "Y"
-               MOVE "Y" TO EOF-INPUT
-           END-IF
        ELSE IF WS-FINDCHOICE = "2"
            EXIT PARAGRAPH
        ELSE
