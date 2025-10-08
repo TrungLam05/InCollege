@@ -23,7 +23,7 @@ Select one of these options
 You selected Create/Edit My Profile.
 --- Create/Edit Profile ---
 Enter First Name:
-NewName
+Mayla
 Enter Last Name:
 Smith
 Enter University/College Attended:

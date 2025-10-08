@@ -1,6 +1,6 @@
 Maya Smith                                                                      John Doe                                                                        PENDING
-NewName Smith                                                                   John Doe                                                                        PENDING
-NewName Smith                                                                   Maya Smith                                                                      PENDING
+Mayla Smith                                                                     John Doe                                                                        PENDING
+Mayla Smith                                                                     Maya Smith                                                                      PENDING
 Tona Preacher                                                                   Maya Smith                                                                      PENDING
 John Doe                                                                        Tona Preacher                                                                   PENDING
 John Doe                                                                        Laya Preacher                                                                   PENDING
