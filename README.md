@@ -52,7 +52,7 @@ src/Expected Outputs   # We manually put there correct outputs of the tests
 src/Test Cases         # Stores test cases
 ```
 
-## Sprint 4 New Functionality
+## Sprint 5 New Functionality
 
 1. Sending Connection Requests
 After successfully searching and viewing another user's profile, users can now send connection requests to them through the "Send Connection Request" option. A user should only be able to send a connection request fo someone they are not already connected with and have not already sent a connection request to.
@@ -64,7 +64,7 @@ Users can now view their incoming connection requests through the "View Incoming
 Users can now view their sent connection requests through the "View Sent Connection Requests" option. If there are any pending sent requests, the user will see a list of names of users to whom they have sent connection requests. If there are no pending sent requests, an appropriate message will be displayed.
 
 
-## Preparing your input for Sprint 4
+## Preparing your input for Sprint 5
 
 The precise input format is in `src/InCollege-Input.txt` file, copy paste it into `src/InCollege-Test.txt` and after running output will appear in `src/InCollege-Output.txt`.
 
