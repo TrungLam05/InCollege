@@ -160,14 +160,21 @@ HANDLE-INCOMING-REQUESTS.
 
            MOVE WS-INPUT-LINE TO WS-CHOICE
 
-           IF WS-CHOICE = "1"
-              PERFORM ACCEPT-REQUEST
-           ELSE IF WS-CHOICE = "2"
-              PERFORM REJECT-REQUEST
-           ELSE
-              MOVE "Invalid choice. Request skipped." TO WS-LINE
-              PERFORM WRITE-LN
-           END-IF
+           PERFORM UNTIL WS-CHOICE = "1" OR WS-CHOICE = "2"
+              IF WS-CHOICE = "1"
+                 PERFORM ACCEPT-REQUEST
+              ELSE IF WS-CHOICE = "2"
+                 PERFORM REJECT-REQUEST
+              ELSE
+                 MOVE "Invalid choice. Please enter 1 (Accept) or 2 (Reject)." TO WS-LINE
+                 PERFORM WRITE-LN
+                 PERFORM READ-NEXT
+                 IF EOF-INPUT = 'Y'
+                    EXIT PERFORM
+                 END-IF
+                 MOVE WS-INPUT-LINE TO WS-CHOICE
+              END-IF
+           END-PERFORM
 
            MOVE SPACES TO WS-LINE
            MOVE "-----------------------------------" TO WS-LINE
