@@ -1,4 +1,9 @@
 1
 LALALALA
 Five!0000
-6
+4
+NewName
+Smith
+UTA
+2026
+Computer Science
