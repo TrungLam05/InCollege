@@ -1,9 +1,7 @@
 1
-LALALALA
-Five!0000
-4
-NewName
-Smith
-UTA
-2026
-Computer Science
+8CharPW
+Eight88!
+6
+3
+1
+2
