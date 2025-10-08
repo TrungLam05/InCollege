@@ -24,7 +24,8 @@ make run
 #Or, you can directly run without makefile:
 cobc -c -free -o bin/SendRequest.o src/SendRequest.cob
 cobc -c -free -o bin/ViewRequests.o src/ViewRequests.cob
-cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewRequests.o
+cobc -c -free -o bin/ViewNetwork.o src/ViewNetwork.cob
+cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewRequests.o bin/ViewNetwork.o
 ./bin/InCollege
 ```
 6. The compiled program will be placed in `bin/` and run in the VS Code terminal. Outputs generated can be found in `src/InCollege-Output.txt`. Accounts are stored in `src/InCollege-Accounts.txt` and profile are stored in `src/InCollege-Profiles.txt`. If you are trying to imitate a program that did not have any accounts yet, please delete the contents inside of the `src/InCollege-Accounts.txt` and `src/InCollege-Profiles.txt`. Pending and accepted connection requests are stored in `src/InCollege-Connections.txt`.
@@ -54,14 +55,14 @@ src/Test Cases         # Stores test cases
 
 ## Sprint 5 New Functionality
 
-1. Sending Connection Requests
-After successfully searching and viewing another user's profile, users can now send connection requests to them through the "Send Connection Request" option. A user should only be able to send a connection request fo someone they are not already connected with and have not already sent a connection request to.
+1. View pending connection requests
+Users can now view their incoming connection requests through the "View Incoming Connection Requests" option. If there are any pending connection requests, the user will see a list of names of users who have sent them connection requests and will be given an option to accept or decline request. If there are no pending requests, an appropriate message will be displayed.
 
-2. Viewing Incoming Connection Requests
-Users can now view their incoming connection requests through the "View Incoming Connection Requests" option. If there are any pending connection requests, the user will see a list of names of users who have sent them connection requests. If there are no pending requests, an appropriate message will be displayed.
+2. Accept or reject individual pending requests
+Youser will be able to accept or decline each pending request. When accepted people will be displayed in connections
 
-3. Viewing Sent Connection Requests
-Users can now view their sent connection requests through the "View Sent Connection Requests" option. If there are any pending sent requests, the user will see a list of names of users to whom they have sent connection requests. If there are no pending sent requests, an appropriate message will be displayed.
+3. View a list of their established connections.
+Users can now view their established connections through the "View My Network" option.
 
 
 ## Preparing your input for Sprint 5
@@ -72,9 +73,9 @@ This is the InCollege-SampleOutput.txt file content below.
 
 As you can see numbers are used to nagivate the initial menu items and after login menu items. Once a user has logged in they can choose the second option to search for other users by their full name. The fifth option is to view their own profile. Once a user has entered the first and last name of the user they are searching for, if a user with that exact name exists, their full profile will be displayed.
 
-To view profile, press 5. To find someone you know, press 2. To view sent connection requests, press 7. To view incoming connection requests, press 6.
+To view profile, press 5. To find someone you know, press 2. To view sent connection requests, press 7. To view incoming connection requests, press 6. Then to accept given request press 1, to decline 2. To view your Network press 8
 
-To send a connection request, after viewing the profile of the user you searched for, press 1.
+
 ```
 Welcome to InCollege!
 1. Log In
@@ -83,10 +84,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-LALALALA
+testAccount
 Please enter your password:
 Five!0000
-You have successfully logged in. Welcome, LALALALA!
+You have successfully logged in. Welcome, testAccount!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -96,9 +97,36 @@ Select one of these options
      5.View My Profile
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
+     8.View My Network
+6
+You selected View Incoming Connection Requests
+--- Incoming Connection Requests ---
+Request from: Mayla Smith
+1. Accept
+2. Reject
+Enter your choice for Mayla Smith:
+1
+Connection request from Mayla Smith accepted!
+Request from: Tona Preacher
+1. Accept
+2. Reject
+Enter your choice for Tona Preacher:
+1
+Connection request from Tona Preacher accepted!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
 7
 --- Sent Connection Requests ---
-You have no pending sent connection requests at this time.
+You sent a connection request to John Doe
+You sent a connection request to Laya Preacher
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -108,29 +136,13 @@ Select one of these options
      5.View My Profile
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
-2
-You selected Find someone you know.
---- Find Someone You Know ---
-Enter the full name of the person you are looking for:
-John Doe
---- Profile Found ---
-Name: John Doe
-University: USF
-Graduation Year: 2025
-Major: Computer Science
-About Me: N/A
-Experience #1: N/A
-Experience #2: N/A
-Experience #3: N/A
-Degree #1: N/A
-Degree #2: N/A
-Degree #3: N/A
--------------------------
-1. Send Connection Request
-2. Return to Main Menu
-Enter your choice:
-1
-Connection request sent to John Doe
+     8.View My Network
+8
+You selected View My Network.
+--- Your Network ---
+Connected with: Mayla Smith
+Connected with: Tona Preacher
+--------------------
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -140,6 +152,7 @@ Select one of these options
      5.View My Profile
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
+     8.View My Network
 Thank you for using InCollege. Goodbye!
 ```
 
