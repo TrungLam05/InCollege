@@ -229,26 +229,49 @@ UNDER-CONSTRUCTION.
     EXIT PARAGRAPH.
 MAIN-MENU.
     PERFORM UNTIL EOF-INPUT = 'Y'
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
         MOVE SPACES TO WS-LINE
         MOVE "1. Log In" TO WS-LINE
         PERFORM WRITE-LN
+        MOVE SPACES TO MAIN-CHOICE
         MOVE "2. Create New Account" TO WS-LINE
         PERFORM WRITE-LN
+        MOVE SPACES TO MAIN-CHOICE
         MOVE "Enter your choice: " TO WS-LINE
         PERFORM WRITE-LN
+        MOVE SPACES TO MAIN-CHOICE
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
         END-IF
         MOVE WS-INPUT-LINE TO MAIN-CHOICE
-        IF MAIN-CHOICE = "1"
+            IF MAIN-CHOICE = "1"
             MOVE "You selected Log In." TO WS-LINE
             PERFORM WRITE-LN
             PERFORM LOGIN-USER
+            MOVE SPACES TO MAIN-CHOICE
         ELSE IF MAIN-CHOICE = "2"
             MOVE "You selected Create New Account." TO WS-LINE
             PERFORM WRITE-LN
             PERFORM CREATE-ACCOUNT
+            MOVE SPACES TO MAIN-CHOICE
+            ELSE IF MAIN-CHOICE = "6"
+                CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE EOF-INPUT
+                IF EOF-INPUT = 'Y'
+                    EXIT PERFORM
+                END-IF
+            ELSE IF MAIN-CHOICE = "7"
+                CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE EOF-INPUT
+                IF EOF-INPUT = 'Y'
+                    EXIT PERFORM
+                END-IF
+            ELSE IF MAIN-CHOICE = "8"
+                CALL "ViewNetwork" USING PRO-FIRST-NAME PRO-LAST-NAME
+                IF EOF-INPUT = 'Y'
+                    EXIT PERFORM
+                END-IF
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
@@ -530,15 +553,24 @@ MAIN-PAGE.
             MOVE "You selected View Incoming Connection Requests" TO WS-LINE
             PERFORM WRITE-LN
             MOVE "INCOMING" TO WS-REQUEST-TYPE
-            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE EOF-INPUT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
         ELSE IF MAIN-CHOICE = "7"
             MOVE "You selected View Sent Connection Requests" TO WS-LINE
             MOVE "SENT" TO WS-REQUEST-TYPE
-            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE EOF-INPUT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
         ELSE IF MAIN-CHOICE = "8"
             MOVE "You selected View My Network." TO WS-LINE
             PERFORM WRITE-LN
             CALL "ViewNetwork" USING PRO-FIRST-NAME PRO-LAST-NAME
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
