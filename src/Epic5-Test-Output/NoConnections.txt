@@ -9,8 +9,8 @@ LALALALA
 Please enter your password:
 Five!0000
 You have successfully logged in. Welcome, LALALALA!
-You are on the main page.
-Select one of these options:
+You are on the main page
+Select one of these options
      1.Job search/internship
      2.Find someone you know
      3.Learn a new skill
@@ -21,10 +21,11 @@ Select one of these options:
      8.View My Network
 8
 You selected View My Network.
---- Network Connections ---
-You have no connections in your network at this time.
-You are on the main page.
-Select one of these options:
+--- Your Network ---
+You have no connections yet.
+--------------------
+You are on the main page
+Select one of these options
      1.Job search/internship
      2.Find someone you know
      3.Learn a new skill

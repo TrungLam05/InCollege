@@ -9,8 +9,8 @@ testAccount2
 Please enter your password:
 Password2!
 You have successfully logged in. Welcome, testAccount2!
-You are on the main page.
-Select one of these options:
+You are on the main page
+Select one of these options
      1.Job search/internship
      2.Find someone you know
      3.Learn a new skill
@@ -63,8 +63,8 @@ Degree #3
 Enter your choice:
 1
 You are already connected with this user.
-You are on the main page.
-Select one of these options:
+You are on the main page
+Select one of these options
      1.Job search/internship
      2.Find someone you know
      3.Learn a new skill
