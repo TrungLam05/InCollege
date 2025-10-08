@@ -9,8 +9,8 @@ testAccount3
 Please enter your password:
 Password2!
 You have successfully logged in. Welcome, testAccount3!
-You are on the main page.
-Select one of these options:
+You are on the main page
+Select one of these options
      1.Job search/internship
      2.Find someone you know
      3.Learn a new skill
@@ -18,25 +18,25 @@ Select one of these options:
      5.View My Profile
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
+     8.View My Network
 6
-You selected View Incoming Connection Requests.
+You selected View Incoming Connection Requests
 --- Incoming Connection Requests ---
-You have a pending connection request from John Doe
+Request from: John Doe
 1. Accept
 2. Reject
-Enter your choice:
+Enter your choice for John Doe:
 1
-Connection request from John Doe accepted.
----------------------------------------------------
-You have a pending connection request from Maya Smith
+Connection request from John Doe accepted!
+Request from: Maya Smith
 1. Accept
 2. Reject
-Enter your choice:
+Enter your choice for Maya Smith:
 2
 Connection request from Maya Smith rejected.
----------------------------------------------------
-You are on the main page.
-Select one of these options:
+-----------------------------------
+You are on the main page
+Select one of these options
      1.Job search/internship
      2.Find someone you know
      3.Learn a new skill
@@ -44,12 +44,13 @@ Select one of these options:
      5.View My Profile
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
+     8.View My Network
 6
-You selected View Incoming Connection Requests.
+You selected View Incoming Connection Requests
 --- Incoming Connection Requests ---
 You have no pending incoming connection requests at this time.
-You are on the main page.
-Select one of these options:
+You are on the main page
+Select one of these options
      1.Job search/internship
      2.Find someone you know
      3.Learn a new skill
@@ -57,4 +58,5 @@ Select one of these options:
      5.View My Profile
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
+     8.View My Network
 Thank you for using InCollege. Goodbye!

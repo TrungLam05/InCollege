@@ -136,65 +136,12 @@ PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME.
 
 *> Display details for a single connection
 DISPLAY-CONNECTION-DETAILS.
-       MOVE "N" TO EOF-PROF
-       MOVE SPACES TO WS-TEMP-FNAME WS-TEMP-LNAME WS-TEMP-UNI WS-TEMP-MAJOR
-
-       *> Open profiles file to find user details
-       OPEN INPUT PROFILES-FILE
-       IF PRO-STAT NOT = "00"
-          *> If profiles file doesn't exist, just show name
-          STRING "Connected with: " DELIMITED BY SIZE
-                 FUNCTION TRIM(CONN-USER-NAME(CONN-IDX)) DELIMITED BY SIZE
-                 INTO WS-LINE
-          END-STRING
-          PERFORM WRITE-LN
-          EXIT PARAGRAPH
-       END-IF
-
-       *> Search for the connected user's profile
-       PERFORM UNTIL EOF-PROF = "Y"
-              READ PROFILES-FILE
-                AT END
-                     MOVE "Y" TO EOF-PROF
-                NOT AT END
-                     *> Build full name from profile
-                     STRING FUNCTION TRIM(PRO-FIRST-NAME) DELIMITED BY SIZE
-                            " " DELIMITED BY SIZE
-                            FUNCTION TRIM(PRO-LAST-NAME) DELIMITED BY SIZE
-                            INTO WS-FULL-NAME
-                     END-STRING
-
-                     *> Check if this matches our connected user
-                     IF FUNCTION TRIM(WS-FULL-NAME) = FUNCTION TRIM(CONN-USER-NAME(CONN-IDX))
-                        MOVE PRO-FIRST-NAME TO WS-TEMP-FNAME
-                        MOVE PRO-LAST-NAME TO WS-TEMP-LNAME
-                        MOVE PRO-UNIVERSITY TO WS-TEMP-UNI
-                        MOVE PRO-MAJOR TO WS-TEMP-MAJOR
-                        MOVE "Y" TO EOF-PROF
-                     END-IF
-              END-READ
-       END-PERFORM
-       CLOSE PROFILES-FILE
-
-       *> Display connection with details
+       *> Display connection with just the name
        MOVE SPACES TO WS-LINE
-       IF WS-TEMP-FNAME NOT = SPACES
-          STRING "Connected with: " DELIMITED BY SIZE
-                 FUNCTION TRIM(CONN-USER-NAME(CONN-IDX)) DELIMITED BY SIZE
-                 " (University: " DELIMITED BY SIZE
-                 FUNCTION TRIM(WS-TEMP-UNI) DELIMITED BY SIZE
-                 ", Major: " DELIMITED BY SIZE
-                 FUNCTION TRIM(WS-TEMP-MAJOR) DELIMITED BY SIZE
-                 ")" DELIMITED BY SIZE
-                 INTO WS-LINE
-          END-STRING
-       ELSE
-          *> If profile not found, just show name
-          STRING "Connected with: " DELIMITED BY SIZE
-                 FUNCTION TRIM(CONN-USER-NAME(CONN-IDX)) DELIMITED BY SIZE
-                 INTO WS-LINE
-          END-STRING
-       END-IF
+       STRING "Connected with: " DELIMITED BY SIZE
+              FUNCTION TRIM(CONN-USER-NAME(CONN-IDX)) DELIMITED BY SIZE
+              INTO WS-LINE
+       END-STRING
        PERFORM WRITE-LN
 
        EXIT PARAGRAPH.
