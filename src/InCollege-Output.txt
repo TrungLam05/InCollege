@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-8CharPW
+LALALALA
 Please enter your password:
-Eight88!
-You have successfully logged in. Welcome, 8CharPW!
+Five!0000
+You have successfully logged in. Welcome, LALALALA!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -19,31 +19,19 @@ Select one of these options
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
      8.View My Network
-6
-You selected View Incoming Connection Requests
---- Incoming Connection Requests ---
-Request from: Maya Smith
-1. Accept
-2. Reject
-Enter your choice for Maya Smith:
-3
-Invalid choice. Please enter 1 (Accept) or 2 (Reject).
-1
------------------------------------
-Request from: NewName Smith
-1. Accept
-2. Reject
-Enter your choice for NewName Smith:
-2
------------------------------------
-You are on the main page
-Select one of these options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-     6.View Incoming Connection Requests
-     7.View Sent Connection Requests
-     8.View My Network
+4
+You selected Create/Edit My Profile.
+--- Create/Edit Profile ---
+Enter First Name:
+Mayla
+Enter Last Name:
+Smith
+Enter University/College Attended:
+UTA
+Enter Graduation Year (YYYY):
+2026
+Enter Major:
+Computer Science
+Enter About Me (optional, max 200 chars, enter blank line to skip):
+Profile saved successfully!
 Thank you for using InCollege. Goodbye!
