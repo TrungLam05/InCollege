@@ -64,15 +64,16 @@ LINKAGE SECTION.
 01 L-CURRENT-FNAME   PIC X(40).
 01 L-CURRENT-LNAME   PIC X(40).
 01 L-REQUEST-TYPE    PIC X(10).
+01 L-EOF-INPUT       PIC X(1).
 
 
 
-PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE.
+PROCEDURE DIVISION USING L-CURRENT-FNAME L-CURRENT-LNAME L-REQUEST-TYPE L-EOF-INPUT.
 
-       MOVE "N" TO FOUND-REQUEST
-       MOVE "N" TO EOF
-       MOVE "N" TO EOF-INPUT
-       MOVE 0 TO REQUEST-COUNT
+      MOVE "N" TO FOUND-REQUEST
+      MOVE "N" TO EOF
+      MOVE "N" TO L-EOF-INPUT
+      MOVE 0 TO REQUEST-COUNT
 
        *> String together current user's full name
        STRING FUNCTION TRIM(L-CURRENT-FNAME) DELIMITED BY SIZE
@@ -132,7 +133,7 @@ HANDLE-INCOMING-REQUESTS.
 
 
        *> Process each request
-       PERFORM VARYING REQ-IDX FROM 1 BY 1 UNTIL REQ-IDX > REQUEST-COUNT OR EOF-INPUT = 'Y'
+   PERFORM VARYING REQ-IDX FROM 1 BY 1 UNTIL REQ-IDX > REQUEST-COUNT OR L-EOF-INPUT = 'Y'
            MOVE SPACES TO WS-LINE
            STRING "Request from: " DELIMITED BY SIZE
                   FUNCTION TRIM(REQ-SENDER(REQ-IDX)) DELIMITED BY SIZE
@@ -154,32 +155,26 @@ HANDLE-INCOMING-REQUESTS.
            PERFORM WRITE-LN
 
            PERFORM READ-NEXT
-           IF EOF-INPUT = 'Y'
+           IF L-EOF-INPUT = 'Y'
               EXIT PERFORM
            END-IF
 
            MOVE WS-INPUT-LINE TO WS-CHOICE
-
-           PERFORM UNTIL WS-CHOICE = "1" OR WS-CHOICE = "2"
-              IF WS-CHOICE = "1"
-                 PERFORM ACCEPT-REQUEST
-              ELSE IF WS-CHOICE = "2"
-                 PERFORM REJECT-REQUEST
-              ELSE
-                 MOVE "Invalid choice. Please enter 1 (Accept) or 2 (Reject)." TO WS-LINE
-                 PERFORM WRITE-LN
-                 PERFORM READ-NEXT
-                 IF EOF-INPUT = 'Y'
-                    EXIT PERFORM
-                 END-IF
-                 MOVE WS-INPUT-LINE TO WS-CHOICE
-              END-IF
-           END-PERFORM
+           IF WS-CHOICE = "1"
+              PERFORM ACCEPT-REQUEST
+           ELSE IF WS-CHOICE = "2"
+              PERFORM REJECT-REQUEST
+           ELSE
+              MOVE "Invalid choice or no input. Returning to previous menu." TO WS-LINE
+              PERFORM WRITE-LN
+              EXIT PERFORM
+           END-IF
 
            MOVE SPACES TO WS-LINE
            MOVE "-----------------------------------" TO WS-LINE
            PERFORM WRITE-LN
-       END-PERFORM
+   END-PERFORM
+   MOVE L-EOF-INPUT TO EOF-INPUT
 
        EXIT PARAGRAPH.
 
@@ -195,7 +190,7 @@ DISPLAY-SENT-REQUESTS.
        MOVE "--- Sent Connection Requests ---" TO WS-LINE
        PERFORM WRITE-LN
 
-       PERFORM UNTIL EOF = "Y"
+   PERFORM UNTIL EOF = "Y"
               READ CONNECTIONS-FILE
                 AT END
                      MOVE "Y" TO EOF
@@ -273,7 +268,7 @@ UPDATE-CONNECTION-FILE.
        END-IF
 
        *> Copy all records, modifying/skipping the target request
-       PERFORM UNTIL EOF = "Y"
+   PERFORM UNTIL EOF = "Y"
               READ CONNECTIONS-FILE
                 AT END
                      MOVE "Y" TO EOF
@@ -309,13 +304,13 @@ UPDATE-CONNECTION-FILE.
        EXIT PARAGRAPH.
 
 READ-NEXT.
-    READ INPUT-FILE
-        AT END MOVE 'Y' TO EOF-INPUT
-        NOT AT END
-            MOVE IN-REC TO WS-INPUT-LINE
-            MOVE WS-INPUT-LINE TO WS-LINE
-            PERFORM WRITE-LN
-    END-READ.
+   READ INPUT-FILE
+      AT END MOVE 'Y' TO L-EOF-INPUT
+      NOT AT END
+         MOVE IN-REC TO WS-INPUT-LINE
+         MOVE WS-INPUT-LINE TO WS-LINE
+         PERFORM WRITE-LN
+   END-READ.
 
 WRITE-LN.
     DISPLAY WS-LINE
