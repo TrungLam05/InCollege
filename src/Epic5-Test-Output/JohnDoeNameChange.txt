@@ -1,0 +1,37 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+8CharPW
+Please enter your password:
+Eight88!
+You have successfully logged in. Welcome, 8CharPW!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+4
+You selected Create/Edit My Profile.
+--- Create/Edit Profile ---
+Enter First Name:
+Name
+Enter Last Name:
+New
+Enter University/College Attended:
+USF
+Enter Graduation Year (YYYY):
+2025
+Enter Major:
+Computer Science
+Enter About Me (optional, max 200 chars, enter blank line to skip):
+Profile saved successfully!
+Thank you for using InCollege. Goodbye!

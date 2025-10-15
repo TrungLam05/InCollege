@@ -24,9 +24,16 @@ FILE-CONTROL.
         ORGANIZATION IS LINE SEQUENTIAL
         FILE STATUS IS PRO-STAT.
 
+    SELECT CONNECTIONS-FILE ASSIGN TO "src/InCollege-Connections.txt"
+        ORGANIZATION IS LINE SEQUENTIAL
+        FILE STATUS IS CONN-STAT.
+
+    SELECT TEMP-CONNECTIONS-FILE ASSIGN TO "src/InCollege-Temp-Connections.txt"
+        ORGANIZATION IS LINE SEQUENTIAL.
+
 DATA DIVISION.
 FILE SECTION.
-FD  INPUT-FILE.
+FD  INPUT-FILE EXTERNAL.
 01  IN-REC                  PIC X(256).
 FD  OUTPUT-FILE EXTERNAL.
 01  OUT-REC                 PIC X(256).
@@ -55,6 +62,17 @@ FD  PROFILES-FILE.
             15 PRO-DEGREE-TITLE        PIC X(40) VALUE SPACES.
             15 PRO-DEGREE-SCHOOL       PIC X(40) VALUE SPACES.
             15 PRO-DEGREE-YEARS        PIC X(9) VALUE SPACES.
+FD CONNECTIONS-FILE.
+01 CONN-REC.
+   05 SENDER-NAME        PIC X(80).
+   05 RECIPIENT-NAME     PIC X(80).
+   05 REQ-STATUS         PIC X(10).
+
+FD TEMP-CONNECTIONS-FILE.
+01 TEMP-REC.
+   05 TEMP-SENDER-NAME        PIC X(80).
+   05 TEMP-RECIPIENT-NAME     PIC X(80).
+   05 TEMP-REQ-STATUS         PIC X(10).
 
 WORKING-STORAGE SECTION.
 
@@ -150,6 +168,11 @@ WORKING-STORAGE SECTION.
 01 WS-FOUND-USER      PIC X VALUE 'N'.
 01 WS-FOUND-IDX       PIC 9 VALUE 0.
 01 WS-FULL-NAME       PIC X(81) VALUE SPACES.
+01 WS-OLD-NAME       PIC X(81) VALUE SPACES.
+01 WS-NEW-NAME       PIC X(81) VALUE SPACES.
+01 EOF-CONN        PIC X VALUE 'N'.
+01 CONN-STAT       PIC XX VALUE SPACES.
+01 TEMP-STAT       PIC XX VALUE SPACES.
 
 PROCEDURE DIVISION.
     PERFORM OPEN-FILES
@@ -206,26 +229,49 @@ UNDER-CONSTRUCTION.
     EXIT PARAGRAPH.
 MAIN-MENU.
     PERFORM UNTIL EOF-INPUT = 'Y'
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
         MOVE SPACES TO WS-LINE
         MOVE "1. Log In" TO WS-LINE
         PERFORM WRITE-LN
+        MOVE SPACES TO MAIN-CHOICE
         MOVE "2. Create New Account" TO WS-LINE
         PERFORM WRITE-LN
+        MOVE SPACES TO MAIN-CHOICE
         MOVE "Enter your choice: " TO WS-LINE
         PERFORM WRITE-LN
+        MOVE SPACES TO MAIN-CHOICE
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
         END-IF
         MOVE WS-INPUT-LINE TO MAIN-CHOICE
-        IF MAIN-CHOICE = "1"
+            IF MAIN-CHOICE = "1"
             MOVE "You selected Log In." TO WS-LINE
             PERFORM WRITE-LN
             PERFORM LOGIN-USER
+            MOVE SPACES TO MAIN-CHOICE
         ELSE IF MAIN-CHOICE = "2"
             MOVE "You selected Create New Account." TO WS-LINE
             PERFORM WRITE-LN
             PERFORM CREATE-ACCOUNT
+            MOVE SPACES TO MAIN-CHOICE
+            ELSE IF MAIN-CHOICE = "6"
+                CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE EOF-INPUT
+                IF EOF-INPUT = 'Y'
+                    EXIT PERFORM
+                END-IF
+            ELSE IF MAIN-CHOICE = "7"
+                CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE EOF-INPUT
+                IF EOF-INPUT = 'Y'
+                    EXIT PERFORM
+                END-IF
+            ELSE IF MAIN-CHOICE = "8"
+                CALL "ViewNetwork" USING PRO-FIRST-NAME PRO-LAST-NAME
+                IF EOF-INPUT = 'Y'
+                    EXIT PERFORM
+                END-IF
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
@@ -476,6 +522,8 @@ MAIN-PAGE.
         PERFORM WRITE-LN
         MOVE "     7.View Sent Connection Requests" TO WS-LINE
         PERFORM WRITE-LN
+        MOVE "     8.View My Network" TO WS-LINE
+        PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
@@ -505,11 +553,24 @@ MAIN-PAGE.
             MOVE "You selected View Incoming Connection Requests" TO WS-LINE
             PERFORM WRITE-LN
             MOVE "INCOMING" TO WS-REQUEST-TYPE
-            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE EOF-INPUT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
         ELSE IF MAIN-CHOICE = "7"
             MOVE "You selected View Sent Connection Requests" TO WS-LINE
             MOVE "SENT" TO WS-REQUEST-TYPE
-            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE
+            CALL "ViewRequests" USING PRO-FIRST-NAME PRO-LAST-NAME WS-REQUEST-TYPE EOF-INPUT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+        ELSE IF MAIN-CHOICE = "8"
+            MOVE "You selected View My Network." TO WS-LINE
+            PERFORM WRITE-LN
+            CALL "ViewNetwork" USING PRO-FIRST-NAME PRO-LAST-NAME
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
@@ -1152,6 +1213,12 @@ CREATE-PROFILE.
     *> Write the message to identify that we started making a profile
     MOVE "--- Create/Edit Profile ---" TO WS-LINE
     PERFORM WRITE-LN
+    *> save the old name to check if the user changed it later
+    STRING FUNCTION TRIM(P-FIRST-NAME(IDX)) DELIMITED BY SIZE
+           " " DELIMITED BY SIZE
+           FUNCTION TRIM(P-LAST-NAME(IDX)) DELIMITED BY SIZE
+           INTO WS-OLD-NAME
+     END-STRING
 
     *> Get Required profile fields
     perform FIRST-NAME-TAKING
@@ -1207,8 +1274,47 @@ CREATE-PROFILE.
     MOVE WS-EXPERIENCE TO P-EXPERIENCE(IDX)
     MOVE WS-EDUCATION TO P-EDUCATION(IDX)
 
+    *>Build full name for the new name
+    STRING FUNCTION TRIM(WS-FIRST-NAME) DELIMITED BY SIZE
+           " " DELIMITED BY SIZE
+           FUNCTION TRIM(WS-LAST-NAME) DELIMITED BY SIZE
+           INTO WS-NEW-NAME
+    END-STRING
+
+    IF FUNCTION TRIM(WS-OLD-NAME) NOT = FUNCTION TRIM(WS-NEW-NAME)
+       OPEN INPUT CONNECTIONS-FILE
+       OPEN OUTPUT TEMP-CONNECTIONS-FILE
+
+       MOVE "N" TO EOF-CONN
+       PERFORM UNTIL EOF-CONN = "Y"
+           READ CONNECTIONS-FILE
+               AT END
+                   MOVE 'Y' TO EOF-CONN
+               NOT AT END
+                   IF FUNCTION TRIM(SENDER-NAME) = FUNCTION TRIM(WS-OLD-NAME)
+                       MOVE FUNCTION TRIM(WS-NEW-NAME) TO SENDER-NAME
+                   ELSE
+                       IF FUNCTION TRIM(RECIPIENT-NAME) = FUNCTION TRIM(WS-OLD-NAME)
+                           MOVE FUNCTION TRIM(WS-NEW-NAME) TO RECIPIENT-NAME
+                       END-IF
+                   END-IF
+
+                   MOVE SENDER-NAME TO TEMP-SENDER-NAME
+                   MOVE RECIPIENT-NAME TO TEMP-RECIPIENT-NAME
+                   MOVE REQ-STATUS TO TEMP-REQ-STATUS
+                   WRITE TEMP-REC
+           END-READ
+       END-PERFORM
+       CLOSE CONNECTIONS-FILE
+       CLOSE TEMP-CONNECTIONS-FILE
+
+       CALL "SYSTEM" USING
+           BY CONTENT "mv src/InCollege-Temp-Connections.txt src/InCollege-Connections.txt"
+    END-IF
+
     MOVE "Profile saved successfully!" TO WS-LINE
     PERFORM WRITE-LN.
+    EXIT PARAGRAPH.
 
 *> Main function to view your own profile
 VIEW-PROFILE.
