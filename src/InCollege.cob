@@ -30,7 +30,9 @@ FILE-CONTROL.
 
     SELECT TEMP-CONNECTIONS-FILE ASSIGN TO "src/InCollege-Temp-Connections.txt"
         ORGANIZATION IS LINE SEQUENTIAL.
-
+    SELECT JOBS-FILE ASSIGN TO "src/InCollege-Jobs.txt"
+        ORGANIZATION IS LINE SEQUENTIAL
+        FILE STATUS IS JOBS-STAT.
 DATA DIVISION.
 FILE SECTION.
 FD  INPUT-FILE EXTERNAL.
@@ -74,6 +76,14 @@ FD TEMP-CONNECTIONS-FILE.
    05 TEMP-RECIPIENT-NAME     PIC X(80).
    05 TEMP-REQ-STATUS         PIC X(10).
 
+FD JOBS-FILE.
+01 JOBS-REC.
+   05 JOB-POSTER        PIC X(20).
+   05 JOB-TITLE         PIC X(60).
+   05 JOB-DESCRIPTION   PIC X(200).
+   05 JOB-EMPLOYER      PIC X(60).
+   05 JOB-LOCATION      PIC X(60).
+   05 JOB-SALARY        PIC X(40).
 WORKING-STORAGE SECTION.
 
 *> File status variables
@@ -174,6 +184,7 @@ WORKING-STORAGE SECTION.
 01 CONN-STAT       PIC XX VALUE SPACES.
 01 TEMP-STAT       PIC XX VALUE SPACES.
 
+01 JOBS-STAT       PIC XX VALUE SPACES.
 PROCEDURE DIVISION.
     PERFORM OPEN-FILES
     PERFORM LOAD-ACCOUNTS
@@ -200,10 +211,15 @@ OPEN-FILES.
     IF PRO-STAT = "35"
          CLOSE PROFILES-FILE
     END-IF.
+    OPEN INPUT JOBS-FILE.
+    IF JOBS-STAT = "35"
+        CLOSE JOBS-FILE
+    END-IF.
+
 CLOSE-FILES.
     PERFORM SAVE-ACCOUNTS
     PERFORM SAVE-PROFILES
-    CLOSE INPUT-FILE OUTPUT-FILE.
+    CLOSE INPUT-FILE OUTPUT-FILE JOBS-FILE.
 
 *> Print a line to the output file and the console
 WRITE-LN.
@@ -579,9 +595,47 @@ MAIN-PAGE.
 
 *> Deals with user selecting "Job search/internship"
 SEARCH-JOB.
-    perform UNDER-CONSTRUCTION
-    EXIT PARAGRAPH.
+    PERFORM UNTIL EOF-INPUT = 'Y'
+        MOVE SPACES TO WS-LINE
+        MOVE "--- Job Search/Internship ---" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "1. Post a Job/Internship" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "2. Browse Jobs/Internships" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "3. Return to Main Menu" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "Enter your choice: " TO WS-LINE
+        PERFORM WRITE-LN
 
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+
+        MOVE WS-INPUT-LINE TO MAIN-CHOICE
+
+        IF MAIN-CHOICE = "1"
+            MOVE "You selected Post a Job/Internship." TO WS-LINE
+            PERFORM WRITE-LN
+            CALL "Jobs" USING WS-USERNAME EOF-INPUT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+        ELSE IF MAIN-CHOICE = "2"
+            MOVE "You selected Browse Jobs/Internships." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM UNDER-CONSTRUCTION
+        ELSE IF MAIN-CHOICE = "3"
+            MOVE "Returning to Main Menu." TO WS-LINE
+            PERFORM WRITE-LN
+            EXIT PERFORM
+        ELSE
+            MOVE "Invalid choice." TO WS-LINE
+            PERFORM WRITE-LN
+        END-IF
+    END-PERFORM
+    EXIT PARAGRAPH.
 *> Deals with user selecting "Find someone you know"
 FIND-HUMANS.
     MOVE SPACES TO WS-LINE
