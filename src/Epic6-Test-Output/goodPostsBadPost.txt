@@ -1,0 +1,98 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+testAccount
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, testAccount!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+1
+You selected Job search/internship.
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+1
+You selected Post a Job/Internship.
+--- Post a Job/Internship ---
+Enter Job Title (required, max 50 chars):
+Finance Intern
+Enter Job Description (required, max 250 chars):
+Assist with financial analysis and reporting
+Enter Employer (required, max 25 chars):
+StartupXYZ
+Enter Location (required, max 25 chars):
+New York, NY
+Enter Salary (optional, max 40 chars, blank to skip):
+$20/hour
+Job posted successfully!
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+1
+You selected Post a Job/Internship.
+--- Post a Job/Internship ---
+Enter Job Title (required, max 50 chars):
+Marine Biologist
+Enter Job Description (required, max 250 chars):
+Study marine ecosystems and wildlife
+Enter Employer (required, max 25 chars):
+CloudTech Solutions
+Enter Location (required, max 25 chars):
+Austin, TX
+Enter Salary (optional, max 40 chars, blank to skip):
+$85,000/year
+Job posted successfully!
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+1
+You selected Post a Job/Internship.
+--- Post a Job/Internship ---
+Enter Job Title (required, max 50 chars):
+ThisisaverylongjobtitleThisisaverylongjobtitleThisisaverylongjobtitleThisisaverylongjobtitle
+Job Title cannot be longer than 50 characters.
+Enter Job Title (required, max 50 chars):
+Teacher
+Enter Job Description (required, max 250 chars):
+This description is way more than two hundred and fifty characters. This description is way more than two hundred and fifty characters. This description is way more than two hundred and fifty characters. This description is way more than two hundred and fi
+Description cannot be longer than 250 characters.
+Enter Job Description (required, max 250 chars):
+Educate students on various subjects.
+Enter Employer (required, max 25 chars):
+This employer name is definitely way more than twenty five characters long.
+Employer cannot be longer than 25 characters.
+Enter Employer (required, max 25 chars):
+Educate Inc
+Enter Location (required, max 25 chars):
+This location name is definitely way more than twenty five characters long.
+Location cannot be longer than 25 characters.
+Enter Location (required, max 25 chars):
+Miami, FL
+Enter Salary (optional, max 40 chars, blank to skip):
+$50000/year
+Job posted successfully!
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+Thank you for using InCollege. Goodbye!

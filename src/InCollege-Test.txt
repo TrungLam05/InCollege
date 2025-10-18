@@ -3,12 +3,8 @@ testAccount
 Five!0000
 1
 1
-
-Project Manager
-
-Lead development teams
-
-Acme Corp
-
-Chicago, IL
-
+Bank Teller
+Help with daily banking operations
+Community Bank
+New York, NY
+$20/hour

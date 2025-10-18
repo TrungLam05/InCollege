@@ -33,28 +33,5 @@ Enter Job Title (required, max 50 chars):
 
 Job Title is required. Please enter it.
 Enter Job Title (required, max 50 chars):
-Project Manager
-Enter Job Description (required, max 250 chars):
-
-Description is required. Please enter it.
-Enter Job Description (required, max 250 chars):
-Lead development teams
-Enter Employer (required, max 25 chars):
-
-Employer is required. Please enter it.
-Enter Employer (required, max 25 chars):
-Acme Corp
-Enter Location (required, max 25 chars):
-
-Location is required. Please enter it.
-Enter Location (required, max 25 chars):
-Chicago, IL
-Enter Salary (optional, max 40 chars, blank to skip):
-
-Job posted successfully!
---- Job Search/Internship ---
-1. Post a Job/Internship
-2. Browse Jobs/Internships
-3. Return to Main Menu
-Enter your choice:
+Job posting cancelled - Job Title not provided.
 Thank you for using InCollege. Goodbye!
