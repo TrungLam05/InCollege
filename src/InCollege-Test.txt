@@ -3,8 +3,9 @@ testAccount
 Five!0000
 1
 1
-Bank Teller
-Help with daily banking operations
-Community Bank
-New York, NY
-$20/hour
+Sample Job
+Sample job Description
+Sample job Company
+Sample job Location
+Sample job Salary
+2

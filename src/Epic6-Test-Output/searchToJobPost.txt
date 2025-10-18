@@ -1,0 +1,64 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+testAccount
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, testAccount!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+2
+You selected Find someone you know.
+--- Find Someone You Know ---
+Enter the full name of the person you are looking for:
+Byrum Brown
+No one by that name could be found.
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+1
+You selected Job search/internship.
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+1
+You selected Post a Job/Internship.
+--- Post a Job/Internship ---
+Enter Job Title (required, max 50 chars):
+Software Intern
+Enter Job Description (required, max 250 chars):
+Develop and maintain software for the Company
+Enter Employer (required, max 25 chars):
+Software Company
+Enter Location (required, max 25 chars):
+Denver, CO
+Enter Salary (optional, max 40 chars, blank to skip):
+$1,000,000/yr
+Job posted successfully!
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+Thank you for using InCollege. Goodbye!

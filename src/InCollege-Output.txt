@@ -30,8 +30,27 @@ Enter your choice:
 You selected Post a Job/Internship.
 --- Post a Job/Internship ---
 Enter Job Title (required, max 50 chars):
-
-Job Title is required. Please enter it.
-Enter Job Title (required, max 50 chars):
-Job posting cancelled - Job Title not provided.
+Sample Job
+Enter Job Description (required, max 250 chars):
+Sample job Description
+Enter Employer (required, max 25 chars):
+Sample job Company
+Enter Location (required, max 25 chars):
+Sample job Location
+Enter Salary (optional, max 40 chars, blank to skip):
+Sample job Salary
+Job posted successfully!
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+2
+You selected Browse Jobs/Internships.
+under construction
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
 Thank you for using InCollege. Goodbye!

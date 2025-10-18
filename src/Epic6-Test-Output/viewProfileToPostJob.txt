@@ -1,0 +1,93 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+testAccount
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, testAccount!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+5
+You selected View My Profile.
+--- Your Profile ---
+Name: Maya Smith
+University: UCLA
+Graduation Year: 2028
+Major: Chem
+About Me: new bio
+Experience #1
+  Job Title: Intern
+  Company: Google
+  Dates: 05/25-09/25
+  Description: Lalalalalalalalala
+Experience #2
+  Job Title: Intern 2
+  Company: META
+  Dates: 05/25-09/26
+  Description: ahahahahahahahahhaah
+Experience #3
+  Job Title: Intern 3
+  Company: Amazon
+  Dates: 05/25-09/27
+  Description: stuff and things
+Degree #1
+  Degree: Computer Science
+  University: USF
+  Years: 2025-2029
+Degree #2
+  Degree: Business
+  University: UCF
+  Years: 2024-2028
+Degree #3
+  Degree: Marketing
+  University: FIU
+  Years: 2023-2027
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+1
+You selected Job search/internship.
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+1
+You selected Post a Job/Internship.
+--- Post a Job/Internship ---
+Enter Job Title (required, max 50 chars):
+Cybersecurity Intern
+Enter Job Description (required, max 250 chars):
+Entry level security intern. Maintain a strong defense.
+Enter Employer (required, max 25 chars):
+Premier Defense
+Enter Location (required, max 25 chars):
+Tampa, FL
+Enter Salary (optional, max 40 chars, blank to skip):
+$27/hr
+Job posted successfully!
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+Thank you for using InCollege. Goodbye!

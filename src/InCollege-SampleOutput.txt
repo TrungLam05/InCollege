@@ -19,59 +19,38 @@ Select one of these options
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
      8.View My Network
-6
-You selected View Incoming Connection Requests
---- Incoming Connection Requests ---
-Request from: Mayla Smith
-1. Accept
-2. Reject
-Enter your choice for Mayla Smith:
 1
-Connection request from Mayla Smith accepted!
-Request from: Tona Preacher
-1. Accept
-2. Reject
-Enter your choice for Tona Preacher:
+You selected Job search/internship.
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
 1
-Connection request from Tona Preacher accepted!
-You are on the main page
-Select one of these options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-     6.View Incoming Connection Requests
-     7.View Sent Connection Requests
-     8.View My Network
-7
---- Sent Connection Requests ---
-You sent a connection request to John Doe
-You sent a connection request to Laya Preacher
-You are on the main page
-Select one of these options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-     6.View Incoming Connection Requests
-     7.View Sent Connection Requests
-     8.View My Network
-8
-You selected View My Network.
---- Your Network ---
-Connected with: Mayla Smith
-Connected with: Tona Preacher
---------------------
-You are on the main page
-Select one of these options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-     6.View Incoming Connection Requests
-     7.View Sent Connection Requests
-     8.View My Network
+You selected Post a Job/Internship.
+--- Post a Job/Internship ---
+Enter Job Title (required, max 50 chars):
+Sample Job
+Enter Job Description (required, max 250 chars):
+Sample job Description
+Enter Employer (required, max 25 chars):
+Sample job Company
+Enter Location (required, max 25 chars):
+Sample job Location
+Enter Salary (optional, max 40 chars, blank to skip):
+Sample job Salary
+Job posted successfully!
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+2
+You selected Browse Jobs/Internships.
+under construction
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
 Thank you for using InCollege. Goodbye!
