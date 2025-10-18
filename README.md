@@ -25,16 +25,18 @@ make run
 cobc -c -free -o bin/SendRequest.o src/SendRequest.cob
 cobc -c -free -o bin/ViewRequests.o src/ViewRequests.cob
 cobc -c -free -o bin/ViewNetwork.o src/ViewNetwork.cob
-cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewRequests.o bin/ViewNetwork.o
+cobc -c -free -o bin/Jobs.o src/Jobs.cob
+cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewRequests.o bin/ViewNetwork.o bin/Jobs.o
 ./bin/InCollege
 ```
-6. The compiled program will be placed in `bin/` and run in the VS Code terminal. Outputs generated can be found in `src/InCollege-Output.txt`. Accounts are stored in `src/InCollege-Accounts.txt` and profile are stored in `src/InCollege-Profiles.txt`. If you are trying to imitate a program that did not have any accounts yet, please delete the contents inside of the `src/InCollege-Accounts.txt` and `src/InCollege-Profiles.txt`. Pending and accepted connection requests are stored in `src/InCollege-Connections.txt`.
+6. The compiled program will be placed in `bin/` and run in the VS Code terminal. Outputs generated can be found in `src/InCollege-Output.txt`. Accounts are stored in `src/InCollege-Accounts.txt` and profile are stored in `src/InCollege-Profiles.txt`. If you are trying to imitate a program that did not have any accounts yet, please delete the contents inside of the `src/InCollege-Accounts.txt` and `src/InCollege-Profiles.txt`. Pending and accepted connection requests are stored in `src/InCollege-Connections.txt`. Create jobs are stored in `src/InCollege-Jobs.txt` and are associated with users that added them.
 
 ## After Running ##
 1. Output file can be found in 'src/InCollege-Output.txt'
 2. If account is created, new account can be seen in 'src/InCollege-Accounts.txt'
 3. If profile is created, it is in 'src/InCollege-Profiles.txt'
 4. If connection requests are sent/accepted, they can be seen in 'src/InCollege-Connections.txt'
+5. If a job is created, it can be seen in 'src/InCollege-Jobs.txt'
 
 ## Troubleshooting
 - If VS Code doesn’t prompt to reopen in a container, run **Dev Containers: Reopen in Container** manually.
@@ -53,19 +55,23 @@ src/Expected Outputs   # We manually put there correct outputs of the tests
 src/Test Cases         # Stores test cases
 ```
 
-## Sprint 5 New Functionality
+## Sprint 6 New Functionality
 
-1. View pending connection requests
-Users can now view their incoming connection requests through the "View Incoming Connection Requests" option. If there are any pending connection requests, the user will see a list of names of users who have sent them connection requests and will be given an option to accept or decline request. If there are no pending requests, an appropriate message will be displayed.
+1. Job Posting Option:
+The "Job search/internship" option, which was previously an "under
+construction" message, will now become functional. When a user selects this option, they should be presented with a choice to either
+"Post a Job/Internship" or "Browse Jobs/Internships" (the latter will remain
+"under construction" for this week).
+2. Capturing Job Details:
+If the user chooses to "Post a Job/Internship," the system should prompt them to enter the following details for the listing:
+- Job Title: (Required, e.g., "Software Intern," "Data Analyst")
+- Description: (Required, a brief text description of the role)
+- Employer: (Required, the name of the company or organization)
+- Location: (Required, e.g., "Remote," "New York, NY")
+- Salary (Optional): (e.g., "$50,000/year," "$25/hour")
 
-2. Accept or reject individual pending requests
-Youser will be able to accept or decline each pending request. When accepted people will be displayed in connections
 
-3. View a list of their established connections.
-Users can now view their established connections through the "View My Network" option.
-
-
-## Preparing your input for Sprint 5
+## Preparing your input for Sprint 6
 
 The precise input format is in `src/InCollege-Input.txt` file, copy paste it into `src/InCollege-Test.txt` and after running output will appear in `src/InCollege-Output.txt`.
 
@@ -74,6 +80,8 @@ This is the InCollege-SampleOutput.txt file content below.
 As you can see numbers are used to nagivate the initial menu items and after login menu items. Once a user has logged in they can choose the second option to search for other users by their full name. The fifth option is to view their own profile. Once a user has entered the first and last name of the user they are searching for, if a user with that exact name exists, their full profile will be displayed.
 
 To view profile, press 5. To find someone you know, press 2. To view sent connection requests, press 7. To view incoming connection requests, press 6. Then to accept given request press 1, to decline 2. To view your Network press 8
+
+To create or view Jobs, press 1. After that to post a Job, press 1. You will be promted all of the job fields 1 by 1. If you exceed the character limit, or input nothing, you will be prompted to fill out the prompt again. To view jobs, press 2. To return to Main Menu, press 3.
 
 
 ```
@@ -98,61 +106,40 @@ Select one of these options
      6.View Incoming Connection Requests
      7.View Sent Connection Requests
      8.View My Network
-6
-You selected View Incoming Connection Requests
---- Incoming Connection Requests ---
-Request from: Mayla Smith
-1. Accept
-2. Reject
-Enter your choice for Mayla Smith:
 1
-Connection request from Mayla Smith accepted!
-Request from: Tona Preacher
-1. Accept
-2. Reject
-Enter your choice for Tona Preacher:
+You selected Job search/internship.
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
 1
-Connection request from Tona Preacher accepted!
-You are on the main page
-Select one of these options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-     6.View Incoming Connection Requests
-     7.View Sent Connection Requests
-     8.View My Network
-7
---- Sent Connection Requests ---
-You sent a connection request to John Doe
-You sent a connection request to Laya Preacher
-You are on the main page
-Select one of these options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-     6.View Incoming Connection Requests
-     7.View Sent Connection Requests
-     8.View My Network
-8
-You selected View My Network.
---- Your Network ---
-Connected with: Mayla Smith
-Connected with: Tona Preacher
---------------------
-You are on the main page
-Select one of these options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-     6.View Incoming Connection Requests
-     7.View Sent Connection Requests
-     8.View My Network
+You selected Post a Job/Internship.
+--- Post a Job/Internship ---
+Enter Job Title (required, max 50 chars):
+Sample Job
+Enter Job Description (required, max 250 chars):
+Sample job Description
+Enter Employer (required, max 25 chars):
+Sample job Company
+Enter Location (required, max 25 chars):
+Sample job Location
+Enter Salary (optional, max 40 chars, blank to skip):
+Sample job Salary
+Job posted successfully!
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+2
+You selected Browse Jobs/Internships.
+under construction
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
 Thank you for using InCollege. Goodbye!
 ```
 
