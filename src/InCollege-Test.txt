@@ -9,3 +9,7 @@ Sample job Company
 Sample job Location
 Sample job Salary
 2
+0
+2
+1
+50

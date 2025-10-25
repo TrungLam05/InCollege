@@ -16,12 +16,14 @@ SENDREQ_SRC = $(SRC_DIR)/SendRequest.cob
 VIEWREQ_SRC = $(SRC_DIR)/ViewRequests.cob
 VIEWNET_SRC = $(SRC_DIR)/ViewNetwork.cob
 JOBS_SRC = $(SRC_DIR)/Jobs.cob
+BROWSEJOBS_SRC = $(SRC_DIR)/BrowseJobs.cob
 
 # Object files
 SENDREQ_OBJ = $(BIN_DIR)/SendRequest.o
 VIEWREQ_OBJ = $(BIN_DIR)/ViewRequests.o
 VIEWNET_OBJ = $(BIN_DIR)/ViewNetwork.o
 JOBS_OBJ = $(BIN_DIR)/Jobs.o
+BROWSEJOBS_OBJ = $(BIN_DIR)/BrowseJobs.o
 
 # Executable
 TARGET = $(BIN_DIR)/InCollege
@@ -49,9 +51,13 @@ $(VIEWNET_OBJ): $(VIEWNET_SRC) | $(BIN_DIR)
 $(JOBS_OBJ): $(JOBS_SRC) | $(BIN_DIR)
 	$(COBC) -c $(CFLAGS) -o $(JOBS_OBJ) $(JOBS_SRC)
 
+# Compile BrowseJobs module
+$(BROWSEJOBS_OBJ): $(BROWSEJOBS_SRC) | $(BIN_DIR)
+	$(COBC) -c $(CFLAGS) -o $(BROWSEJOBS_OBJ) $(BROWSEJOBS_SRC)
+
 # Link everything to create executable
-$(TARGET): $(MAIN_SRC) $(SENDREQ_OBJ) $(VIEWREQ_OBJ) $(VIEWNET_OBJ) $(JOBS_OBJ)
-	$(COBC) -x $(CFLAGS) -o $(TARGET) $(MAIN_SRC) $(SENDREQ_OBJ) $(VIEWREQ_OBJ) $(VIEWNET_OBJ) $(JOBS_OBJ)
+$(TARGET): $(MAIN_SRC) $(SENDREQ_OBJ) $(VIEWREQ_OBJ) $(VIEWNET_OBJ) $(JOBS_OBJ) $(BROWSEJOBS_OBJ)
+	$(COBC) -x $(CFLAGS) -o $(TARGET) $(MAIN_SRC) $(SENDREQ_OBJ) $(VIEWREQ_OBJ) $(VIEWNET_OBJ) $(JOBS_OBJ) $(BROWSEJOBS_OBJ)
 
 # Clean build artifacts
 clean:

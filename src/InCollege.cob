@@ -625,7 +625,10 @@ SEARCH-JOB.
         ELSE IF MAIN-CHOICE = "2"
             MOVE "You selected Browse Jobs/Internships." TO WS-LINE
             PERFORM WRITE-LN
-            PERFORM UNDER-CONSTRUCTION
+            CALL "BrowseJobs" USING EOF-INPUT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
         ELSE IF MAIN-CHOICE = "3"
             MOVE "Returning to Main Menu." TO WS-LINE
             PERFORM WRITE-LN
