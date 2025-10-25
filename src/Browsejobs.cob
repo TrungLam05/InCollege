@@ -27,10 +27,10 @@ FD OUTPUT-FILE EXTERNAL.
 FD JOBS-FILE.
 01 JOBS-REC.
    05 JOB-POSTER        PIC X(20).
-   05 JOB-TITLE         PIC X(60).
-   05 JOB-DESCRIPTION   PIC X(200).
-   05 JOB-EMPLOYER      PIC X(60).
-   05 JOB-LOCATION      PIC X(60).
+   05 JOB-TITLE         PIC X(50).
+   05 JOB-DESCRIPTION   PIC X(250).
+   05 JOB-EMPLOYER      PIC X(25).
+   05 JOB-LOCATION      PIC X(25).
    05 JOB-SALARY        PIC X(40).
 
 WORKING-STORAGE SECTION.
@@ -48,13 +48,14 @@ WORKING-STORAGE SECTION.
 01 JOB-TABLE.
    05 JOB-ENTRY OCCURS 99 TIMES.
       10 J-POSTER       PIC X(20).
-      10 J-TITLE        PIC X(60).
-      10 J-DESCRIPTION  PIC X(200).
-      10 J-EMPLOYER     PIC X(60).
-      10 J-LOCATION     PIC X(60).
+      10 J-TITLE        PIC X(50).
+      10 J-DESCRIPTION  PIC X(250).
+      10 J-EMPLOYER     PIC X(25).
+      10 J-LOCATION     PIC X(25).
       10 J-SALARY       PIC X(40).
 
 01 WS-CHOICE           PIC 99 VALUE 0.
+01 WS-DETAIL-CHOICE    PIC X(10) VALUE SPACES.
 01 IDX                 PIC 99 VALUE 0.
 01 I                   PIC 99 VALUE 0.
 01 I-DISPLAY           PIC Z9.
@@ -213,6 +214,34 @@ DISPLAY-JOB-DETAILS.
     MOVE SPACES TO WS-LINE
     MOVE "-----------------------------" TO WS-LINE
     PERFORM WRITE-LN
+
+    *> Show options after viewing job details
+    PERFORM UNTIL EOF-INPUT = 'Y'
+        MOVE "1. Apply for this job" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "2. Back to job listings" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "Enter your choice: " TO WS-LINE
+        PERFORM WRITE-LN
+
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+
+        MOVE WS-INPUT-LINE TO WS-DETAIL-CHOICE
+
+        IF WS-DETAIL-CHOICE = "1"
+            MOVE "Apply feature is under construction." TO WS-LINE
+            PERFORM WRITE-LN
+            EXIT PERFORM
+        ELSE IF WS-DETAIL-CHOICE = "2"
+            EXIT PERFORM
+        ELSE
+            MOVE "Invalid choice. Please try again." TO WS-LINE
+            PERFORM WRITE-LN
+        END-IF
+    END-PERFORM
 
     EXIT PARAGRAPH.
 

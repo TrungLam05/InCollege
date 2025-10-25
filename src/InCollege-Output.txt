@@ -26,64 +26,46 @@ You selected Job search/internship.
 2. Browse Jobs/Internships
 3. Return to Main Menu
 Enter your choice:
-1
-You selected Post a Job/Internship.
---- Post a Job/Internship ---
-Enter Job Title (required, max 50 chars):
-Sample Job
-Enter Job Description (required, max 250 chars):
-Sample job Description
-Enter Employer (required, max 25 chars):
-Sample job Company
-Enter Location (required, max 25 chars):
-Sample job Location
-Enter Salary (optional, max 40 chars, blank to skip):
-Sample job Salary
-Job posted successfully!
---- Job Search/Internship ---
-1. Post a Job/Internship
-2. Browse Jobs/Internships
-3. Return to Main Menu
-Enter your choice:
 2
 You selected Browse Jobs/Internships.
 --- Available Job Listings ---
-1. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-2. Data Analyst                                      Analyze cu at DataCorp (Remote)
-3. Marketing Intern                                  Help with at StartupXYZ (New York, NY             $20/hour)
-4. DevOps Engineer                                   Manage CI/ at CloudTech Solutions (Austin, TX               $85,000/year)
-5. Software Developer                                Build awes at TechCo (Seattle, WA              $75000/year)
-6. Project Manager                                   Lead devel at Acme Corp (Chicago, IL)
-7. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-8. Project Manager                                   Lead devel at Acme Corp (Chicago, IL)
-9. Marketing Intern                                  Help with at StartupXYZ (New York, NY             $20/hour)
-10. DevOps Engineer                                   Manage CI/ at CloudTech Solutions (Austin, TX               $85,000/year)
-11. Data Analyst                                      Analyze cu at DataCorp (Remote)
-12. Data Analyst                                      Analyze cu at DataCorp (Remote                   $5555.00/hour)
-13. Data Analyst                                      Analyze cu at DataCorp (Remote                   $5555.00/hour)
-14. Finance Intern                                    Assist wit at StartupXYZ (New York, NY             $20/hour)
-15. Marine Biologist                                  Study mari at CloudTech Solutions (Austin, TX               $85,000/year)
-16. Teacher                                           Educate st at Educate Inc (Miami, FL                $50000/year)
-17. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-18. Finance Intern                                    Assist wit at StartupXYZ (New York, NY             $20/hour)
-19. Marine Biologist                                  Study mari at CloudTech Solutions (Austin, TX               $85,000/year)
-20. Teacher                                           Educate st at Educate Inc (Miami, FL                $50000/year)
-21. Data Analyst                                      Analyze cu at DataCorp (Remote)
-22. Cybersecurity Intern                              Entry leve at Premier Defense (Tampa, FL                $27/hr)
-23. Software Intern                                   Develop an at Software Company (Denver, CO               $1,000,000/yr)
-24. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample jobe Salary)
-25. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample jobe Salary)
-26. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-27. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-28. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-29. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-30. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-31. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-32. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-33. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-34. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-35. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-36. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
+1. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+2. Data Analyst at DataCorp (Remote)
+3. Marketing Intern at StartupXYZ (New York, NY)
+4. DevOps Engineer at CloudTech Solutions (Austin, TX)
+5. Software Developer at TechCo (Seattle, WA)
+6. Project Manager at Acme Corp (Chicago, IL)
+7. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+8. Project Manager at Acme Corp (Chicago, IL)
+9. Marketing Intern at StartupXYZ (New York, NY)
+10. DevOps Engineer at CloudTech Solutions (Austin, TX)
+11. Data Analyst at DataCorp (Remote)
+12. Data Analyst at DataCorp (Remote)
+13. Data Analyst at DataCorp (Remote)
+14. Finance Intern at StartupXYZ (New York, NY)
+15. Marine Biologist at CloudTech Solutions (Austin, TX)
+16. Teacher at Educate Inc (Miami, FL)
+17. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+18. Finance Intern at StartupXYZ (New York, NY)
+19. Marine Biologist at CloudTech Solutions (Austin, TX)
+20. Teacher at Educate Inc (Miami, FL)
+21. Data Analyst at DataCorp (Remote)
+22. Cybersecurity Intern at Premier Defense (Tampa, FL)
+23. Software Intern at Software Company (Denver, CO)
+24. Sample Job at Sample job Company (Sample job Location)
+25. Sample Job at Sample job Company (Sample job Location)
+26. Sample Job at Sample job Company (Sample job Location)
+27. Sample Job at Sample job Company (Sample job Location)
+28. Sample Job at Sample job Company (Sample job Location)
+29. Sample Job at Sample job Company (Sample job Location)
+30. Sample Job at Sample job Company (Sample job Location)
+31. Sample Job at Sample job Company (Sample job Location)
+32. Sample Job at Sample job Company (Sample job Location)
+33. Sample Job at Sample job Company (Sample job Location)
+34. Sample Job at Sample job Company (Sample job Location)
+35. Sample Job at Sample job Company (Sample job Location)
+36. Sample Job at Sample job Company (Sample job Location)
+37. Sample Job at Sample job Company (Sample job Location)
 -----------------------------
 Enter job number to view details, or 0 to go back:
 0
@@ -95,129 +77,59 @@ Enter your choice:
 2
 You selected Browse Jobs/Internships.
 --- Available Job Listings ---
-1. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-2. Data Analyst                                      Analyze cu at DataCorp (Remote)
-3. Marketing Intern                                  Help with at StartupXYZ (New York, NY             $20/hour)
-4. DevOps Engineer                                   Manage CI/ at CloudTech Solutions (Austin, TX               $85,000/year)
-5. Software Developer                                Build awes at TechCo (Seattle, WA              $75000/year)
-6. Project Manager                                   Lead devel at Acme Corp (Chicago, IL)
-7. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-8. Project Manager                                   Lead devel at Acme Corp (Chicago, IL)
-9. Marketing Intern                                  Help with at StartupXYZ (New York, NY             $20/hour)
-10. DevOps Engineer                                   Manage CI/ at CloudTech Solutions (Austin, TX               $85,000/year)
-11. Data Analyst                                      Analyze cu at DataCorp (Remote)
-12. Data Analyst                                      Analyze cu at DataCorp (Remote                   $5555.00/hour)
-13. Data Analyst                                      Analyze cu at DataCorp (Remote                   $5555.00/hour)
-14. Finance Intern                                    Assist wit at StartupXYZ (New York, NY             $20/hour)
-15. Marine Biologist                                  Study mari at CloudTech Solutions (Austin, TX               $85,000/year)
-16. Teacher                                           Educate st at Educate Inc (Miami, FL                $50000/year)
-17. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-18. Finance Intern                                    Assist wit at StartupXYZ (New York, NY             $20/hour)
-19. Marine Biologist                                  Study mari at CloudTech Solutions (Austin, TX               $85,000/year)
-20. Teacher                                           Educate st at Educate Inc (Miami, FL                $50000/year)
-21. Data Analyst                                      Analyze cu at DataCorp (Remote)
-22. Cybersecurity Intern                              Entry leve at Premier Defense (Tampa, FL                $27/hr)
-23. Software Intern                                   Develop an at Software Company (Denver, CO               $1,000,000/yr)
-24. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample jobe Salary)
-25. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample jobe Salary)
-26. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-27. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-28. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-29. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-30. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-31. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-32. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-33. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-34. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-35. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-36. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
+1. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+2. Data Analyst at DataCorp (Remote)
+3. Marketing Intern at StartupXYZ (New York, NY)
+4. DevOps Engineer at CloudTech Solutions (Austin, TX)
+5. Software Developer at TechCo (Seattle, WA)
+6. Project Manager at Acme Corp (Chicago, IL)
+7. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+8. Project Manager at Acme Corp (Chicago, IL)
+9. Marketing Intern at StartupXYZ (New York, NY)
+10. DevOps Engineer at CloudTech Solutions (Austin, TX)
+11. Data Analyst at DataCorp (Remote)
+12. Data Analyst at DataCorp (Remote)
+13. Data Analyst at DataCorp (Remote)
+14. Finance Intern at StartupXYZ (New York, NY)
+15. Marine Biologist at CloudTech Solutions (Austin, TX)
+16. Teacher at Educate Inc (Miami, FL)
+17. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+18. Finance Intern at StartupXYZ (New York, NY)
+19. Marine Biologist at CloudTech Solutions (Austin, TX)
+20. Teacher at Educate Inc (Miami, FL)
+21. Data Analyst at DataCorp (Remote)
+22. Cybersecurity Intern at Premier Defense (Tampa, FL)
+23. Software Intern at Software Company (Denver, CO)
+24. Sample Job at Sample job Company (Sample job Location)
+25. Sample Job at Sample job Company (Sample job Location)
+26. Sample Job at Sample job Company (Sample job Location)
+27. Sample Job at Sample job Company (Sample job Location)
+28. Sample Job at Sample job Company (Sample job Location)
+29. Sample Job at Sample job Company (Sample job Location)
+30. Sample Job at Sample job Company (Sample job Location)
+31. Sample Job at Sample job Company (Sample job Location)
+32. Sample Job at Sample job Company (Sample job Location)
+33. Sample Job at Sample job Company (Sample job Location)
+34. Sample Job at Sample job Company (Sample job Location)
+35. Sample Job at Sample job Company (Sample job Location)
+36. Sample Job at Sample job Company (Sample job Location)
+37. Sample Job at Sample job Company (Sample job Location)
 -----------------------------
 Enter job number to view details, or 0 to go back:
 1
 --- Job Details ---
-Title: Software Engineering Intern                       Develop an
-Description: d test software applications for our mobile platform
+Title: Software Engineering Intern
+Description: Develop and test software applications for our mobile platform
 Employer: Tech Innovations Inc
-Location: San Francisco, CA        $25/hour
+Location: San Francisco, CA
+Salary: $25/hour
 -----------------------------
---- Available Job Listings ---
-1. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-2. Data Analyst                                      Analyze cu at DataCorp (Remote)
-3. Marketing Intern                                  Help with at StartupXYZ (New York, NY             $20/hour)
-4. DevOps Engineer                                   Manage CI/ at CloudTech Solutions (Austin, TX               $85,000/year)
-5. Software Developer                                Build awes at TechCo (Seattle, WA              $75000/year)
-6. Project Manager                                   Lead devel at Acme Corp (Chicago, IL)
-7. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-8. Project Manager                                   Lead devel at Acme Corp (Chicago, IL)
-9. Marketing Intern                                  Help with at StartupXYZ (New York, NY             $20/hour)
-10. DevOps Engineer                                   Manage CI/ at CloudTech Solutions (Austin, TX               $85,000/year)
-11. Data Analyst                                      Analyze cu at DataCorp (Remote)
-12. Data Analyst                                      Analyze cu at DataCorp (Remote                   $5555.00/hour)
-13. Data Analyst                                      Analyze cu at DataCorp (Remote                   $5555.00/hour)
-14. Finance Intern                                    Assist wit at StartupXYZ (New York, NY             $20/hour)
-15. Marine Biologist                                  Study mari at CloudTech Solutions (Austin, TX               $85,000/year)
-16. Teacher                                           Educate st at Educate Inc (Miami, FL                $50000/year)
-17. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-18. Finance Intern                                    Assist wit at StartupXYZ (New York, NY             $20/hour)
-19. Marine Biologist                                  Study mari at CloudTech Solutions (Austin, TX               $85,000/year)
-20. Teacher                                           Educate st at Educate Inc (Miami, FL                $50000/year)
-21. Data Analyst                                      Analyze cu at DataCorp (Remote)
-22. Cybersecurity Intern                              Entry leve at Premier Defense (Tampa, FL                $27/hr)
-23. Software Intern                                   Develop an at Software Company (Denver, CO               $1,000,000/yr)
-24. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample jobe Salary)
-25. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample jobe Salary)
-26. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-27. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-28. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-29. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-30. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-31. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-32. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-33. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-34. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-35. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-36. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
------------------------------
-Enter job number to view details, or 0 to go back:
+1. Apply for this job
+2. Back to job listings
+Enter your choice:
 50
 Invalid choice. Please try again.
---- Available Job Listings ---
-1. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-2. Data Analyst                                      Analyze cu at DataCorp (Remote)
-3. Marketing Intern                                  Help with at StartupXYZ (New York, NY             $20/hour)
-4. DevOps Engineer                                   Manage CI/ at CloudTech Solutions (Austin, TX               $85,000/year)
-5. Software Developer                                Build awes at TechCo (Seattle, WA              $75000/year)
-6. Project Manager                                   Lead devel at Acme Corp (Chicago, IL)
-7. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-8. Project Manager                                   Lead devel at Acme Corp (Chicago, IL)
-9. Marketing Intern                                  Help with at StartupXYZ (New York, NY             $20/hour)
-10. DevOps Engineer                                   Manage CI/ at CloudTech Solutions (Austin, TX               $85,000/year)
-11. Data Analyst                                      Analyze cu at DataCorp (Remote)
-12. Data Analyst                                      Analyze cu at DataCorp (Remote                   $5555.00/hour)
-13. Data Analyst                                      Analyze cu at DataCorp (Remote                   $5555.00/hour)
-14. Finance Intern                                    Assist wit at StartupXYZ (New York, NY             $20/hour)
-15. Marine Biologist                                  Study mari at CloudTech Solutions (Austin, TX               $85,000/year)
-16. Teacher                                           Educate st at Educate Inc (Miami, FL                $50000/year)
-17. Software Engineering Intern                       Develop an at Tech Innovations Inc (San Francisco, CA        $25/hour)
-18. Finance Intern                                    Assist wit at StartupXYZ (New York, NY             $20/hour)
-19. Marine Biologist                                  Study mari at CloudTech Solutions (Austin, TX               $85,000/year)
-20. Teacher                                           Educate st at Educate Inc (Miami, FL                $50000/year)
-21. Data Analyst                                      Analyze cu at DataCorp (Remote)
-22. Cybersecurity Intern                              Entry leve at Premier Defense (Tampa, FL                $27/hr)
-23. Software Intern                                   Develop an at Software Company (Denver, CO               $1,000,000/yr)
-24. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample jobe Salary)
-25. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample jobe Salary)
-26. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-27. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-28. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-29. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-30. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-31. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-32. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-33. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-34. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-35. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
-36. Sample Job                                        Sample job at Sample job Company (Sample job Location      Sample job Salary)
------------------------------
-Enter job number to view details, or 0 to go back:
+1. Apply for this job
+2. Back to job listings
+Enter your choice:
 Thank you for using InCollege. Goodbye!

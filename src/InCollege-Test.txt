@@ -2,12 +2,6 @@
 testAccount
 Five!0000
 1
-1
-Sample Job
-Sample job Description
-Sample job Company
-Sample job Location
-Sample job Salary
 2
 0
 2
