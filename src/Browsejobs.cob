@@ -56,15 +56,18 @@ WORKING-STORAGE SECTION.
 
 01 WS-CHOICE           PIC 99 VALUE 0.
 01 WS-DETAIL-CHOICE    PIC X(10) VALUE SPACES.
+01 WS-USERNAME         PIC X(20) VALUE SPACES.
 01 IDX                 PIC 99 VALUE 0.
 01 I                   PIC 99 VALUE 0.
 01 I-DISPLAY           PIC Z9.
 
 LINKAGE SECTION.
+01 L-USERNAME          PIC X(20).
 01 L-EOF-INPUT         PIC X.
 
-PROCEDURE DIVISION USING L-EOF-INPUT.
+PROCEDURE DIVISION USING L-USERNAME L-EOF-INPUT.
 MAIN-SECTION.
+    MOVE L-USERNAME TO WS-USERNAME
     MOVE L-EOF-INPUT TO EOF-INPUT
 
     *> Open jobs file and load all jobs
@@ -232,8 +235,14 @@ DISPLAY-JOB-DETAILS.
         MOVE WS-INPUT-LINE TO WS-DETAIL-CHOICE
 
         IF WS-DETAIL-CHOICE = "1"
-            MOVE "Apply feature is under construction." TO WS-LINE
-            PERFORM WRITE-LN
+            CALL "ApplyJob" USING WS-USERNAME WS-CHOICE
+                                  J-TITLE(WS-CHOICE)
+                                  J-EMPLOYER(WS-CHOICE)
+                                  J-LOCATION(WS-CHOICE)
+                                  EOF-INPUT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
             EXIT PERFORM
         ELSE IF WS-DETAIL-CHOICE = "2"
             EXIT PERFORM

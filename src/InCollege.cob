@@ -603,7 +603,9 @@ SEARCH-JOB.
         PERFORM WRITE-LN
         MOVE "2. Browse Jobs/Internships" TO WS-LINE
         PERFORM WRITE-LN
-        MOVE "3. Return to Main Menu" TO WS-LINE
+        MOVE "3. View My Applications" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "4. Return to Main Menu" TO WS-LINE
         PERFORM WRITE-LN
         MOVE "Enter your choice: " TO WS-LINE
         PERFORM WRITE-LN
@@ -625,11 +627,19 @@ SEARCH-JOB.
         ELSE IF MAIN-CHOICE = "2"
             MOVE "You selected Browse Jobs/Internships." TO WS-LINE
             PERFORM WRITE-LN
-            CALL "BrowseJobs" USING EOF-INPUT
+            CALL "BrowseJobs" USING WS-USERNAME EOF-INPUT
             IF EOF-INPUT = 'Y'
                 EXIT PERFORM
             END-IF
         ELSE IF MAIN-CHOICE = "3"
+            MOVE "You selected View My Applications." TO WS-LINE
+            PERFORM WRITE-LN
+            MOVE 'Y' TO WS-VALID-INPUT
+            CALL "ViewApplications" USING WS-USERNAME WS-VALID-INPUT EOF-INPUT
+            IF EOF-INPUT = 'Y'
+                EXIT PERFORM
+            END-IF
+        ELSE IF MAIN-CHOICE = "4"
             MOVE "Returning to Main Menu." TO WS-LINE
             PERFORM WRITE-LN
             EXIT PERFORM
