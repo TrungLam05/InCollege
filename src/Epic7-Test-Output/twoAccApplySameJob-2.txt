@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-testAccount
+8CharPW
 Please enter your password:
-Five!0000
-You have successfully logged in. Welcome, testAccount!
+Eight88!
+You have successfully logged in. Welcome, 8CharPW!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -82,25 +82,6 @@ Salary: $85,000/year
 Enter your choice:
 1
 Your application for DevOps Engineer at CloudTech Solutions has been submitted.
---- Your Job Applications ---
-Total Applications: 3
------------------------------
-Application #1
-  Job ID: 01  Title: Software Engineering Intern
-  Employer: Tech Innovations Inc
-  Location: San Francisco, CA
------------------------------
-Application #2
-  Job ID: 03
-  Title: Marketing Intern
-  Employer: StartupXYZ
-  Location: New York, NY
------------------------------
-Application #3
-  Job ID: 04  Title: DevOps Engineer
-  Employer: CloudTech Solutions
-  Location: Austin, TX
------------------------------
 --- Available Job Listings ---
 1. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
 2. Data Analyst at DataCorp (Remote)

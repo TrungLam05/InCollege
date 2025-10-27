@@ -82,15 +82,6 @@ Salary: $85,000/year
 Enter your choice:
 1
 Your application for DevOps Engineer at CloudTech Solutions has been submitted.
---- Your Job Applications ---
-Total Applications: 1
------------------------------
-Application #1
-  Job ID: 04
-  Title: DevOps Engineer
-  Employer: CloudTech Solutions
-  Location: Austin, TX
------------------------------
 --- Available Job Listings ---
 1. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
 2. Data Analyst at DataCorp (Remote)
