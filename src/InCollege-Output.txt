@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-testAccount
+testAccount3
 Please enter your password:
-Five!0000
-You have successfully logged in. Welcome, testAccount!
+Password2!
+You have successfully logged in. Welcome, testAccount3!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -69,144 +69,19 @@ You selected Browse Jobs/Internships.
 37. Sample Job at Sample job Company (Sample job Location)
 -----------------------------
 Enter job number to view details, or 0 to go back:
-24
+4
 --- Job Details ---
-Title: Sample Job
-Description: Sample job Description
-Employer: Sample job Company
-Location: Sample job Location
-Salary: Sample jobe Salary
+Title: DevOps Engineer
+Description: Manage CI/CD pipelines and cloud infrastructure
+Employer: CloudTech Solutions
+Location: Austin, TX
+Salary: $85,000/year
 -----------------------------
 1. Apply for this job
 2. Back to job listings
 Enter your choice:
 1
-Your application for Sample Job at Sample job Company has been submitted.
---- Your Job Applications ---
-Total Applications: 5
------------------------------
-Application #1
-  Job ID: 00001
-  Title: Software Engineering Intern
-  Employer: Tech Innovations Inc
-  Location: San Francisco, CA
------------------------------
-Application #2
-  Job ID: 00003
-  Title: Marketing Intern
-  Employer: StartupXYZ
-  Location: New York, NY
------------------------------
-Application #3
-  Job ID: 00004
-  Title: DevOps Engineer
-  Employer: CloudTech Solutions
-  Location: Austin, TX
------------------------------
-Application #4
-  Job ID: 00012
-  Title: Data Analyst
-  Employer: DataCorp
-  Location: Remote
------------------------------
-Application #5
-  Job ID: 00023
-  Title: Software Intern
-  Employer: Software Company
-  Location: Denver, COtestAccount
------------------------------
---- Available Job Listings ---
-1. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
-2. Data Analyst at DataCorp (Remote)
-3. Marketing Intern at StartupXYZ (New York, NY)
-4. DevOps Engineer at CloudTech Solutions (Austin, TX)
-5. Software Developer at TechCo (Seattle, WA)
-6. Project Manager at Acme Corp (Chicago, IL)
-7. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
-8. Project Manager at Acme Corp (Chicago, IL)
-9. Marketing Intern at StartupXYZ (New York, NY)
-10. DevOps Engineer at CloudTech Solutions (Austin, TX)
-11. Data Analyst at DataCorp (Remote)
-12. Data Analyst at DataCorp (Remote)
-13. Data Analyst at DataCorp (Remote)
-14. Finance Intern at StartupXYZ (New York, NY)
-15. Marine Biologist at CloudTech Solutions (Austin, TX)
-16. Teacher at Educate Inc (Miami, FL)
-17. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
-18. Finance Intern at StartupXYZ (New York, NY)
-19. Marine Biologist at CloudTech Solutions (Austin, TX)
-20. Teacher at Educate Inc (Miami, FL)
-21. Data Analyst at DataCorp (Remote)
-22. Cybersecurity Intern at Premier Defense (Tampa, FL)
-23. Software Intern at Software Company (Denver, CO)
-24. Sample Job at Sample job Company (Sample job Location)
-25. Sample Job at Sample job Company (Sample job Location)
-26. Sample Job at Sample job Company (Sample job Location)
-27. Sample Job at Sample job Company (Sample job Location)
-28. Sample Job at Sample job Company (Sample job Location)
-29. Sample Job at Sample job Company (Sample job Location)
-30. Sample Job at Sample job Company (Sample job Location)
-31. Sample Job at Sample job Company (Sample job Location)
-32. Sample Job at Sample job Company (Sample job Location)
-33. Sample Job at Sample job Company (Sample job Location)
-34. Sample Job at Sample job Company (Sample job Location)
-35. Sample Job at Sample job Company (Sample job Location)
-36. Sample Job at Sample job Company (Sample job Location)
-37. Sample Job at Sample job Company (Sample job Location)
------------------------------
-Enter job number to view details, or 0 to go back:
-29
---- Job Details ---
-Title: Sample Job
-Description: Sample job Description
-Employer: Sample job Company
-Location: Sample job Location
-Salary: Sample job Salary
------------------------------
-1. Apply for this job
-2. Back to job listings
-Enter your choice:
-1
-Your application for Sample Job at Sample job Company has been submitted.
---- Your Job Applications ---
-Total Applications: 6
------------------------------
-Application #1
-  Job ID: 00001
-  Title: Software Engineering Intern
-  Employer: Tech Innovations Inc
-  Location: San Francisco, CA
------------------------------
-Application #2
-  Job ID: 00003
-  Title: Marketing Intern
-  Employer: StartupXYZ
-  Location: New York, NY
------------------------------
-Application #3
-  Job ID: 00004
-  Title: DevOps Engineer
-  Employer: CloudTech Solutions
-  Location: Austin, TX
------------------------------
-Application #4
-  Job ID: 00012
-  Title: Data Analyst
-  Employer: DataCorp
-  Location: Remote
------------------------------
-Application #5
-  Job ID: 00023
-  Title: Software Intern
-  Employer: Software Company
-  Location: Denver, COtestAccount
------------------------------
-Application #6
-  Job ID: 00029
-  Title: Sample Job
-  Employer: Sample job Company
-  Location: Sample job Location
------------------------------
+Your application for DevOps Engineer at CloudTech Solutions has been submitted.
 --- Available Job Listings ---
 1. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
 2. Data Analyst at DataCorp (Remote)
@@ -253,5 +128,19 @@ Enter job number to view details, or 0 to go back:
 2. Browse Jobs/Internships
 3. View My Applications
 4. Return to Main Menu
+Enter your choice:
+3
+You selected View My Applications.
+--- Your Job Applications ---
+Total Applications: 1
+-----------------------------
+Application #1
+  Job ID: 004
+  Title: DevOps Engineer
+  Employer: CloudTech Solutions
+  Location: Austin, TX
+-----------------------------
+1. View report again
+2. Return to Job Search Menu
 Enter your choice:
 Thank you for using InCollege. Goodbye!
