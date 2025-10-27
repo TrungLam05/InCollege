@@ -111,7 +111,11 @@ As you can see numbers are used to nagivate the initial menu items and after log
 
 To view profile, press 5. To find someone you know, press 2. To view sent connection requests, press 7. To view incoming connection requests, press 6. Then to accept given request press 1, to decline 2. To view your Network press 8
 
-To create or view Jobs, press 1. After that to post a Job, press 1. You will be promted all of the job fields 1 by 1. If you exceed the character limit, or input nothing, you will be prompted to fill out the prompt again. To view jobs, press 2. To return to Main Menu, press 3.
+To navigate to creating Jobs, press 1. After that to post a Job, press 1. You will be promted all of the job fields 1 by 1. If you exceed the character limit, or input nothing, you will be prompted to fill out the prompt again. To view jobs, press 2. To return to Main Menu, press 3.
+
+To navigate to viewing applications, press 1 and then 3. To view again press 1, to return to Job Search Menu press 2.
+
+To navigate to browsing jobs, press 1 and then 2. To view job details, enter the job number. To apply for the job, press 1. To return to job listings, press 2.
 
 
 ```
@@ -122,10 +126,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-testAccount
+testAccount3
 Please enter your password:
-Five!0000
-You have successfully logged in. Welcome, testAccount!
+Password2!
+You have successfully logged in. Welcome, testAccount3!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -141,34 +145,124 @@ You selected Job search/internship.
 --- Job Search/Internship ---
 1. Post a Job/Internship
 2. Browse Jobs/Internships
-3. Return to Main Menu
-Enter your choice:
-1
-You selected Post a Job/Internship.
---- Post a Job/Internship ---
-Enter Job Title (required, max 50 chars):
-Sample Job
-Enter Job Description (required, max 250 chars):
-Sample job Description
-Enter Employer (required, max 25 chars):
-Sample job Company
-Enter Location (required, max 25 chars):
-Sample job Location
-Enter Salary (optional, max 40 chars, blank to skip):
-Sample job Salary
-Job posted successfully!
---- Job Search/Internship ---
-1. Post a Job/Internship
-2. Browse Jobs/Internships
-3. Return to Main Menu
+3. View My Applications
+4. Return to Main Menu
 Enter your choice:
 2
 You selected Browse Jobs/Internships.
-under construction
+--- Available Job Listings ---
+1. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+2. Data Analyst at DataCorp (Remote)
+3. Marketing Intern at StartupXYZ (New York, NY)
+4. DevOps Engineer at CloudTech Solutions (Austin, TX)
+5. Software Developer at TechCo (Seattle, WA)
+6. Project Manager at Acme Corp (Chicago, IL)
+7. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+8. Project Manager at Acme Corp (Chicago, IL)
+9. Marketing Intern at StartupXYZ (New York, NY)
+10. DevOps Engineer at CloudTech Solutions (Austin, TX)
+11. Data Analyst at DataCorp (Remote)
+12. Data Analyst at DataCorp (Remote)
+13. Data Analyst at DataCorp (Remote)
+14. Finance Intern at StartupXYZ (New York, NY)
+15. Marine Biologist at CloudTech Solutions (Austin, TX)
+16. Teacher at Educate Inc (Miami, FL)
+17. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+18. Finance Intern at StartupXYZ (New York, NY)
+19. Marine Biologist at CloudTech Solutions (Austin, TX)
+20. Teacher at Educate Inc (Miami, FL)
+21. Data Analyst at DataCorp (Remote)
+22. Cybersecurity Intern at Premier Defense (Tampa, FL)
+23. Software Intern at Software Company (Denver, CO)
+24. Sample Job at Sample job Company (Sample job Location)
+25. Sample Job at Sample job Company (Sample job Location)
+26. Sample Job at Sample job Company (Sample job Location)
+27. Sample Job at Sample job Company (Sample job Location)
+28. Sample Job at Sample job Company (Sample job Location)
+29. Sample Job at Sample job Company (Sample job Location)
+30. Sample Job at Sample job Company (Sample job Location)
+31. Sample Job at Sample job Company (Sample job Location)
+32. Sample Job at Sample job Company (Sample job Location)
+33. Sample Job at Sample job Company (Sample job Location)
+34. Sample Job at Sample job Company (Sample job Location)
+35. Sample Job at Sample job Company (Sample job Location)
+36. Sample Job at Sample job Company (Sample job Location)
+37. Sample Job at Sample job Company (Sample job Location)
+-----------------------------
+Enter job number to view details, or 0 to go back:
+4
+--- Job Details ---
+Title: DevOps Engineer
+Description: Manage CI/CD pipelines and cloud infrastructure
+Employer: CloudTech Solutions
+Location: Austin, TX
+Salary: $85,000/year
+-----------------------------
+1. Apply for this job
+2. Back to job listings
+Enter your choice:
+1
+Your application for DevOps Engineer at CloudTech Solutions has been submitted.
+--- Available Job Listings ---
+1. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+2. Data Analyst at DataCorp (Remote)
+3. Marketing Intern at StartupXYZ (New York, NY)
+4. DevOps Engineer at CloudTech Solutions (Austin, TX)
+5. Software Developer at TechCo (Seattle, WA)
+6. Project Manager at Acme Corp (Chicago, IL)
+7. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+8. Project Manager at Acme Corp (Chicago, IL)
+9. Marketing Intern at StartupXYZ (New York, NY)
+10. DevOps Engineer at CloudTech Solutions (Austin, TX)
+11. Data Analyst at DataCorp (Remote)
+12. Data Analyst at DataCorp (Remote)
+13. Data Analyst at DataCorp (Remote)
+14. Finance Intern at StartupXYZ (New York, NY)
+15. Marine Biologist at CloudTech Solutions (Austin, TX)
+16. Teacher at Educate Inc (Miami, FL)
+17. Software Engineering Intern at Tech Innovations Inc (San Francisco, CA)
+18. Finance Intern at StartupXYZ (New York, NY)
+19. Marine Biologist at CloudTech Solutions (Austin, TX)
+20. Teacher at Educate Inc (Miami, FL)
+21. Data Analyst at DataCorp (Remote)
+22. Cybersecurity Intern at Premier Defense (Tampa, FL)
+23. Software Intern at Software Company (Denver, CO)
+24. Sample Job at Sample job Company (Sample job Location)
+25. Sample Job at Sample job Company (Sample job Location)
+26. Sample Job at Sample job Company (Sample job Location)
+27. Sample Job at Sample job Company (Sample job Location)
+28. Sample Job at Sample job Company (Sample job Location)
+29. Sample Job at Sample job Company (Sample job Location)
+30. Sample Job at Sample job Company (Sample job Location)
+31. Sample Job at Sample job Company (Sample job Location)
+32. Sample Job at Sample job Company (Sample job Location)
+33. Sample Job at Sample job Company (Sample job Location)
+34. Sample Job at Sample job Company (Sample job Location)
+35. Sample Job at Sample job Company (Sample job Location)
+36. Sample Job at Sample job Company (Sample job Location)
+37. Sample Job at Sample job Company (Sample job Location)
+-----------------------------
+Enter job number to view details, or 0 to go back:
+0
 --- Job Search/Internship ---
 1. Post a Job/Internship
 2. Browse Jobs/Internships
-3. Return to Main Menu
+3. View My Applications
+4. Return to Main Menu
+Enter your choice:
+3
+You selected View My Applications.
+--- Your Job Applications ---
+Total Applications: 1
+-----------------------------
+Application #1
+  Job ID: 004
+  Title: DevOps Engineer
+  Employer: CloudTech Solutions
+  Location: Austin, TX
+-----------------------------
+1. View report again
+2. Return to Job Search Menu
 Enter your choice:
 Thank you for using InCollege. Goodbye!
 ```
