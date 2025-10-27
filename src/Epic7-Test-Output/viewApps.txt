@@ -1,0 +1,74 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+testAccount
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, testAccount!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+1
+You selected Job search/internship.
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. View My Applications
+4. Return to Main Menu
+Enter your choice:
+3
+You selected View My Applications.
+--- Your Job Applications ---
+Total Applications: 6
+-----------------------------
+Application #1
+  Job ID: 001
+  Title: Software Engineering Intern
+  Employer: Tech Innovations Inc
+  Location: San Francisco, CA
+-----------------------------
+Application #2
+  Job ID: 003
+  Title: Marketing Intern
+  Employer: StartupXYZ
+  Location: New York, NY
+-----------------------------
+Application #3
+  Job ID: 004
+  Title: DevOps Engineer
+  Employer: CloudTech Solutions
+  Location: Austin, TX
+-----------------------------
+Application #4
+  Job ID: 012
+  Title: Data Analyst
+  Employer: DataCorp
+  Location: Remote
+-----------------------------
+Application #5
+  Job ID: 023
+  Title: Software Intern
+  Employer: Software Company
+  Location: Denver, COtestAccount
+-----------------------------
+Application #6
+  Job ID: 029
+  Title: Sample Job
+  Employer: Sample job Company
+  Location: Sample job Location
+-----------------------------
+1. View report again
+2. Return to Job Search Menu
+Enter your choice:
+Thank you for using InCollege. Goodbye!

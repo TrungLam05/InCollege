@@ -1,0 +1,59 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+testAccount
+Please enter your password:
+Five!0000
+You have successfully logged in. Welcome, testAccount!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+3
+You selected Learn a new skill.
+You are on the Learn a new skill page
+Select one of six options
+     1.The Fastest hand - skill to close a browser tab exactly at the moment when the professor enters
+     2.Exam Vision - skill to instantly recognizes which chapter wasn’t studied… and that’s the one on the test
+     3.Caffeine Alchemist – skill transforms coffee into stress instead of productivity
+     4.Group Project Ghost – skill to disappear from group chats until the project is magically finished.(Author's choice)
+     5.Last-Minute Coder – skill to writes pseudo-code 2 hours before submission
+     6.Return
+6
+You selected Return.
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+1
+You selected Job search/internship.
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+2
+You selected Browse Jobs/Internships.
+under construction
+--- Job Search/Internship ---
+1. Post a Job/Internship
+2. Browse Jobs/Internships
+3. Return to Main Menu
+Enter your choice:
+Thank you for using InCollege. Goodbye!
