@@ -88,7 +88,6 @@ MAIN-SECTION.
 
         *> Show applications report after successful application
         MOVE 'N' TO WS-SHOW-PROMPT
-        CALL "ViewApplications" USING WS-USERNAME WS-SHOW-PROMPT EOF-INPUT
         IF EOF-INPUT = 'Y'
             MOVE EOF-INPUT TO L-EOF-INPUT
             GOBACK
