@@ -9,16 +9,18 @@ CFLAGS = -free
 # Directories
 SRC_DIR = src
 BIN_DIR = bin
+JOBS_DIR = Jobs
+PROFILE_DIR = Profiles
 
 # Source files
 MAIN_SRC = $(SRC_DIR)/InCollege.cob
-SENDREQ_SRC = $(SRC_DIR)/SendRequest.cob
-VIEWREQ_SRC = $(SRC_DIR)/ViewRequests.cob
-VIEWNET_SRC = $(SRC_DIR)/ViewNetwork.cob
-JOBS_SRC = $(SRC_DIR)/Jobs.cob
-BROWSEJOBS_SRC = $(SRC_DIR)/BrowseJobs.cob
-APPLYJOB_SRC = $(SRC_DIR)/ApplyJob.cob
-VIEWAPPS_SRC = $(SRC_DIR)/ViewApplications.cob
+SENDREQ_SRC = $(SRC_DIR)/${PROFILE_DIR}/SendRequest.cob
+VIEWREQ_SRC = $(SRC_DIR)/${PROFILE_DIR}/ViewRequests.cob
+VIEWNET_SRC = $(SRC_DIR)/${PROFILE_DIR}/ViewNetwork.cob
+JOBS_SRC = $(SRC_DIR)/${JOBS_DIR}/Jobs.cob
+BROWSEJOBS_SRC = $(SRC_DIR)/${JOBS_DIR}/BrowseJobs.cob
+APPLYJOB_SRC = $(SRC_DIR)/${JOBS_DIR}/ApplyJob.cob
+VIEWAPPS_SRC = $(SRC_DIR)/${JOBS_DIR}/ViewApplications.cob
 
 # Object files
 SENDREQ_OBJ = $(BIN_DIR)/SendRequest.o

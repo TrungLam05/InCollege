@@ -26,10 +26,13 @@ cobc -c -free -o bin/SendRequest.o src/SendRequest.cob
 cobc -c -free -o bin/ViewRequests.o src/ViewRequests.cob
 cobc -c -free -o bin/ViewNetwork.o src/ViewNetwork.cob
 cobc -c -free -o bin/Jobs.o src/Jobs.cob
-cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewRequests.o bin/ViewNetwork.o bin/Jobs.o
+cobc -c -free -o bin/BrowseJobs.o src/BrowseJobs.cob
+cobc -c -free -o bin/ApplyJob.o src/ApplyJob.cob
+cobc -c -free -o bin/ViewApplications.o src/ViewApplications.cob
+cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewRequests.o bin/ViewNetwork.o bin/Jobs.o bin/BrowseJobs.o bin/ApplyJob.o bin/ViewApplications.o
 ./bin/InCollege
 ```
-6. The compiled program will be placed in `bin/` and run in the VS Code terminal. Outputs generated can be found in `src/InCollege-Output.txt`. Accounts are stored in `src/InCollege-Accounts.txt` and profile are stored in `src/InCollege-Profiles.txt`. If you are trying to imitate a program that did not have any accounts yet, please delete the contents inside of the `src/InCollege-Accounts.txt` and `src/InCollege-Profiles.txt`. Pending and accepted connection requests are stored in `src/InCollege-Connections.txt`. Create jobs are stored in `src/InCollege-Jobs.txt` and are associated with users that added them.
+6. The compiled program will be placed in `bin/` and run in the VS Code terminal. Outputs generated can be found in `src/InCollege-Output.txt`. Accounts are stored in `src/InCollege-Accounts.txt` and profile are stored in `src/InCollege-Profiles.txt`. If you are trying to imitate a program that did not have any accounts yet, please delete the contents inside of the `src/InCollege-Accounts.txt` and `src/InCollege-Profiles.txt`. Pending and accepted connection requests are stored in `src/InCollege-Connections.txt`. Create jobs are stored in `src/InCollege-Jobs.txt` and are associated with users that added them. Job applications are stored in `src/InCollege-Applications.txt` and are attached to the user who sent them.
 
 ## After Running ##
 1. Output file can be found in 'src/InCollege-Output.txt'
@@ -37,6 +40,7 @@ cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewReque
 3. If profile is created, it is in 'src/InCollege-Profiles.txt'
 4. If connection requests are sent/accepted, they can be seen in 'src/InCollege-Connections.txt'
 5. If a job is created, it can be seen in 'src/InCollege-Jobs.txt'
+6. If a job application is sent, it can be seen in 'src/InCollege-Applications.txt'
 
 ## Troubleshooting
 - If VS Code doesn’t prompt to reopen in a container, run **Dev Containers: Reopen in Container** manually.
@@ -53,25 +57,51 @@ src/                   # Your COBOL source files
 bin/                   # Build outputs (gitignored)
 src/Expected Outputs   # We manually put there correct outputs of the tests
 src/Test Cases         # Stores test cases
+src/Jobs              # Stores code related to Jobs functionality
+src/Profiles         # Stores code related to Profiles functionality
 ```
 
-## Sprint 6 New Functionality
+## Sprint 7 New Functionality
 
-1. Job Posting Option:
-The "Job search/internship" option, which was previously an "under
-construction" message, will now become functional. When a user selects this option, they should be presented with a choice to either
-"Post a Job/Internship" or "Browse Jobs/Internships" (the latter will remain
-"under construction" for this week).
-2. Capturing Job Details:
-If the user chooses to "Post a Job/Internship," the system should prompt them to enter the following details for the listing:
-- Job Title: (Required, e.g., "Software Intern," "Data Analyst")
-- Description: (Required, a brief text description of the role)
-- Employer: (Required, the name of the company or organization)
-- Location: (Required, e.g., "Remote," "New York, NY")
-- Salary (Optional): (e.g., "$50,000/year," "$25/hour")
+1. Job/Internship Browse:
+- The "Browse Jobs/Internships" option, which was previously an "under
+construction" message, will now become fully functional.
+- When a user selects this option, the system should display a list of all available
+job and internship postings that have been created.
+- Each listing should show at least the Job Title, Employer, and Location to provide
+a quick overview.
+2. Viewing Full Job Details:
+- Users should be able to select a specific job listing from the browsed list to view
+its full details (Job Title, Description, Employer, Location, and Salary if provided).
+3. Simulated Application Process:
+- When viewing the full details of a job, the system should present an option to
+"Apply for this Job."
+- When a user chooses to apply, the system should simply register their interest.
+For this alpha version, a complex application process (like uploading resumes or
+cover letters) is not required.
+- The system should record that the logged-in user has "applied" to this specific
+job. This data should persist.
+- The user should receive a confirmation message that their application has been
+submitted (e.g., "Your application for [Job Title] at [Employer] has been
+submitted.").
+4. Job Application Summary Report Generation:
+- After successfully applying for a job, or from a new option in the "Job
+Search/Internship Menu" (e.g., "View My Applications"), the user can request a
+report.
+- This report will list all job/internship postings that the currently logged-in user
+has applied for.
+- For each application, the report should display:
+1. The Job Title
+2. The Employer
+3. The Location
+4. (Optional but good) A unique identifier for the application or the job.
+- The report should include a simple header (e.g., "Your Job Applications") and
+potentially a count of total applications.
+- This report output must adhere to the standard I/O
+requirements: displayed on screen and written to the output file.
 
 
-## Preparing your input for Sprint 6
+## Preparing your input for Sprint 7
 
 The precise input format is in `src/InCollege-Input.txt` file, copy paste it into `src/InCollege-Test.txt` and after running output will appear in `src/InCollege-Output.txt`.
 

@@ -44,9 +44,9 @@ WORKING-STORAGE SECTION.
 01 EOF-JOBS            PIC X VALUE 'N'.
 
 *> Job listing variables
-01 JOB-COUNT           PIC 99 VALUE 0.
+01 JOB-COUNT           PIC 999 VALUE 0.
 01 JOB-TABLE.
-   05 JOB-ENTRY OCCURS 99 TIMES.
+   05 JOB-ENTRY OCCURS 999 TIMES.
       10 J-POSTER       PIC X(20).
       10 J-TITLE        PIC X(50).
       10 J-DESCRIPTION  PIC X(250).
@@ -54,12 +54,12 @@ WORKING-STORAGE SECTION.
       10 J-LOCATION     PIC X(25).
       10 J-SALARY       PIC X(40).
 
-01 WS-CHOICE           PIC 99 VALUE 0.
+01 WS-CHOICE           PIC 999 VALUE 0.
 01 WS-DETAIL-CHOICE    PIC X(10) VALUE SPACES.
 01 WS-USERNAME         PIC X(20) VALUE SPACES.
-01 IDX                 PIC 99 VALUE 0.
-01 I                   PIC 99 VALUE 0.
-01 I-DISPLAY           PIC Z9.
+01 IDX                 PIC 999 VALUE 0.
+01 I                   PIC 999 VALUE 0.
+01 I-DISPLAY           PIC Z(2)9.
 
 LINKAGE SECTION.
 01 L-USERNAME          PIC X(20).
@@ -114,7 +114,7 @@ READ-NEXT.
 LOAD-JOBS.
     MOVE 0 TO JOB-COUNT
     MOVE "N" TO EOF-JOBS
-    PERFORM UNTIL EOF-JOBS = "Y" OR JOB-COUNT >= 99
+    PERFORM UNTIL EOF-JOBS = "Y" OR JOB-COUNT >= 999
         READ JOBS-FILE
             AT END
                 MOVE 'Y' TO EOF-JOBS
@@ -235,11 +235,7 @@ DISPLAY-JOB-DETAILS.
         MOVE WS-INPUT-LINE TO WS-DETAIL-CHOICE
 
         IF WS-DETAIL-CHOICE = "1"
-            CALL "ApplyJob" USING WS-USERNAME WS-CHOICE
-                                  J-TITLE(WS-CHOICE)
-                                  J-EMPLOYER(WS-CHOICE)
-                                  J-LOCATION(WS-CHOICE)
-                                  EOF-INPUT
+            CALL "ApplyJob" USING WS-USERNAME, WS-CHOICE, J-TITLE(WS-CHOICE), J-EMPLOYER(WS-CHOICE), J-LOCATION(WS-CHOICE), EOF-INPUT
             IF EOF-INPUT = 'Y'
                 EXIT PERFORM
             END-IF
