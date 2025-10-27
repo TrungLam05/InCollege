@@ -2,5 +2,5 @@ testAccount         001Software Engineering Intern                       Tech In
 testAccount         003Marketing Intern                                  StartupXYZ               New York, NY
 testAccount         004DevOps Engineer                                   CloudTech Solutions      Austin, TX
 testAccount         012Data Analyst                                      DataCorp                 Remote
-testAccount         023Software Intern                                   Software Company         Denver, COtestAccount         024Sample Job                                        Sample job Company       Sample job Location
+testAccount         023Software Intern                                   Software Company         Denver, CO
 testAccount         029Sample Job                                        Sample job Company       Sample job Location
