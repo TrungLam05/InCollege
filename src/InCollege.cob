@@ -644,7 +644,48 @@ MESSAGES-MENU.
     END-PERFORM.
 
 SEND-MESSAGE.
-    PERFORM UNDER-CONSTRUCTION.
+    MOVE SPACES TO WS-LINE
+    MOVE "--- Send a New Message ---" TO WS-LINE
+    PERFORM WRITE-LN
+
+    PERFORM UNTIL EOF-INPUT = 'Y'
+        MOVE SPACES TO WS-LINE
+        MOVE "Enter the username of the recipient: " TO WS-LINE
+        PERFORM WRITE-LN
+
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+
+        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-FULL-NAME
+
+        IF WS-FULL-NAME = SPACES
+            MOVE "Username cannot be empty." TO WS-LINE
+            PERFORM WRITE-LN
+            CONTINUE
+        ELSE
+            *> Check if trying to message yourself
+            IF FUNCTION UPPER-CASE(FUNCTION TRIM(WS-FULL-NAME)) =
+               FUNCTION UPPER-CASE(FUNCTION TRIM(WS-USERNAME))
+                MOVE "You cannot send a message to yourself." TO WS-LINE
+                PERFORM WRITE-LN
+                CONTINUE
+            ELSE
+                *> Call SendMessage module to validate recipient
+                MOVE "N" TO WS-FOUND-USER
+                CALL "SendMessage" USING WS-USERNAME PRO-FIRST-NAME PRO-LAST-NAME
+                                         WS-FULL-NAME WS-FOUND-USER
+
+                *> If validation passed, exit the loop
+                IF WS-FOUND-USER = "Y"
+                    EXIT PERFORM
+                END-IF
+            END-IF
+        END-IF
+    END-PERFORM
+
+    EXIT PARAGRAPH.
 
 *> Deals with user selecting "Job search/internship"
 SEARCH-JOB.
