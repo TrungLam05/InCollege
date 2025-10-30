@@ -1,9 +1,5 @@
 1
 testAccount3
 Password2!
-1
-2
-4
-1
-0
+9
 3

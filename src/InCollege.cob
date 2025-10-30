@@ -33,6 +33,9 @@ FILE-CONTROL.
     SELECT JOBS-FILE ASSIGN TO "src/InCollege-Jobs.txt"
         ORGANIZATION IS LINE SEQUENTIAL
         FILE STATUS IS JOBS-STAT.
+    SELECT MESSAGES-FILE ASSIGN TO "src/InCollege-Messages.txt"
+        ORGANIZATION IS LINE SEQUENTIAL
+        FILE STATUS IS MESSAGES-STAT.
 DATA DIVISION.
 FILE SECTION.
 FD  INPUT-FILE EXTERNAL.
@@ -84,6 +87,11 @@ FD JOBS-FILE.
    05 JOB-EMPLOYER      PIC X(60).
    05 JOB-LOCATION      PIC X(60).
    05 JOB-SALARY        PIC X(40).
+FD MESSAGES-FILE.
+01 MESSAGES-REC.
+   05 MSG-SENDER        PIC X(20).
+   05 MSG-RECIPIENT     PIC X(20).
+   05 MSG-MESSAGE       PIC X(200).
 WORKING-STORAGE SECTION.
 
 *> File status variables
@@ -91,6 +99,7 @@ WORKING-STORAGE SECTION.
 01  OUT-STAT                PIC XX VALUE ZEROS.
 01  ACC-STAT                PIC XX VALUE ZEROS.
 01  PRO-STAT                PIC XX VALUE ZEROS.
+01  MESSAGES-STAT           PIC XX VALUE ZEROS.
 
 *> Input/Output control variables
 01  WS-LINE                 PIC X(256) VALUE SPACES.
@@ -211,15 +220,18 @@ OPEN-FILES.
     IF PRO-STAT = "35"
          CLOSE PROFILES-FILE
     END-IF.
-    OPEN INPUT JOBS-FILE.
+    OPEN INPUT JOBS-FILE MESSAGES-FILE.
     IF JOBS-STAT = "35"
         CLOSE JOBS-FILE
+    END-IF.
+    IF MESSAGES-STAT = "35"
+        CLOSE MESSAGES-FILE
     END-IF.
 
 CLOSE-FILES.
     PERFORM SAVE-ACCOUNTS
     PERFORM SAVE-PROFILES
-    CLOSE INPUT-FILE OUTPUT-FILE JOBS-FILE.
+    CLOSE INPUT-FILE OUTPUT-FILE JOBS-FILE MESSAGES-FILE.
 
 *> Print a line to the output file and the console
 WRITE-LN.
@@ -540,6 +552,8 @@ MAIN-PAGE.
         PERFORM WRITE-LN
         MOVE "     8.View My Network" TO WS-LINE
         PERFORM WRITE-LN
+        MOVE "     9.Messages" TO WS-LINE
+        PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
@@ -587,11 +601,50 @@ MAIN-PAGE.
             IF EOF-INPUT = 'Y'
                 EXIT PERFORM
             END-IF
+        ELSE IF MAIN-CHOICE = "9"
+            MOVE "You selected Messages." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM MESSAGES-MENU
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
         END-IF
     END-PERFORM.
+
+MESSAGES-MENU.
+    PERFORM UNTIL EOF-INPUT = 'Y'
+        MOVE SPACES TO WS-LINE
+        MOVE "Select one of these options" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     1.Send a New Message" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     2.View My Messages" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     3.Return to Main Menu" TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        MOVE WS-INPUT-LINE TO MAIN-CHOICE
+        IF MAIN-CHOICE = "1"
+            MOVE "You selected Send a New Message." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM SEND-MESSAGE
+        ELSE IF MAIN-CHOICE = "2"
+            MOVE "You selected View My Messages." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM UNDER-CONSTRUCTION
+        ELSE IF MAIN-CHOICE = "3"
+            EXIT PERFORM
+        ELSE
+            MOVE "Invalid choice." TO WS-LINE
+            PERFORM WRITE-LN
+        END-IF
+    END-PERFORM.
+
+SEND-MESSAGE.
+    PERFORM UNDER-CONSTRUCTION.
 
 *> Deals with user selecting "Job search/internship"
 SEARCH-JOB.
