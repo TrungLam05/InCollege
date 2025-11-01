@@ -30,16 +30,10 @@ Select one of these options
 You selected Send a New Message.
 --- Send a New Message ---
 Enter the username of the recipient:
-testaccount4
-User not found. Please check the username and try again.
-Enter the username of the recipient:
 testaccount2
-Select one of these options
-     1.Send a New Message
-     2.View My Messages
-     3.Return to Main Menu
-message
-Invalid choice.
+Enter your message (max 200 characters):
+Hello!
+Message sent to testaccount2 successfully!
 Select one of these options
      1.Send a New Message
      2.View My Messages

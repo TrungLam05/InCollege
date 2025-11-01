@@ -92,6 +92,7 @@ FD MESSAGES-FILE.
    05 MSG-SENDER        PIC X(20).
    05 MSG-RECIPIENT     PIC X(20).
    05 MSG-MESSAGE       PIC X(200).
+   05 MSG-TIMESTAMP     PIC X(20).
 WORKING-STORAGE SECTION.
 
 *> File status variables
@@ -118,6 +119,16 @@ WORKING-STORAGE SECTION.
     05  USER-ENTRY OCCURS 5 TIMES.
         10 USERNAME          PIC X(20).
         10 PASSWORD          PIC X(50).
+
+01 WS-CURRENT-DATE.
+   05 WS-YEAR           PIC 9(4).
+   05 WS-MONTH          PIC 9(2).
+   05 WS-DAY            PIC 9(2).
+01 WS-CURRENT-TIME.
+   05 WS-HOUR           PIC 9(2).
+   05 WS-MINUTE         PIC 9(2).
+   05 WS-SECOND         PIC 9(2).
+01 WS-TIMESTAMP         PIC X(20).
 
 *> Table for user profiles, with limit of 5 profiles
 01  PROFILE-TABLE.
@@ -220,18 +231,15 @@ OPEN-FILES.
     IF PRO-STAT = "35"
          CLOSE PROFILES-FILE
     END-IF.
-    OPEN INPUT JOBS-FILE MESSAGES-FILE.
+    OPEN INPUT JOBS-FILE.
     IF JOBS-STAT = "35"
         CLOSE JOBS-FILE
-    END-IF.
-    IF MESSAGES-STAT = "35"
-        CLOSE MESSAGES-FILE
     END-IF.
 
 CLOSE-FILES.
     PERFORM SAVE-ACCOUNTS
     PERFORM SAVE-PROFILES
-    CLOSE INPUT-FILE OUTPUT-FILE JOBS-FILE MESSAGES-FILE.
+    CLOSE INPUT-FILE OUTPUT-FILE JOBS-FILE.
 
 *> Print a line to the output file and the console
 WRITE-LN.
@@ -677,14 +685,92 @@ SEND-MESSAGE.
                 CALL "SendMessage" USING WS-USERNAME PRO-FIRST-NAME PRO-LAST-NAME
                                          WS-FULL-NAME WS-FOUND-USER
 
-                *> If validation passed, exit the loop
+                *> If validation passed, proceed to get message content
                 IF WS-FOUND-USER = "Y"
-                    EXIT PERFORM
+                    *> Get message content
+                    MOVE SPACES TO WS-LINE
+                    MOVE "Enter your message (max 200 characters): " TO WS-LINE
+                    PERFORM WRITE-LN
+
+                    PERFORM READ-NEXT
+                    IF EOF-INPUT = 'Y'
+                        EXIT PERFORM
+                    END-IF
+
+                    MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-SEARCH-NAME
+
+                    IF WS-SEARCH-NAME = SPACES
+                        MOVE "Message cannot be empty." TO WS-LINE
+                        PERFORM WRITE-LN
+                    ELSE
+                        IF FUNCTION LENGTH(FUNCTION TRIM(WS-SEARCH-NAME)) > 200
+                            MOVE "Message cannot exceed 200 characters." TO WS-LINE
+                            PERFORM WRITE-LN
+                        ELSE
+                            *> Save the message
+                            PERFORM SAVE-MESSAGE
+                            MOVE SPACES TO WS-LINE
+                            STRING "Message sent to " DELIMITED BY SIZE
+                                   FUNCTION TRIM(WS-FULL-NAME) DELIMITED BY SIZE
+                                   " successfully!" DELIMITED BY SIZE
+                                   INTO WS-LINE
+                            PERFORM WRITE-LN
+                            EXIT PERFORM
+                        END-IF
+                    END-IF
                 END-IF
             END-IF
         END-IF
     END-PERFORM
 
+    EXIT PARAGRAPH.
+
+SAVE-MESSAGE.
+    *> Get current date and time
+    ACCEPT WS-CURRENT-DATE FROM DATE YYYYMMDD
+    ACCEPT WS-CURRENT-TIME FROM TIME
+
+    *> Format timestamp as "YYYY-MM-DD HH:MM:SS"
+    STRING WS-YEAR DELIMITED BY SIZE
+           "-" DELIMITED BY SIZE
+           WS-MONTH DELIMITED BY SIZE
+           "-" DELIMITED BY SIZE
+           WS-DAY DELIMITED BY SIZE
+           " " DELIMITED BY SIZE
+           WS-HOUR DELIMITED BY SIZE
+           ":" DELIMITED BY SIZE
+           WS-MINUTE DELIMITED BY SIZE
+           ":" DELIMITED BY SIZE
+           WS-SECOND DELIMITED BY SIZE
+           INTO WS-TIMESTAMP
+    END-STRING
+
+    *> Open messages file in extend mode to append new message
+    OPEN EXTEND MESSAGES-FILE
+
+    IF MESSAGES-STAT NOT = "00" AND MESSAGES-STAT NOT = "35"
+        MOVE "Error saving message." TO WS-LINE
+        PERFORM WRITE-LN
+        CLOSE MESSAGES-FILE
+        EXIT PARAGRAPH
+    END-IF
+
+    *> If file doesn't exist (status 35), close and open as output
+    IF MESSAGES-STAT = "35"
+        CLOSE MESSAGES-FILE
+        OPEN OUTPUT MESSAGES-FILE
+    END-IF
+
+    *> Populate message record
+    MOVE WS-USERNAME TO MSG-SENDER
+    MOVE WS-FULL-NAME TO MSG-RECIPIENT
+    MOVE WS-SEARCH-NAME TO MSG-MESSAGE
+    MOVE WS-TIMESTAMP TO MSG-TIMESTAMP
+
+    *> Write the message record
+    WRITE MESSAGES-REC
+
+    CLOSE MESSAGES-FILE
     EXIT PARAGRAPH.
 
 *> Deals with user selecting "Job search/internship"
