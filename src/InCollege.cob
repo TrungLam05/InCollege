@@ -33,6 +33,9 @@ FILE-CONTROL.
     SELECT JOBS-FILE ASSIGN TO "src/InCollege-Jobs.txt"
         ORGANIZATION IS LINE SEQUENTIAL
         FILE STATUS IS JOBS-STAT.
+    SELECT MESSAGES-FILE ASSIGN TO "src/InCollege-Messages.txt"
+        ORGANIZATION IS LINE SEQUENTIAL
+        FILE STATUS IS MESSAGES-STAT.
 DATA DIVISION.
 FILE SECTION.
 FD  INPUT-FILE EXTERNAL.
@@ -84,6 +87,12 @@ FD JOBS-FILE.
    05 JOB-EMPLOYER      PIC X(60).
    05 JOB-LOCATION      PIC X(60).
    05 JOB-SALARY        PIC X(40).
+FD MESSAGES-FILE.
+01 MESSAGES-REC.
+   05 MSG-SENDER        PIC X(20).
+   05 MSG-RECIPIENT     PIC X(20).
+   05 MSG-MESSAGE       PIC X(200).
+   05 MSG-TIMESTAMP     PIC X(20).
 WORKING-STORAGE SECTION.
 
 *> File status variables
@@ -91,6 +100,7 @@ WORKING-STORAGE SECTION.
 01  OUT-STAT                PIC XX VALUE ZEROS.
 01  ACC-STAT                PIC XX VALUE ZEROS.
 01  PRO-STAT                PIC XX VALUE ZEROS.
+01  MESSAGES-STAT           PIC XX VALUE ZEROS.
 
 *> Input/Output control variables
 01  WS-LINE                 PIC X(256) VALUE SPACES.
@@ -109,6 +119,16 @@ WORKING-STORAGE SECTION.
     05  USER-ENTRY OCCURS 5 TIMES.
         10 USERNAME          PIC X(20).
         10 PASSWORD          PIC X(50).
+
+01 WS-CURRENT-DATE.
+   05 WS-YEAR           PIC 9(4).
+   05 WS-MONTH          PIC 9(2).
+   05 WS-DAY            PIC 9(2).
+01 WS-CURRENT-TIME.
+   05 WS-HOUR           PIC 9(2).
+   05 WS-MINUTE         PIC 9(2).
+   05 WS-SECOND         PIC 9(2).
+01 WS-TIMESTAMP         PIC X(20).
 
 *> Table for user profiles, with limit of 5 profiles
 01  PROFILE-TABLE.
@@ -540,6 +560,8 @@ MAIN-PAGE.
         PERFORM WRITE-LN
         MOVE "     8.View My Network" TO WS-LINE
         PERFORM WRITE-LN
+        MOVE "     9.Messages" TO WS-LINE
+        PERFORM WRITE-LN
         PERFORM READ-NEXT
         IF EOF-INPUT = 'Y'
             EXIT PERFORM
@@ -587,11 +609,169 @@ MAIN-PAGE.
             IF EOF-INPUT = 'Y'
                 EXIT PERFORM
             END-IF
+        ELSE IF MAIN-CHOICE = "9"
+            MOVE "You selected Messages." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM MESSAGES-MENU
         ELSE
             MOVE "Invalid choice." TO WS-LINE
             PERFORM WRITE-LN
         END-IF
     END-PERFORM.
+
+MESSAGES-MENU.
+    PERFORM UNTIL EOF-INPUT = 'Y'
+        MOVE SPACES TO WS-LINE
+        MOVE "Select one of these options" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     1.Send a New Message" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     2.View My Messages" TO WS-LINE
+        PERFORM WRITE-LN
+        MOVE "     3.Return to Main Menu" TO WS-LINE
+        PERFORM WRITE-LN
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+        MOVE WS-INPUT-LINE TO MAIN-CHOICE
+        IF MAIN-CHOICE = "1"
+            MOVE "You selected Send a New Message." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM SEND-MESSAGE
+        ELSE IF MAIN-CHOICE = "2"
+            MOVE "You selected View My Messages." TO WS-LINE
+            PERFORM WRITE-LN
+            PERFORM UNDER-CONSTRUCTION
+        ELSE IF MAIN-CHOICE = "3"
+            EXIT PERFORM
+        ELSE
+            MOVE "Invalid choice." TO WS-LINE
+            PERFORM WRITE-LN
+        END-IF
+    END-PERFORM.
+
+SEND-MESSAGE.
+    MOVE SPACES TO WS-LINE
+    MOVE "--- Send a New Message ---" TO WS-LINE
+    PERFORM WRITE-LN
+
+    PERFORM UNTIL EOF-INPUT = 'Y'
+        MOVE SPACES TO WS-LINE
+        MOVE "Enter the username of the recipient: " TO WS-LINE
+        PERFORM WRITE-LN
+
+        PERFORM READ-NEXT
+        IF EOF-INPUT = 'Y'
+            EXIT PERFORM
+        END-IF
+
+        MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-FULL-NAME
+
+        IF WS-FULL-NAME = SPACES
+            MOVE "Username cannot be empty." TO WS-LINE
+            PERFORM WRITE-LN
+            CONTINUE
+        ELSE
+            *> Check if trying to message yourself
+            IF FUNCTION UPPER-CASE(FUNCTION TRIM(WS-FULL-NAME)) =
+               FUNCTION UPPER-CASE(FUNCTION TRIM(WS-USERNAME))
+                MOVE "You cannot send a message to yourself." TO WS-LINE
+                PERFORM WRITE-LN
+                CONTINUE
+            ELSE
+                *> Call SendMessage module to validate recipient
+                MOVE "N" TO WS-FOUND-USER
+                CALL "SendMessage" USING WS-USERNAME PRO-FIRST-NAME PRO-LAST-NAME
+                                         WS-FULL-NAME WS-FOUND-USER
+
+                *> If validation passed, proceed to get message content
+                IF WS-FOUND-USER = "Y"
+                    *> Get message content
+                    MOVE SPACES TO WS-LINE
+                    MOVE "Enter your message (max 200 characters): " TO WS-LINE
+                    PERFORM WRITE-LN
+
+                    PERFORM READ-NEXT
+                    IF EOF-INPUT = 'Y'
+                        EXIT PERFORM
+                    END-IF
+
+                    MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-SEARCH-NAME
+
+                    IF WS-SEARCH-NAME = SPACES
+                        MOVE "Message cannot be empty." TO WS-LINE
+                        PERFORM WRITE-LN
+                    ELSE
+                        IF FUNCTION LENGTH(FUNCTION TRIM(WS-SEARCH-NAME)) > 200
+                            MOVE "Message cannot exceed 200 characters." TO WS-LINE
+                            PERFORM WRITE-LN
+                        ELSE
+                            *> Save the message
+                            PERFORM SAVE-MESSAGE
+                            MOVE SPACES TO WS-LINE
+                            STRING "Message sent to " DELIMITED BY SIZE
+                                   FUNCTION TRIM(WS-FULL-NAME) DELIMITED BY SIZE
+                                   " successfully!" DELIMITED BY SIZE
+                                   INTO WS-LINE
+                            PERFORM WRITE-LN
+                            EXIT PERFORM
+                        END-IF
+                    END-IF
+                END-IF
+            END-IF
+        END-IF
+    END-PERFORM
+
+    EXIT PARAGRAPH.
+
+SAVE-MESSAGE.
+    *> Get current date and time
+    ACCEPT WS-CURRENT-DATE FROM DATE YYYYMMDD
+    ACCEPT WS-CURRENT-TIME FROM TIME
+
+    *> Format timestamp as "YYYY-MM-DD HH:MM:SS"
+    STRING WS-YEAR DELIMITED BY SIZE
+           "-" DELIMITED BY SIZE
+           WS-MONTH DELIMITED BY SIZE
+           "-" DELIMITED BY SIZE
+           WS-DAY DELIMITED BY SIZE
+           " " DELIMITED BY SIZE
+           WS-HOUR DELIMITED BY SIZE
+           ":" DELIMITED BY SIZE
+           WS-MINUTE DELIMITED BY SIZE
+           ":" DELIMITED BY SIZE
+           WS-SECOND DELIMITED BY SIZE
+           INTO WS-TIMESTAMP
+    END-STRING
+
+    *> Open messages file in extend mode to append new message
+    OPEN EXTEND MESSAGES-FILE
+
+    IF MESSAGES-STAT NOT = "00" AND MESSAGES-STAT NOT = "35"
+        MOVE "Error saving message." TO WS-LINE
+        PERFORM WRITE-LN
+        CLOSE MESSAGES-FILE
+        EXIT PARAGRAPH
+    END-IF
+
+    *> If file doesn't exist (status 35), close and open as output
+    IF MESSAGES-STAT = "35"
+        CLOSE MESSAGES-FILE
+        OPEN OUTPUT MESSAGES-FILE
+    END-IF
+
+    *> Populate message record
+    MOVE WS-USERNAME TO MSG-SENDER
+    MOVE WS-FULL-NAME TO MSG-RECIPIENT
+    MOVE WS-SEARCH-NAME TO MSG-MESSAGE
+    MOVE WS-TIMESTAMP TO MSG-TIMESTAMP
+
+    *> Write the message record
+    WRITE MESSAGES-REC
+
+    CLOSE MESSAGES-FILE
+    EXIT PARAGRAPH.
 
 *> Deals with user selecting "Job search/internship"
 SEARCH-JOB.

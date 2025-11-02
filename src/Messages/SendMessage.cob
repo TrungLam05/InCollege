@@ -1,0 +1,227 @@
+IDENTIFICATION DIVISION.
+PROGRAM-ID. SendMessage.
+
+ENVIRONMENT DIVISION.
+INPUT-OUTPUT SECTION.
+FILE-CONTROL.
+    SELECT CONNECTIONS-FILE ASSIGN TO "src/InCollege-Connections.txt"
+           ORGANIZATION IS LINE SEQUENTIAL
+           FILE STATUS IS CONN-STAT.
+    SELECT ACCOUNTS-FILE ASSIGN TO "src/InCollege-Accounts.txt"
+           ORGANIZATION IS LINE SEQUENTIAL
+           FILE STATUS IS ACC-STAT.
+    SELECT PROFILES-FILE ASSIGN TO "src/InCollege-Profiles.txt"
+           ORGANIZATION IS LINE SEQUENTIAL
+           FILE STATUS IS PRO-STAT.
+    SELECT OUTPUT-FILE ASSIGN TO "src/InCollege-Output.txt"
+           ORGANIZATION IS LINE SEQUENTIAL
+           FILE STATUS IS OUT-STAT.
+
+DATA DIVISION.
+FILE SECTION.
+FD CONNECTIONS-FILE.
+01 CONN-REC.
+   05  SENDER-NAME     PIC X(80).
+   05  RECIPIENT-NAME  PIC X(80).
+   05  REQ-STATUS      PIC X(10).
+
+FD ACCOUNTS-FILE.
+01 ACC-REC.
+   05 ACC-USERNAME      PIC X(20).
+   05 ACC-PASSWORD      PIC X(50).
+
+FD PROFILES-FILE.
+01 PRO-REC.
+   05 PRO-USERNAME      PIC X(20).
+   05 PRO-FIRST-NAME    PIC X(40).
+   05 PRO-LAST-NAME     PIC X(40).
+   05 PRO-UNIVERSITY    PIC X(60).
+   05 PRO-GRAD-YEAR     PIC 9(4).
+   05 PRO-MAJOR         PIC X(60).
+   05 PRO-ABOUT-ME      PIC X(200).
+   05 PRO-EXPERIENCE    PIC X(903).
+   05 PRO-EDUCATION     PIC X(297).
+
+FD OUTPUT-FILE EXTERNAL.
+01 OUT-REC               PIC X(256).
+
+WORKING-STORAGE SECTION.
+01 EOF-CONN          PIC X VALUE "N".
+01 EOF-ACC           PIC X VALUE "N".
+01 WS-LINE           PIC X(256).
+01 WS-SENDER-USERNAME    PIC X(20).
+01 WS-RECIPIENT-USERNAME PIC X(20).
+01 WS-SENDER-FULLNAME    PIC X(81).
+01 WS-RECIPIENT-FULLNAME PIC X(81).
+01 CONN-STAT         PIC XX VALUE SPACES.
+01 MSG-STAT          PIC XX VALUE SPACES.
+01 ACC-STAT          PIC XX VALUE SPACES.
+01 PRO-STAT          PIC XX VALUE SPACES.
+01 OUT-STAT          PIC XX VALUE SPACES.
+01 IS-CONNECTED      PIC X VALUE "N".
+01 RECIPIENT-EXISTS  PIC X VALUE "N".
+
+LINKAGE SECTION.
+01 L-SENDER-USERNAME     PIC X(20).
+01 L-SENDER-FNAME        PIC X(40).
+01 L-SENDER-LNAME        PIC X(40).
+01 L-RECIPIENT-USERNAME  PIC X(20).
+01 L-VALIDATION-SUCCESS  PIC X.
+
+PROCEDURE DIVISION USING L-SENDER-USERNAME L-SENDER-FNAME L-SENDER-LNAME
+                         L-RECIPIENT-USERNAME L-VALIDATION-SUCCESS.
+
+    MOVE L-SENDER-USERNAME TO WS-SENDER-USERNAME
+    MOVE L-RECIPIENT-USERNAME TO WS-RECIPIENT-USERNAME
+    MOVE "N" TO L-VALIDATION-SUCCESS
+
+    *> Build sender's full name
+    STRING FUNCTION TRIM(L-SENDER-FNAME) DELIMITED BY SIZE
+           " " DELIMITED BY SIZE
+           FUNCTION TRIM(L-SENDER-LNAME) DELIMITED BY SIZE
+           INTO WS-SENDER-FULLNAME
+    END-STRING
+
+    *> Check if recipient username exists (case-insensitive)
+    PERFORM CHECK-RECIPIENT-EXISTS
+
+    IF RECIPIENT-EXISTS = "N"
+        MOVE "User not found. Please check the username and try again." TO WS-LINE
+        PERFORM WRITE-LN
+        GOBACK
+    END-IF
+
+    *> Check if users are connected
+    PERFORM CHECK-CONNECTION
+
+    IF IS-CONNECTED = "N"
+        MOVE "You can only message users you are connected with." TO WS-LINE
+        PERFORM WRITE-LN
+        GOBACK
+    END-IF
+
+    *> If all validation passes, indicate success
+    MOVE "Y" TO L-VALIDATION-SUCCESS
+    GOBACK.
+
+CHECK-RECIPIENT-EXISTS.
+    MOVE "N" TO RECIPIENT-EXISTS
+    MOVE "N" TO EOF-ACC
+
+    OPEN INPUT ACCOUNTS-FILE
+    IF ACC-STAT NOT = "00"
+        MOVE "Error opening accounts file." TO WS-LINE
+        PERFORM WRITE-LN
+        GOBACK
+    END-IF
+
+    PERFORM UNTIL EOF-ACC = "Y"
+        READ ACCOUNTS-FILE
+            AT END
+                MOVE "Y" TO EOF-ACC
+            NOT AT END
+                *> Case-insensitive comparison
+                IF FUNCTION UPPER-CASE(FUNCTION TRIM(ACC-USERNAME)) =
+                   FUNCTION UPPER-CASE(FUNCTION TRIM(WS-RECIPIENT-USERNAME))
+                    MOVE "Y" TO RECIPIENT-EXISTS
+                    *> Store the actual username from file (preserves case)
+                    MOVE FUNCTION TRIM(ACC-USERNAME) TO WS-RECIPIENT-USERNAME
+                    MOVE "Y" TO EOF-ACC
+                END-IF
+        END-READ
+    END-PERFORM
+
+    CLOSE ACCOUNTS-FILE
+    EXIT PARAGRAPH.
+
+CHECK-CONNECTION.
+    MOVE "N" TO IS-CONNECTED
+    MOVE "N" TO EOF-CONN
+    MOVE SPACES TO WS-RECIPIENT-FULLNAME
+
+    *> First, get recipient's full name from profiles
+    PERFORM GET-RECIPIENT-FULLNAME
+
+    IF WS-RECIPIENT-FULLNAME = SPACES
+        *> Recipient doesn't have a profile, can't be connected
+        EXIT PARAGRAPH
+    END-IF
+
+    OPEN INPUT CONNECTIONS-FILE
+    IF CONN-STAT NOT = "00" AND CONN-STAT NOT = "35"
+        MOVE "Error opening connections file." TO WS-LINE
+        PERFORM WRITE-LN
+        GOBACK
+    END-IF
+
+    *> If file doesn't exist, no connections
+    IF CONN-STAT = "35"
+        CLOSE CONNECTIONS-FILE
+        EXIT PARAGRAPH
+    END-IF
+
+    PERFORM UNTIL EOF-CONN = "Y"
+        READ CONNECTIONS-FILE
+            AT END
+                MOVE "Y" TO EOF-CONN
+            NOT AT END
+                *> Check if connected (bidirectional check with ACCEPTED status)
+                IF REQ-STATUS = "ACCEPTED"
+                    IF (FUNCTION UPPER-CASE(FUNCTION TRIM(SENDER-NAME)) =
+                        FUNCTION UPPER-CASE(FUNCTION TRIM(WS-SENDER-FULLNAME)) AND
+                        FUNCTION UPPER-CASE(FUNCTION TRIM(RECIPIENT-NAME)) =
+                        FUNCTION UPPER-CASE(FUNCTION TRIM(WS-RECIPIENT-FULLNAME)))
+                    OR
+                       (FUNCTION UPPER-CASE(FUNCTION TRIM(SENDER-NAME)) =
+                        FUNCTION UPPER-CASE(FUNCTION TRIM(WS-RECIPIENT-FULLNAME)) AND
+                        FUNCTION UPPER-CASE(FUNCTION TRIM(RECIPIENT-NAME)) =
+                        FUNCTION UPPER-CASE(FUNCTION TRIM(WS-SENDER-FULLNAME)))
+                        MOVE "Y" TO IS-CONNECTED
+                        MOVE "Y" TO EOF-CONN
+                    END-IF
+                END-IF
+        END-READ
+    END-PERFORM
+
+    CLOSE CONNECTIONS-FILE
+    EXIT PARAGRAPH.
+
+GET-RECIPIENT-FULLNAME.
+    MOVE "N" TO EOF-ACC
+    MOVE SPACES TO WS-RECIPIENT-FULLNAME
+
+    OPEN INPUT PROFILES-FILE
+    IF PRO-STAT NOT = "00" AND PRO-STAT NOT = "35"
+        CLOSE PROFILES-FILE
+        EXIT PARAGRAPH
+    END-IF
+
+    IF PRO-STAT = "35"
+        CLOSE PROFILES-FILE
+        EXIT PARAGRAPH
+    END-IF
+
+    PERFORM UNTIL EOF-ACC = "Y"
+        READ PROFILES-FILE
+            AT END
+                MOVE "Y" TO EOF-ACC
+            NOT AT END
+                IF FUNCTION UPPER-CASE(FUNCTION TRIM(PRO-USERNAME)) =
+                   FUNCTION UPPER-CASE(FUNCTION TRIM(WS-RECIPIENT-USERNAME))
+                    STRING FUNCTION TRIM(PRO-FIRST-NAME) DELIMITED BY SIZE
+                           " " DELIMITED BY SIZE
+                           FUNCTION TRIM(PRO-LAST-NAME) DELIMITED BY SIZE
+                           INTO WS-RECIPIENT-FULLNAME
+                    END-STRING
+                    MOVE "Y" TO EOF-ACC
+                END-IF
+        END-READ
+    END-PERFORM
+
+    CLOSE PROFILES-FILE
+    EXIT PARAGRAPH.
+
+WRITE-LN.
+    DISPLAY WS-LINE
+    MOVE WS-LINE TO OUT-REC
+    WRITE OUT-REC.
