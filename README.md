@@ -29,7 +29,8 @@ cobc -c -free -o bin/Jobs.o src/Jobs.cob
 cobc -c -free -o bin/BrowseJobs.o src/BrowseJobs.cob
 cobc -c -free -o bin/ApplyJob.o src/ApplyJob.cob
 cobc -c -free -o bin/ViewApplications.o src/ViewApplications.cob
-cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewRequests.o bin/ViewNetwork.o bin/Jobs.o bin/BrowseJobs.o bin/ApplyJob.o bin/ViewApplications.o
+cobc -c -free -o bin/SendMessage.o src/SendMessage.cob
+cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewRequests.o bin/ViewNetwork.o bin/Jobs.o bin/BrowseJobs.o bin/ApplyJob.o bin/ViewApplications.o bin/SendMessage.o
 ./bin/InCollege
 ```
 6. The compiled program will be placed in `bin/` and run in the VS Code terminal. Outputs generated can be found in `src/InCollege-Output.txt`. Accounts are stored in `src/InCollege-Accounts.txt` and profile are stored in `src/InCollege-Profiles.txt`. If you are trying to imitate a program that did not have any accounts yet, please delete the contents inside of the `src/InCollege-Accounts.txt` and `src/InCollege-Profiles.txt`. Pending and accepted connection requests are stored in `src/InCollege-Connections.txt`. Create jobs are stored in `src/InCollege-Jobs.txt` and are associated with users that added them. Job applications are stored in `src/InCollege-Applications.txt` and are attached to the user who sent them.
@@ -41,6 +42,7 @@ cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewReque
 4. If connection requests are sent/accepted, they can be seen in 'src/InCollege-Connections.txt'
 5. If a job is created, it can be seen in 'src/InCollege-Jobs.txt'
 6. If a job application is sent, it can be seen in 'src/InCollege-Applications.txt'
+7. If a message is sent, it can be seen in 'src/Incollege-Messages.txt'
 
 ## Troubleshooting
 - If VS Code doesn’t prompt to reopen in a container, run **Dev Containers: Reopen in Container** manually.
@@ -57,51 +59,36 @@ src/                   # Your COBOL source files
 bin/                   # Build outputs (gitignored)
 src/Expected Outputs   # We manually put there correct outputs of the tests
 src/Test Cases         # Stores test cases
-src/Jobs              # Stores code related to Jobs functionality
-src/Profiles         # Stores code related to Profiles functionality
+src/Jobs               # Stores code related to Jobs functionality
+src/Profiles           # Stores code related to Profiles functionality
+src/Message            # Stores code related to Messaging functionality
 ```
 
-## Sprint 7 New Functionality
+## Sprint 8 New Functionality
 
-1. Job/Internship Browse:
-- The "Browse Jobs/Internships" option, which was previously an "under
-construction" message, will now become fully functional.
-- When a user selects this option, the system should display a list of all available
-job and internship postings that have been created.
-- Each listing should show at least the Job Title, Employer, and Location to provide
-a quick overview.
-2. Viewing Full Job Details:
-- Users should be able to select a specific job listing from the browsed list to view
-its full details (Job Title, Description, Employer, Location, and Salary if provided).
-3. Simulated Application Process:
-- When viewing the full details of a job, the system should present an option to
-"Apply for this Job."
-- When a user chooses to apply, the system should simply register their interest.
-For this alpha version, a complex application process (like uploading resumes or
-cover letters) is not required.
-- The system should record that the logged-in user has "applied" to this specific
-job. This data should persist.
-- The user should receive a confirmation message that their application has been
-submitted (e.g., "Your application for [Job Title] at [Employer] has been
-submitted.").
-4. Job Application Summary Report Generation:
-- After successfully applying for a job, or from a new option in the "Job
-Search/Internship Menu" (e.g., "View My Applications"), the user can request a
-report.
-- This report will list all job/internship postings that the currently logged-in user
-has applied for.
-- For each application, the report should display:
-1. The Job Title
-2. The Employer
-3. The Location
-4. (Optional but good) A unique identifier for the application or the job.
-- The report should include a simple header (e.g., "Your Job Applications") and
-potentially a count of total applications.
-- This report output must adhere to the standard I/O
-requirements: displayed on screen and written to the output file.
+1. Messaging Option:
+- A new option "Messages" has been added to the main post-login menu
+- When a user selects this option, they will be presented with two options: "Send a New Message" and "View My Messages"
+- "View My Messages" will desplay a message telling it's under construction
+2. Recipient Selections:
+- When a user chooses "Send a New Message," they should first be prompted to
+enter the username of the intended recipient
+- A user should only be able to send a message to someone they are already connected with. If the entered username is not a recognized connaction a mesage
+will be displayed "You can only message users you are connected with
+3. Message Content Iinput:
+- Once a valid, connected recipient is identified, the system should prompt the
+sender to enter the content of their message
+- The message content should be free-form text and cannot exceed 200 characters
+4. Message Persistence:
+- All sent messages will be saved persistently. This means they will be stored
+in a way that allows them to be retrieved by the recipient even after the
+application is closed and reopened
+- The stored message will include:
+  - Sender's Username
+  - Recipient's Username
+  - Message Content
 
-
-## Preparing your input for Sprint 7
+## Preparing your input for Sprint 8
 
 The precise input format is in `src/InCollege-Input.txt` file, copy paste it into `src/InCollege-Test.txt` and after running output will appear in `src/InCollege-Output.txt`.
 
@@ -116,6 +103,9 @@ To navigate to creating Jobs, press 1. After that to post a Job, press 1. You wi
 To navigate to viewing applications, press 1 and then 3. To view again press 1, to return to Job Search Menu press 2.
 
 To navigate to browsing jobs, press 1 and then 2. To view job details, enter the job number. To apply for the job, press 1. To return to job listings, press 2.
+
+To send a message, you must first press 1 to enter the Messages menu. You must then press 1 again and enter the name of the who you would like to send the message to. If you enter an appropriate user with who you are connected to, you will then enter your message
+text.
 
 
 ```
