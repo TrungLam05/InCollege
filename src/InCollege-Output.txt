@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-testAccount3
+testAccount2
 Please enter your password:
 Password2!
-You have successfully logged in. Welcome, testAccount3!
+You have successfully logged in. Welcome, testAccount2!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -30,10 +30,13 @@ Select one of these options
 You selected Send a New Message.
 --- Send a New Message ---
 Enter the username of the recipient:
-testaccount2
+testaccount3
 Enter your message (max 200 characters):
-Hello!
-Message sent to testaccount2 successfully!
+Extremely long message that exceeds the two hundred character limit set by the InCollege messaging system. This message is intentionally verbose and filled with unnecessary information to ensure that it goes beyond the specified limit. Lorem ipsum dolor si
+Invalid message, must be 200 characters or less.
+Enter your message (max 200 characters):
+Good message
+Message sent to testaccount3 successfully!
 Select one of these options
      1.Send a New Message
      2.View My Messages

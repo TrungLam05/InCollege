@@ -687,37 +687,43 @@ SEND-MESSAGE.
 
                 *> If validation passed, proceed to get message content
                 IF WS-FOUND-USER = "Y"
-                    *> Get message content
-                    MOVE SPACES TO WS-LINE
-                    MOVE "Enter your message (max 200 characters): " TO WS-LINE
-                    PERFORM WRITE-LN
-
-                    PERFORM READ-NEXT
-                    IF EOF-INPUT = 'Y'
-                        EXIT PERFORM
-                    END-IF
-
-                    MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-SEARCH-NAME
-
-                    IF WS-SEARCH-NAME = SPACES
-                        MOVE "Message cannot be empty." TO WS-LINE
+                    *> Loop until valid message is entered
+                    MOVE 'N' TO WS-VALID-INPUT
+                    PERFORM UNTIL WS-VALID-INPUT = 'Y' OR EOF-INPUT = 'Y'
+                        *> Get message content
+                        MOVE SPACES TO WS-LINE
+                        MOVE "Enter your message (max 200 characters): " TO WS-LINE
                         PERFORM WRITE-LN
-                    ELSE
-                        IF FUNCTION LENGTH(FUNCTION TRIM(WS-SEARCH-NAME)) > 200
-                            MOVE "Message cannot exceed 200 characters." TO WS-LINE
-                            PERFORM WRITE-LN
-                        ELSE
-                            *> Save the message
-                            PERFORM SAVE-MESSAGE
-                            MOVE SPACES TO WS-LINE
-                            STRING "Message sent to " DELIMITED BY SIZE
-                                   FUNCTION TRIM(WS-FULL-NAME) DELIMITED BY SIZE
-                                   " successfully!" DELIMITED BY SIZE
-                                   INTO WS-LINE
-                            PERFORM WRITE-LN
+
+                        PERFORM READ-NEXT
+                        IF EOF-INPUT = 'Y'
                             EXIT PERFORM
                         END-IF
-                    END-IF
+
+                        *> Validate length BEFORE trimming/moving to smaller variable
+                        IF FUNCTION TRIM(WS-INPUT-LINE) = SPACES
+                            MOVE "Message cannot be empty." TO WS-LINE
+                            PERFORM WRITE-LN
+                        ELSE
+                            IF FUNCTION LENGTH(FUNCTION TRIM(WS-INPUT-LINE)) > 200
+                                MOVE "Invalid message, must be 200 characters or less." TO WS-LINE
+                                PERFORM WRITE-LN
+                            ELSE
+                                *> Only move to WS-SEARCH-NAME after validation passes
+                                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-SEARCH-NAME
+                                *> Save the message
+                                PERFORM SAVE-MESSAGE
+                                MOVE SPACES TO WS-LINE
+                                STRING "Message sent to " DELIMITED BY SIZE
+                                       FUNCTION TRIM(WS-FULL-NAME) DELIMITED BY SIZE
+                                       " successfully!" DELIMITED BY SIZE
+                                       INTO WS-LINE
+                                PERFORM WRITE-LN
+                                MOVE 'Y' TO WS-VALID-INPUT
+                            END-IF
+                        END-IF
+                    END-PERFORM
+                    EXIT PERFORM
                 END-IF
             END-IF
         END-IF
