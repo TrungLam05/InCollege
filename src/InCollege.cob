@@ -39,9 +39,9 @@ FILE-CONTROL.
 DATA DIVISION.
 FILE SECTION.
 FD  INPUT-FILE EXTERNAL.
-01  IN-REC                  PIC X(256).
+01  IN-REC                  PIC X(512).
 FD  OUTPUT-FILE EXTERNAL.
-01  OUT-REC                 PIC X(256).
+01  OUT-REC                 PIC X(512).
 FD  ACCOUNTS-FILE.
 01  ACC-REC.
     05 ACC-USERNAME        PIC X(20).
@@ -103,8 +103,8 @@ WORKING-STORAGE SECTION.
 01  MESSAGES-STAT           PIC XX VALUE ZEROS.
 
 *> Input/Output control variables
-01  WS-LINE                 PIC X(256) VALUE SPACES.
-01  WS-INPUT-LINE           PIC X(256) VALUE SPACES.
+01  WS-LINE                 PIC X(512) VALUE SPACES.
+01  WS-INPUT-LINE           PIC X(512) VALUE SPACES.
 01  EOF-INPUT               PIC X VALUE 'N'.
 01  WS-VALID-INPUT  PIC X(01) VALUE 'N'.
 
@@ -120,6 +120,8 @@ WORKING-STORAGE SECTION.
         10 USERNAME          PIC X(20).
         10 PASSWORD          PIC X(50).
 
+*> Message variables
+01 WS-MESSAGE-CONTENT    PIC X(200) VALUE SPACES.
 01 WS-CURRENT-DATE.
    05 WS-YEAR           PIC 9(4).
    05 WS-MONTH          PIC 9(2).
@@ -709,8 +711,8 @@ SEND-MESSAGE.
                                 MOVE "Invalid message, must be 200 characters or less." TO WS-LINE
                                 PERFORM WRITE-LN
                             ELSE
-                                *> Only move to WS-SEARCH-NAME after validation passes
-                                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-SEARCH-NAME
+                                *> Move to proper 200-char variable after validation passes
+                                MOVE FUNCTION TRIM(WS-INPUT-LINE) TO WS-MESSAGE-CONTENT
                                 *> Save the message
                                 PERFORM SAVE-MESSAGE
                                 MOVE SPACES TO WS-LINE
@@ -770,7 +772,7 @@ SAVE-MESSAGE.
     *> Populate message record
     MOVE WS-USERNAME TO MSG-SENDER
     MOVE WS-FULL-NAME TO MSG-RECIPIENT
-    MOVE WS-SEARCH-NAME TO MSG-MESSAGE
+    MOVE WS-MESSAGE-CONTENT TO MSG-MESSAGE
     MOVE WS-TIMESTAMP TO MSG-TIMESTAMP
 
     *> Write the message record
