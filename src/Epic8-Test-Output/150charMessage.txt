@@ -1,0 +1,41 @@
+Welcome to InCollege!
+1. Log In
+2. Create New Account
+Enter your choice:
+1
+You selected Log In.
+Please enter your username:
+testAccount2
+Please enter your password:
+Password2!
+You have successfully logged in. Welcome, testAccount2!
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+     9.Messages
+9
+You selected Messages.
+Select one of these options
+     1.Send a New Message
+     2.View My Messages
+     3.Return to Main Menu
+1
+You selected Send a New Message.
+--- Send a New Message ---
+Enter the username of the recipient:
+testaccount3
+Enter your message (max 200 characters):
+This is a test message for the InCollege messaging system. It contains exactly one hundred and fifty characters to verify proper message storage.
+Message sent to testaccount3 successfully!
+Select one of these options
+     1.Send a New Message
+     2.View My Messages
+     3.Return to Main Menu
+Thank you for using InCollege. Goodbye!

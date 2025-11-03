@@ -32,13 +32,7 @@ You selected Send a New Message.
 Enter the username of the recipient:
 testaccount3
 Enter your message (max 200 characters):
-Extremely long message that exceeds the two hundred character limit set by the InCollege messaging system. This message is intentionally verbose and filled with unnecessary information to ensure that it goes beyond the specified limit. Lorem ipsum dolor si
+Extremely long message that exceeds the two hundred character limit set by the InCollege messaging system. This message is intentionally verbose and filled with unnecessary information to ensure that it goes beyond the specified limit. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum.
 Invalid message, must be 200 characters or less.
 Enter your message (max 200 characters):
-Good message
-Message sent to testaccount3 successfully!
-Select one of these options
-     1.Send a New Message
-     2.View My Messages
-     3.Return to Main Menu
 Thank you for using InCollege. Goodbye!
