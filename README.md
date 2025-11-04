@@ -75,7 +75,7 @@ src/Message            # Stores code related to Messaging functionality
 enter the username of the intended recipient
 - A user should only be able to send a message to someone they are already connected with. If the entered username is not a recognized connaction a mesage
 will be displayed "You can only message users you are connected with
-3. Message Content Iinput:
+3. Message Content Input:
 - Once a valid, connected recipient is identified, the system should prompt the
 sender to enter the content of their message
 - The message content should be free-form text and cannot exceed 200 characters
@@ -158,6 +158,7 @@ Select one of these options
      3.Return to Main Menu
 Thank you for using InCollege. Goodbye!
 ```
+
 
 
 
