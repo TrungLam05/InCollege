@@ -30,19 +30,7 @@ Select one of these options
 You selected Send a New Message.
 --- Send a New Message ---
 Enter the username of the recipient:
-testAccount3
-Enter your message (max 200 characters):
-Hey!
-Message sent to testAccount3 successfully!
-Select one of these options
-     1.Send a New Message
-     2.View My Messages
-     3.Return to Main Menu
-2
-You selected View My Messages.
-under construction
-Select one of these options
-     1.Send a New Message
-     2.View My Messages
-     3.Return to Main Menu
+testaccount20
+User not found. Please check the username and try again.
+Enter the username of the recipient:
 Thank you for using InCollege. Goodbye!

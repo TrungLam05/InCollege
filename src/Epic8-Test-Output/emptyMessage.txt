@@ -32,4 +32,7 @@ You selected Send a New Message.
 Enter the username of the recipient:
 testaccount3
 Enter your message (max 200 characters):
+
+Message cannot be empty.
+Enter your message (max 200 characters):
 Thank you for using InCollege. Goodbye!
