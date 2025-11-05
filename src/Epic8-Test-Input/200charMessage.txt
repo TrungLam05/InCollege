@@ -1,0 +1,7 @@
+1
+testAccount2
+Password2!
+9
+1
+testaccount3
+This is a test message for the InCollege messaging system and it is designed to be exactly two hundred characters long to verify that the maximum length validation works correctly as expected!
