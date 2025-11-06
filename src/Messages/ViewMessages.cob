@@ -1,5 +1,5 @@
 IDENTIFICATION DIVISION.
-PROGRAM-ID. ViewMessage.
+PROGRAM-ID. ViewMessages.
 
 ENVIRONMENT DIVISION.
 INPUT-OUTPUT SECTION.
@@ -15,7 +15,7 @@ FILE-CONTROL.
 DATA DIVISION.
 FILE SECTION.
 FD OUTPUT-FILE EXTERNAL.
-01 OUT-REC                 PIC X(256).
+01 OUT-REC                 PIC X(512).
 
 FD MESSAGES-FILE.
 01 MSG-REC.
@@ -34,11 +34,11 @@ WORKING-STORAGE SECTION.
 01 WS-USERNAME         PIC X(20) VALUE SPACES.
 
 LINKAGE SECTION.
-01 L-USERNAME          PIC X(20).
+01 L-USERNAME          PIC X(64).
 
 PROCEDURE DIVISION USING L-USERNAME.
 MAIN-SECTION.
-       MOVE FUNCTION TRIM(L-USERNAME) TO WS-USERNAME
+       MOVE FUNCTION TRIM(FUNCTION UPPER-CASE(L-USERNAME)) TO WS-USERNAME
 
        MOVE "--- Your Messages ---" to WS-LINE
        PERFORM WRITE-LN
@@ -46,12 +46,6 @@ MAIN-SECTION.
        OPEN INPUT MESSAGES-FILE
        IF MSG-STAT NOT = "00" AND MSG-STAT NOT = "35"
            MOVE "Error opening messages file." TO WS-LINE
-           PERFORM WRITE-LN
-           GOBACK
-       END-IF
-
-       IF MSG-STAT = "35"
-           MOVE "You have no messages at this time." TO WS-LINE
            PERFORM WRITE-LN
            GOBACK
        END-IF
@@ -64,7 +58,7 @@ MAIN-SECTION.
                AT END
                    MOVE "Y" TO EOF-MSG
                NOT AT END
-                   IF FUNCTION TRIM(MSG-RECIPIENT) =
+                   IF FUNCTION TRIM(FUNCTION UPPER-CASE(MSG-RECIPIENT)) =
                       FUNCTION TRIM(WS-USERNAME)
                       MOVE "Y" TO FOUND-ANY
 
@@ -78,7 +72,7 @@ MAIN-SECTION.
 
                       MOVE SPACES TO WS-LINE
                       STRING "Message: "
-                             FUNCTION TRIM(MSG-MESSAGE)
+                             MSG-MESSAGE
                              DELIMITED BY size
                              INTO WS-LINE
                       END-STRING
