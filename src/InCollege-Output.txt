@@ -26,11 +26,5 @@ Select one of these options
      1.Send a New Message
      2.View My Messages
      3.Return to Main Menu
-1
-You selected Send a New Message.
---- Send a New Message ---
-Enter the username of the recipient:
-testaccount20
-User not found. Please check the username and try again.
-Enter the username of the recipient:
-Thank you for using InCollege. Goodbye!
+2
+You selected View My Messages.

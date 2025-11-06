@@ -644,7 +644,7 @@ MESSAGES-MENU.
         ELSE IF MAIN-CHOICE = "2"
             MOVE "You selected View My Messages." TO WS-LINE
             PERFORM WRITE-LN
-            PERFORM UNDER-CONSTRUCTION
+            CALL "ViewMessages" USING WS-USERNAME
         ELSE IF MAIN-CHOICE = "3"
             EXIT PERFORM
         ELSE
