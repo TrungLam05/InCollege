@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-LALALALA
+testAccount2
 Please enter your password:
-Five!0000
-You have successfully logged in. Welcome, LALALALA!
+Password2!
+You have successfully logged in. Welcome, testAccount2!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -30,8 +30,8 @@ Select one of these options
 You selected View My Messages.
 --- Your Messages ---
 From: testAccount3
-Message: Hello!!!!
-Sent: 2025-11-01 18:24:47
+Message: Hello!
+Sent: 2025-11-07 06:33:22
 ------------------------------
 Select one of these options
      1.Send a New Message
