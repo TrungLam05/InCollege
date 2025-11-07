@@ -5,10 +5,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-testAccount3
+testAccount2
 Please enter your password:
 Password2!
-You have successfully logged in. Welcome, testAccount3!
+You have successfully logged in. Welcome, testAccount2!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -29,76 +29,16 @@ Select one of these options
 2
 You selected View My Messages.
 --- Your Messages ---
-From: testAccount2
-Message: Good message
-Sent: 2025-11-03 01:41:59
+From: testAccount3
+Message: Hello!!!!
+Sent: 2025-11-01 18:24:47
 ------------------------------
-From: testAccount2
-Message: Good message
-Sent: 2025-11-03 01:44:00
-------------------------------
-From: testAccount2
-Message: Good message
-Sent: 2025-11-03 01:44:23
-------------------------------
-From: testAccount2
-Message: Good message
-Sent: 2025-11-03 02:25:05
-------------------------------
-From: testAccount2
-Message: This message is exactly one hundred characters long and will be used to test the messaging system ok
-Sent: 2025-11-03 06:16:31
-------------------------------
-From: testAccount2
-Message: Good message
-Sent: 2025-11-03 20:59:51
-------------------------------
-From: testAccount2
-Message: This is a test message for the InCollege messaging system and it is designed to be exactly two hundred characters long to verify that the maximum length validation works correctly as expected!
-Sent: 2025-11-03 21:03:48
-------------------------------
-From: testAccount2
-Message: This is a test message for the InCollege messaging system. It contains exactly one hundred and fifty characters to verify proper message storage.
-Sent: 2025-11-03 21:05:13
-------------------------------
-From: testAccount2
-Message: A
-Sent: 2025-11-03 21:07:34
-------------------------------
-From: testAccount2
-Message: First message
-Sent: 2025-11-03 21:09:20
-------------------------------
-From: testAccount2
-Message: Second message
-Sent: 2025-11-03 21:09:20
-------------------------------
-From: testAccount2
-Message: Hey!
-Sent: 2025-11-03 21:14:04
-------------------------------
-From: testAccount2
-Message: This is a test message for the InCollege messaging system. It contains exactly one hundred and fifty characters to verify proper message storage.
-Sent: 2025-11-04 02:42:13
-------------------------------
-From: testAccount2
-Message: This is a test message for the InCollege messaging system and it is designed to be exactly two hundred characters long to verify that the maximum length validation works correctly as expected!
-Sent: 2025-11-04 02:43:26
+From: testAccount
+Message: Hello!
+Sent: 2025-11-03 01:29:09
 ------------------------------
 Select one of these options
      1.Send a New Message
      2.View My Messages
      3.Return to Main Menu
-3
-You are on the main page
-Select one of these options
-     1.Job search/internship
-     2.Find someone you know
-     3.Learn a new skill
-     4.Create/Edit My Profile
-     5.View My Profile
-     6.View Incoming Connection Requests
-     7.View Sent Connection Requests
-     8.View My Network
-     9.Messages
 Thank you for using InCollege. Goodbye!
