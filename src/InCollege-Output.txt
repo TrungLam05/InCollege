@@ -89,4 +89,16 @@ Select one of these options
      1.Send a New Message
      2.View My Messages
      3.Return to Main Menu
+3
+You are on the main page
+Select one of these options
+     1.Job search/internship
+     2.Find someone you know
+     3.Learn a new skill
+     4.Create/Edit My Profile
+     5.View My Profile
+     6.View Incoming Connection Requests
+     7.View Sent Connection Requests
+     8.View My Network
+     9.Messages
 Thank you for using InCollege. Goodbye!
