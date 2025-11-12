@@ -30,6 +30,7 @@ cobc -c -free -o bin/BrowseJobs.o src/BrowseJobs.cob
 cobc -c -free -o bin/ApplyJob.o src/ApplyJob.cob
 cobc -c -free -o bin/ViewApplications.o src/ViewApplications.cob
 cobc -c -free -o bin/SendMessage.o src/SendMessage.cob
+cobc -c -free -o bin/ViewMessages.o src/ViewMessages.cob
 cobc -x -free -o bin/InCollege src/InCollege.cob bin/SendRequest.o bin/ViewRequests.o bin/ViewNetwork.o bin/Jobs.o bin/BrowseJobs.o bin/ApplyJob.o bin/ViewApplications.o bin/SendMessage.o
 ./bin/InCollege
 ```
@@ -64,12 +65,12 @@ src/Profiles           # Stores code related to Profiles functionality
 src/Message            # Stores code related to Messaging functionality
 ```
 
-## Sprint 8 New Functionality
+## Sprint 9 New Functionality - View My Message
 
 1. Messaging Option:
 - A new option "Messages" has been added to the main post-login menu
 - When a user selects this option, they will be presented with two options: "Send a New Message" and "View My Messages"
-- "View My Messages" will desplay a message telling it's under construction
+- "View My Messages" is now fully implemented and allows users to view messages they have received from other users
 2. Recipient Selections:
 - When a user chooses "Send a New Message," they should first be prompted to
 enter the username of the intended recipient
@@ -87,8 +88,16 @@ application is closed and reopened
   - Sender's Username
   - Recipient's Username
   - Message Content
+5. Viewing Received Messages:
+- When a user selects "View My Messages," they will see a list of all messages they have received
+- Each message displays:
+     - Sender's Username
+     - Message Content
+     - Timestamp of when the message was sent
+- Messages are displayed in chronological order
+- If the user has no messages, the system will display "You have no messages at this time."
 
-## Preparing your input for Sprint 8
+## Preparing your input for Sprint 9
 
 The precise input format is in `src/InCollege-Input.txt` file, copy paste it into `src/InCollege-Test.txt` and after running output will appear in `src/InCollege-Output.txt`.
 
@@ -104,8 +113,10 @@ To navigate to viewing applications, press 1 and then 3. To view again press 1, 
 
 To navigate to browsing jobs, press 1 and then 2. To view job details, enter the job number. To apply for the job, press 1. To return to job listings, press 2.
 
-To send a message, you must first press 1 to enter the Messages menu. You must then press 1 again and enter the name of the who you would like to send the message to. If you enter an appropriate user with who you are connected to, you will then enter your message
+To send a message, you must first press 9 to enter the Messages menu. You must then press 1 and enter the name of the who you would like to send the message to. If you enter an appropriate user with who you are connected to, you will then enter your message
 text.
+
+To view your received messages, you must first press 9 to enter the Messages menu. You must then press 2 to view your messages.
 
 
 ```
@@ -116,10 +127,10 @@ Enter your choice:
 1
 You selected Log In.
 Please enter your username:
-testAccount2
+testAccount3
 Please enter your password:
 Password2!
-You have successfully logged in. Welcome, testAccount2!
+You have successfully logged in. Welcome, testAccount3!
 You are on the main page
 Select one of these options
      1.Job search/internship
@@ -137,21 +148,69 @@ Select one of these options
      1.Send a New Message
      2.View My Messages
      3.Return to Main Menu
-1
-You selected Send a New Message.
---- Send a New Message ---
-Enter the username of the recipient:
-testaccount3
-Enter your message (max 200 characters):
-Hi, how are you?
-Message sent to testaccount3 successfully!
-Select one of these options
-     1.Send a New Message
-     2.View My Messages
-     3.Return to Main Menu
 2
 You selected View My Messages.
-under construction
+--- Your Messages ---
+From: testAccount2
+Message: Good message
+Sent: 2025-11-03 01:41:59
+------------------------------
+From: testAccount2
+Message: Good message
+Sent: 2025-11-03 01:44:00
+------------------------------
+From: testAccount2
+Message: Good message
+Sent: 2025-11-03 01:44:23
+------------------------------
+From: testAccount2
+Message: Good message
+Sent: 2025-11-03 02:25:05
+------------------------------
+From: testAccount2
+Message: This message is exactly one hundred characters long and will be used to test the messaging system ok
+Sent: 2025-11-03 06:16:31
+------------------------------
+From: testAccount2
+Message: Good message
+Sent: 2025-11-03 20:59:51
+------------------------------
+From: testAccount2
+Message: This is a test message for the InCollege messaging system and it is designed to be exactly two hundred characters long to verify that the maximum length validation works correctly as expected!
+Sent: 2025-11-03 21:03:48
+------------------------------
+From: testAccount2
+Message: This is a test message for the InCollege messaging system. It contains exactly one hundred and fifty characters to verify proper message storage.
+Sent: 2025-11-03 21:05:13
+------------------------------
+From: testAccount2
+Message: A
+Sent: 2025-11-03 21:07:34
+------------------------------
+From: testAccount2
+Message: First message
+Sent: 2025-11-03 21:09:20
+------------------------------
+From: testAccount2
+Message: Second message
+Sent: 2025-11-03 21:09:20
+------------------------------
+From: testAccount2
+Message: Hey!
+Sent: 2025-11-03 21:14:04
+------------------------------
+From: testAccount2
+Message: This is a test message for the InCollege messaging system. It contains exactly one hundred and fifty characters to verify proper message storage.
+Sent: 2025-11-04 02:42:13
+------------------------------
+From: testAccount2
+Message: This is a test message for the InCollege messaging system and it is designed to be exactly two hundred characters long to verify that the maximum length validation works correctly as expected!
+Sent: 2025-11-04 02:43:26
+------------------------------
+From: testAccount2
+Message: Hello!
+Sent: 2025-11-07 06:33:01
+------------------------------
 Select one of these options
      1.Send a New Message
      2.View My Messages
